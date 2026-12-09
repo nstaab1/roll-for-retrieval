@@ -35,11 +35,11 @@ describe("pricing a call from the price table", () => {
   });
 
   it("prices chat input and output tokens at their own rates", () => {
-    const dollars = dollarsFor("openai/gpt-4o-mini", {
+    const dollars = dollarsFor("openai/gpt-6.1-terra", {
       inputTokens: 1_000_000,
       outputTokens: 1_000_000,
     });
-    assert.equal(dollars, 0.75);
+    assert.equal(dollars, 6);
   });
 
   it("prices hosted transcription by the audio minute", () => {
