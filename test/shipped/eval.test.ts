@@ -346,12 +346,12 @@ describe("a swap", () => {
 
   it("replaces one stage's model for the rest of the run, and the workshop's comes back after", (t) => {
     t.after(() => useSwap(undefined));
-    assert.equal(modelFor("answer"), "openai/gpt-4o-mini");
+    assert.equal(modelFor("answer"), "openai/gpt-6.1-terra");
     useSwap("newer-answer");
-    assert.equal(modelFor("answer"), "openai/gpt-5-mini");
+    assert.equal(modelFor("answer"), "openai/gpt-6.2-sol");
     assert.equal(modelFor("embedding"), "openai/text-embedding-3-small");
     useSwap(undefined);
-    assert.equal(modelFor("answer"), "openai/gpt-4o-mini");
+    assert.equal(modelFor("answer"), "openai/gpt-6.1-terra");
   });
 
   it("says on an OpenAI key that the hosted reranker needs OpenRouter, and names the swaps that run", () => {
