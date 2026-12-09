@@ -25,7 +25,7 @@ Three steps, about fifteen minutes. Do them by the night before. On a work lapto
 Optional: to run the same container on your own machine with Docker and VS Code's Dev Containers extension, pull the image ahead of time:
 
 ```bash
-docker pull ghcr.io/nstaab1/roll-for-retrieval:2026-11-23
+docker pull ghcr.io/nstaab1/roll-for-retrieval:2026-12-07
 ```
 
 Ollama serves an OpenAI-compatible API, so you can point a provider's `baseURL` in `src/config.ts` at it and run the models on your own machine. The workshop doesn't test that path.
