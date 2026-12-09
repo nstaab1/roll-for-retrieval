@@ -1,6 +1,6 @@
 {
   "name": "Roll for Retrieval",
-  "image": "ghcr.io/nstaab1/roll-for-retrieval:2026-11-23",
+  "image": "ghcr.io/nstaab1/roll-for-retrieval:2026-12-07",
   "hostRequirements": {
     "cpus": 4
   },
