@@ -31,7 +31,7 @@ export const providers: Record<ProviderName, Provider> = {
 export const models = {
   hostedTranscription: "openai/gpt-transcribe",
   embedding: "openai/text-embedding-3-small",
-  answer: "openai/gpt-4o-mini",
+  answer: "openai/gpt-6.1-terra",
   localTranscription: "base.en" satisfies WhisperModel,
   // Offered on the Act 1 page as the slower, better choice.
   localTranscriptionSlower: "small.en" satisfies WhisperModel,
@@ -39,17 +39,17 @@ export const models = {
 } as const;
 
 // The swaps `npm run eval -- --swap <name>` tries, each in place of one model
-// above. The newer answer model is provisional until the December re-pin.
+// above. The newer answer model is a larger, pricier one, to weigh against its cost.
 export const swaps = {
   "large-embedding": {
     replaces: "embedding",
     model: "openai/text-embedding-3-large",
   },
   "hosted-reranker": { replaces: "localReranker", model: "cohere/rerank-v3.5" },
-  "newer-answer": { replaces: "answer", model: "openai/gpt-5-mini" },
+  "newer-answer": { replaces: "answer", model: "openai/gpt-6.2-sol" },
 } as const;
 
-// Dollars per unit, read from OpenRouter's model list on 2026-11-04. OpenAI
+// Dollars per unit, read from OpenRouter's model list on 2026-12-07. OpenAI
 // charges the same for its own models. The cost log prices every call from
 // this table, never from what the provider reports.
 export interface Price {
@@ -63,15 +63,15 @@ export const prices: Record<string, Price> = {
   "openai/gpt-transcribe": { perAudioMinute: 0.0045 },
   "openai/text-embedding-3-small": { perMillionInputTokens: 0.02 },
   "openai/text-embedding-3-large": { perMillionInputTokens: 0.13 },
-  "openai/gpt-4o-mini": {
-    perMillionInputTokens: 0.15,
-    perMillionOutputTokens: 0.6,
+  "openai/gpt-6.1-terra": {
+    perMillionInputTokens: 1,
+    perMillionOutputTokens: 5,
   },
-  "openai/gpt-5-mini": {
-    perMillionInputTokens: 0.25,
-    perMillionOutputTokens: 2,
+  "openai/gpt-6.2-sol": {
+    perMillionInputTokens: 2,
+    perMillionOutputTokens: 10,
   },
-  "cohere/rerank-v3.5": { perSearch: 0.001 },
+  "cohere/rerank-v3.5": { perSearch: 0.002 },
 };
 
 // GitHub's rate for the 4-core codespace the workshop runs on. The cost
