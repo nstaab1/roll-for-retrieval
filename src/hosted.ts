@@ -75,9 +75,14 @@ function connect(): { client: OpenAI; provider: ProviderName } {
   const found = findKey();
   if (!found) throw new Error(noKeyMessage);
   if (cached?.key !== found.key) {
+    // A new OpenRouter account gets 20 requests a minute on some models, and
+    // the eval asks 30 in a row. Eight retries back off for 30 to 40 s in all,
+    // long enough for the minute to roll over, where the SDK's default 2 give
+    // up after about 2 s.
     const client = new OpenAI({
       apiKey: found.key,
       baseURL: providers[found.provider].baseURL,
+      maxRetries: 8,
     });
     cached = { key: found.key, client, provider: found.provider };
   }
