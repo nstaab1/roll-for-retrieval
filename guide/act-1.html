@@ -318,7 +318,39 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         document says who may see it.
       </p>
       <h2 id="step-6">
-        <span class="n"><span>6</span></span> Wisdom check
+        <span class="n"><span>6</span></span> Why no timestamps?
+      </h2>
+      <p>
+        The hosted model never sends them. Ask <code>gpt-transcribe</code> for
+        <code>verbose_json</code>, the format that carries segments, and OpenAI
+        and OpenRouter both refuse the request. It returns the words and nothing
+        else.
+      </p>
+      <p>
+        Hosted models that return timestamps exist, and none of them fits this
+        workshop. OpenAI's <code>whisper-1</code> returns them, and so does
+        <code>gpt-4o-transcribe-diarize</code>. OpenAI removes both on February
+        26, 2027, about six weeks after this workshop, and your copy of the repo
+        has to keep working after that.
+        <code>whisper-large-v3-turbo</code> returns them too. An OpenAI key has
+        no such model, though, and everything here works on either key. So we
+        kept <code>gpt-transcribe</code>, the model OpenAI tells you to start
+        with.
+      </p>
+      <p>
+        Whisper's segments each carry a start and an end time, and the chunks
+        you cut in Act 2 keep them. In Act 4 an answer cites the night and the
+        moment in it. An answer built on the hosted text could name the night
+        and never the moment. So the hosted file stays beside the clip for this
+        comparison, and the vector store never loads it.
+      </p>
+      <p>
+        When you pick a model for your own pipeline, check what it returns as
+        well as how well it hears and what it costs. Then read the provider's
+        deprecations page.
+      </p>
+      <h2 id="step-7">
+        <span class="n"><span>7</span></span> Wisdom check
       </h2>
       <p class="checkcap">
         One more, a minute at most. Skip it if the room is moving on.

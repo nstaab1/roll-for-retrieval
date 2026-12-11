@@ -31,7 +31,7 @@ export const providers: Record<ProviderName, Provider> = {
 export const models = {
   hostedTranscription: "openai/gpt-transcribe",
   embedding: "openai/text-embedding-3-small",
-  answer: "openai/gpt-6.1-terra",
+  answer: "openai/gpt-6-sol",
   localTranscription: "base.en" satisfies WhisperModel,
   // Offered on the Act 1 page as the slower, better choice.
   localTranscriptionSlower: "small.en" satisfies WhisperModel,
@@ -46,12 +46,13 @@ export const swaps = {
     model: "openai/text-embedding-3-large",
   },
   "hosted-reranker": { replaces: "localReranker", model: "cohere/rerank-v3.5" },
-  "newer-answer": { replaces: "answer", model: "openai/gpt-6.2-sol" },
+  "newer-answer": { replaces: "answer", model: "openai/gpt-6.2-astra" },
 } as const;
 
-// Dollars per unit, read from OpenRouter's model list on 2026-12-07. OpenAI
-// charges the same for its own models. The cost log prices every call from
-// this table, never from what the provider reports.
+// Dollars per unit, read from OpenRouter's model list on 2026-12-07, and the
+// answer models' on 2026-12-10. OpenAI charges the same for its own models.
+// The cost log prices every call from this table, never from what the
+// provider reports.
 export interface Price {
   perMillionInputTokens?: number;
   perMillionOutputTokens?: number;
@@ -63,13 +64,13 @@ export const prices: Record<string, Price> = {
   "openai/gpt-transcribe": { perAudioMinute: 0.0045 },
   "openai/text-embedding-3-small": { perMillionInputTokens: 0.02 },
   "openai/text-embedding-3-large": { perMillionInputTokens: 0.13 },
-  "openai/gpt-6.1-terra": {
-    perMillionInputTokens: 1,
-    perMillionOutputTokens: 5,
-  },
-  "openai/gpt-6.2-sol": {
+  "openai/gpt-6-sol": {
     perMillionInputTokens: 2,
     perMillionOutputTokens: 10,
+  },
+  "openai/gpt-6.2-astra": {
+    perMillionInputTokens: 8,
+    perMillionOutputTokens: 40,
   },
   "cohere/rerank-v3.5": { perSearch: 0.002 },
 };
