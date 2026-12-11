@@ -61,7 +61,9 @@ describe("the hosted client", () => {
   it("answers a chat and logs input and output tokens", async () => {
     const reply = await chat(
       [{ role: "user", content: "Reply with the single word: ready" }],
-      { max_completion_tokens: 5 },
+      // The answer model sometimes reasons first, up to about 30 tokens, and
+      // a tighter cap would leave the reply empty.
+      { max_completion_tokens: 200 },
     );
 
     assert.equal(typeof reply, "string");
