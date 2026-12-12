@@ -1,12 +1,20 @@
 // `npm run compare` reads the two transcripts a clip has beside it and prints
-// them side by side. These tests write both files by hand, so they need no
-// model and no key.
+// them side by side, or with --view serves the compare view on a local port.
+// These tests write both files by hand, so they need no model, no key and no
+// network beyond localhost.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
+import { compareViewPort, type View } from "../../scripts/compare-view.ts";
 import {
   transcriptPaths,
   type HostedTranscript,
@@ -62,7 +70,14 @@ function clipWith(
   writeFileSync(audio, "not really audio");
   const paths = transcriptPaths(audio);
   if (files.includes("local")) {
-    const output: WhisperOutput = { transcription: segments };
+    const output: WhisperOutput = {
+      params: {
+        model: "/opt/whisper/models/ggml-base.en-q5_1.bin",
+        language: "en",
+        translate: false,
+      },
+      transcription: segments,
+    };
     writeFileSync(paths.json, JSON.stringify(output));
     writeFileSync(paths.meta, JSON.stringify(meta));
   }
@@ -158,6 +173,105 @@ describe("npm run compare", () => {
     assert.match(
       stderr,
       /npm run transcribe -- --campaign <name> .*windmill\.mp3/,
+    );
+  });
+});
+
+// Runs `compare --view` on a port the OS picks, waits for the line naming the
+// address, and stops the server when the test ends.
+async function view(
+  t: TestContext,
+  audio: string,
+): Promise<{ url: string; stdout: string }> {
+  const child = spawn(process.execPath, [script, audio, "--view"], {
+    cwd: path.dirname(audio),
+    env: { ...process.env, COMPARE_PORT: "0" },
+  });
+  t.after(() => child.kill());
+  let stdout = "";
+  let stderr = "";
+  child.stderr.on("data", (chunk) => (stderr += chunk));
+  return new Promise((resolve, reject) => {
+    child.stdout.on("data", (chunk) => {
+      stdout += chunk;
+      const url = stdout.match(/http:\/\/localhost:\d+/)?.[0];
+      if (url) resolve({ url, stdout });
+    });
+    child.on("exit", (code) =>
+      reject(new Error(`compare --view exited ${code}: ${stderr}`)),
+    );
+  });
+}
+
+// The view's data, as the page's script reads it.
+function dataOf(page: string): View {
+  const json =
+    /<script id="data" type="application\/json">([\s\S]*?)<\/script>/.exec(
+      page,
+    );
+  assert.ok(json, "The page has its data script.");
+  return JSON.parse(json[1]) as View;
+}
+
+describe("npm run compare -- --view", () => {
+  it("writes the compare view beside the clip and serves it on localhost", async (t) => {
+    const audio = clipWith(t, ["local", "hosted"]);
+
+    const { url, stdout } = await view(t, audio);
+
+    const file = transcriptPaths(audio).view;
+    assert.ok(existsSync(file), `compare --view writes ${file}.`);
+    assert.match(stdout, /windmill\.compare\.html/, "It names the file.");
+    assert.match(stdout, /Ctrl\+C/, "It says how to stop the server.");
+    const response = await fetch(url);
+    assert.equal(response.status, 200, "The address it prints serves a page.");
+    const page = await response.text();
+    assert.equal(
+      page,
+      readFileSync(file, "utf8"),
+      "It serves the file it wrote.",
+    );
+    const data = dataOf(page);
+    assert.equal(data.local.heading, "local (base.en)");
+    assert.equal(data.hosted.heading, "hosted (openai/gpt-transcribe)");
+    assert.ok(!("text" in data.hosted), "The text sits in the stream, once.");
+    assert.ok(data.pieces.length > 0, "The page carries the stream.");
+    assert.ok(data.local.settings.length > 0, "The page carries the settings.");
+  });
+
+  it("carries the hosted text through to the page unchanged, with nothing that ends its data", async (t) => {
+    const text = "</script><b>bold</b>";
+    const audio = clipWith(t, ["local", "hosted"], text);
+
+    const { url } = await view(t, audio);
+
+    const page = await (await fetch(url)).text();
+    assert.ok(
+      !page.includes(text),
+      "A transcript holding </script> would end the page's data early.",
+    );
+    const hostedWords = dataOf(page)
+      .pieces.flatMap((p) => (p.kind === "fork" ? p.hosted : []))
+      .join(" ");
+    assert.match(hostedWords, /<\/script><b>bold<\/b>/);
+  });
+});
+
+describe("the dev container", () => {
+  it("opens a browser on the compare view's port", () => {
+    const config = JSON.parse(
+      readFileSync(
+        path.resolve(
+          import.meta.dirname,
+          "../../.devcontainer/devcontainer.json",
+        ),
+        "utf8",
+      ),
+    );
+
+    assert.equal(
+      config.portsAttributes?.[String(compareViewPort)]?.onAutoForward,
+      "openBrowser",
     );
   });
 });
