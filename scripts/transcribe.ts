@@ -113,18 +113,23 @@ function transcribeLocally({
 
 // whisper-cli prints each segment as it goes, which is the progress bar.
 function runWhisperCli(model: WhisperModel, audio: string, base: string): void {
+  // #region runWhisperCli
   const result = spawnSync(
     "whisper-cli",
     [
+      // The model file, then the clip to transcribe.
       "-m",
       whisperModelPath(model),
       "-f",
       audio,
+      // One thread per core the codespace has.
       "-t",
       String(availableParallelism()),
+      // Write the segments as JSON, to <base>.json.
       "-oj",
       "-of",
       base,
+      // Print only the segments, as the progress bar.
       "-np",
     ],
     { stdio: ["ignore", "inherit", "pipe"], encoding: "utf8" },
@@ -140,6 +145,7 @@ function runWhisperCli(model: WhisperModel, audio: string, base: string): void {
       `whisper-cli failed on ${audio}: ${why}. Run npm run doctor to check the model files.`,
     );
   }
+  // #endregion
 }
 
 if (import.meta.main) {
