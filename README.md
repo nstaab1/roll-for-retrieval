@@ -1,6 +1,8 @@
 # Roll for Retrieval
 
-The workshop repo for Roll for Retrieval. You build a question-answering pipeline over transcripts of two real D&D campaigns, one act at a time, from a codespace. The guide is in `guide/`, and it starts at `guide/act-0.html`.
+The workshop repo for Roll for Retrieval. You build a question-answering pipeline over transcripts of two real D&D campaigns, one act at a time, from a codespace. Read the guide at [nstaab1.github.io/roll-for-retrieval](https://nstaab1.github.io/roll-for-retrieval/), starting with Act 0. When the code or the slides name a page such as `guide/act-1.html`, it's the page of that name on the site.
+
+Offline? The same pages are in `guide/`. In the codespace's terminal, run `python3 -m http.server 8000 -d guide` and open the forwarded port.
 
 ## Before the workshop
 
