@@ -80,7 +80,7 @@ function transcribeLocally({
   const paths = transcriptPaths(audio);
   const estimate = (audioSeconds / 60) * whisperSecondsPerAudioMinute[model];
   console.log(
-    `Transcribing ${audio} (${formatDuration(audioSeconds)} of audio) with ${model}. About ${formatDuration(estimate)} on a 4-core codespace. Open a second terminal to keep working.`,
+    `Transcribing ${audio} (${formatDuration(audioSeconds)} of audio) with ${model}. About ${formatDuration(estimate)} on a 4-core codespace.`,
   );
 
   const started = performance.now();

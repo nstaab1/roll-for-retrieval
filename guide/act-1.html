@@ -31,9 +31,10 @@
           <h1>Transcribe the Windmill</h1>
           <p class="lede">
             Everything later in the workshop searches text, so the first job is
-            turning a game night's audio into it. You start Whisper on a clip in
-            the codespace, write the hosted call yourself, and put the two side
-            by side: what each one heard, how long it took and what it cost.
+            turning a game night's audio into it. You run Whisper on a clip in
+            the codespace first, then write the hosted call yourself. Last, you
+            put the two side by side: what each one heard, how long it took and
+            what it cost.
           </p>
         </div>
         <div class="objectives">
@@ -50,10 +51,10 @@
         </div>
       </header>
       <div class="card">
-        <b>Start Whisper first.</b> The clip is <b>The windmill finale</b>, 10
-        minutes of the 2025-12-29 Barovia game night. <code>base.en</code> takes
-        about 2 min on the 4-core codespace. Leave it running, and open a second
-        terminal with the <b>+</b> in the terminal panel for the rest.
+        <b>Start Whisper first, and let it finish.</b> The clip is
+        <b>The windmill finale</b>, 10 minutes of the 2025-12-29 Barovia game
+        night. <code>base.en</code> takes about 2 min on the 4-core codespace.
+        Start step 1 once it prints a line starting <i>Wrote</i>.
       </div>
       <div class="codewrap">
         <pre class="code shell">
@@ -163,10 +164,7 @@ npm run transcribe:hosted -- audio/barovia-2025-12-29-windmill-finale.mp3</pre>
       <h2 id="step-3">
         <span class="n"><span>3</span></span> Compare them
       </h2>
-      <p>
-        Once Whisper has finished in the first terminal, put the two side by
-        side.
-      </p>
+      <p>Put the two side by side.</p>
       <div class="codewrap">
         <pre class="code shell">
 npm run compare -- audio/barovia-2025-12-29-windmill-finale.mp3</pre>
