@@ -6,6 +6,12 @@
   },
   "updateContentCommand": "npm ci",
   "postCreateCommand": "npm run fetch-clips; npm run doctor",
+  "portsAttributes": {
+    "4173": {
+      "label": "Compare view",
+      "onAutoForward": "openBrowser"
+    }
+  },
   "customizations": {
     "vscode": {
       "extensions": ["esbenp.prettier-vscode"],

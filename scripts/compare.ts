@@ -1,19 +1,31 @@
 // `npm run compare -- <audio>` prints a clip's local and hosted transcripts
 // side by side: wall time, dollars and text. Both files sit beside the clip.
-import { existsSync } from "node:fs";
+// `npm run compare -- <audio> --view` writes the compare view beside them
+// instead, and serves it so the codespace opens it in a browser.
+import { existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { parseArgs } from "node:util";
+import { manifestPath, readManifest } from "../src/clips.ts";
 import { codespaceDollarsPerHour } from "../src/config.ts";
 import {
   formatDollars,
   formatDuration,
   readHosted,
   readMeta,
-  readSegments,
+  readWhisperOutput,
   textOf,
   transcriptPaths,
   type HostedTranscript,
   type Meta,
 } from "../src/transcript.ts";
+import {
+  compareViewPort,
+  runSettings,
+  serveView,
+  stream,
+  viewPage,
+  type View,
+} from "./compare-view.ts";
 
 // One side of the comparison.
 interface Side {
@@ -110,23 +122,88 @@ function problems(audio: string): string[] {
   return missing;
 }
 
+// The compare view's data, from the clip's three files.
+function viewOf(audio: string): View {
+  const paths = transcriptPaths(audio);
+  const meta = readMeta(paths.meta);
+  const whisper = readWhisperOutput(paths.json);
+  const hosted = readHosted(paths.hosted);
+  const settings = runSettings(meta, hosted, whisper.params);
+  const name = path.basename(audio);
+  // A card carries its run's numbers, not its text: the stream has that.
+  const card = ({ heading, wallTime, dollars }: Side) => ({
+    heading,
+    wallTime,
+    dollars,
+  });
+  return {
+    title: clipTitle(name),
+    clip: name,
+    audioLength: formatDuration(meta.audioSeconds),
+    local: {
+      ...card(localSide(meta, "")),
+      file: path.basename(paths.json),
+      settings: settings.local,
+    },
+    hosted: {
+      ...card(hostedSide(hosted)),
+      file: path.basename(paths.hosted),
+      settings: settings.hosted,
+    },
+    pieces: stream(whisper.transcription, hosted.text),
+  };
+}
+
+// The clip's title from the manifest, or its file name when it isn't a
+// sample clip.
+function clipTitle(name: string): string {
+  if (!existsSync(manifestPath())) return name;
+  return readManifest().clips.find((c) => c.file === name)?.title ?? name;
+}
+
+// Writes the compare view beside the clip and serves it until Ctrl+C.
+async function serveCompareView(audio: string): Promise<void> {
+  const page = viewPage(viewOf(audio));
+  const file = transcriptPaths(audio).view;
+  writeFileSync(file, page);
+  const port = await serveView(
+    page,
+    Number(process.env.COMPARE_PORT ?? compareViewPort),
+  );
+  console.log(`Wrote ${file}.`);
+  console.log(
+    `The compare view is at http://localhost:${port}. Press Ctrl+C to stop it.`,
+  );
+}
+
+const usage = "Usage: npm run compare -- <audio file> [--view]";
+
 if (import.meta.main) {
-  const audio = process.argv[2];
-  if (!audio) {
-    console.error(
-      "Name the clip to compare. Usage: npm run compare -- <audio file>",
-    );
+  try {
+    const { values, positionals } = parseArgs({
+      options: { view: { type: "boolean", default: false } },
+      allowPositionals: true,
+    });
+    const [audio, ...extra] = positionals;
+    if (!audio || extra.length > 0) {
+      throw new Error(`Name the clip to compare. ${usage}`);
+    }
+    if (problems(audio).length > 0) {
+      throw new Error(problems(audio).join("\n"));
+    }
+    if (values.view) {
+      await serveCompareView(audio);
+    } else {
+      const paths = transcriptPaths(audio);
+      const local = localSide(
+        readMeta(paths.meta),
+        textOf(readWhisperOutput(paths.json).transcription),
+      );
+      const hosted = hostedSide(readHosted(paths.hosted));
+      console.log(sideBySide(local, hosted, terminalColumns()));
+    }
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;
-  } else if (problems(audio).length > 0) {
-    console.error(problems(audio).join("\n"));
-    process.exitCode = 1;
-  } else {
-    const paths = transcriptPaths(audio);
-    const local = localSide(
-      readMeta(paths.meta),
-      textOf(readSegments(paths.json)),
-    );
-    const hosted = hostedSide(readHosted(paths.hosted));
-    console.log(sideBySide(local, hosted, terminalColumns()));
   }
 }
