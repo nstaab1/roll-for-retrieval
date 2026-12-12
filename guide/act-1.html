@@ -190,6 +190,43 @@ npm run compare -- audio/barovia-2025-12-29-windmill-finale.mp3</pre>
           can search for later.
         </li>
       </ul>
+      <p>
+        Two columns of wrapped text hide where the runs differ. The compare view
+        lines them up word by word:
+      </p>
+      <div class="codewrap">
+        <pre class="code shell">
+npm run compare -- audio/barovia-2025-12-29-windmill-finale.mp3 --view</pre>
+        <button
+          class="copy"
+          data-copy="npm%20run%20compare%20--%20audio%2Fbarovia-2025-12-29-windmill-finale.mp3%20--view"
+        >
+          Copy
+        </button>
+      </div>
+      <p>
+        It opens in a browser tab. Where both runs heard the same words you read
+        them once. Where they didn't, the text forks, local over hosted. The
+        strip down the right marks every fork; click it to jump there.
+      </p>
+      <ul>
+        <li>
+          <b>Search.</b> Type a name in the bar. It lights every match on both
+          sides and counts them, so a misspelling shows up as a lower count on
+          one side.
+        </li>
+        <li>
+          <b>Gaps.</b> Look for a fork in its own box. That's a long stretch the
+          runs heard differently, and a side with almost no words is a stretch
+          that run missed.
+        </li>
+        <li>
+          <b>Settings.</b> Each run's settings sit on top. A setting marked
+          <i>not in file</i> is what the code does, since neither run's file
+          records it.
+        </li>
+      </ul>
+      <p>Press Ctrl+C in the terminal when you're done.</p>
       <h2 id="step-4">
         <span class="n"><span>4</span></span> A slower, better model
       </h2>

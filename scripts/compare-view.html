@@ -1,0 +1,566 @@
+<!doctype html>
+<!-- The compare view's page. scripts/compare-view.ts puts the clip's data in
+     place of the DATA comment and serves the result. Everything it needs is
+     in this file, so it opens with the network off. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compare</title>
+    <style>
+      /* The guide's colours: Dungeon dark, Lintel light, from the system setting. */
+      :root {
+        --font-head: Georgia, "Times New Roman", serif;
+        --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-code: ui-monospace, Menlo, Consolas, monospace;
+        --mark-bg: #e0a440;
+        --mark-ink: #1b1712;
+        --bg: #1d1a18;
+        --surface: #27231f;
+        --ink: #efe3c8;
+        --muted: #b9a98a;
+        --line: #463b2f;
+        --accent: #e0a440;
+        --hosted: #a9cf8a;
+        --local: #e39483;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eee8dc;
+          --surface: #f8f4ec;
+          --ink: #221b14;
+          --muted: #5a4834;
+          --line: #d4c7af;
+          --accent: #6b420a;
+          --hosted: #3c6a2a;
+          --local: #9b2e1c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 16px/1.55 var(--font-body);
+      }
+      code {
+        font-family: var(--font-code);
+        font-size: 0.85em;
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 28px 24px 120px;
+      }
+      .kicker {
+        font: 700 0.78rem var(--font-head);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        font: 700 2rem/1.15 var(--font-head);
+        margin: 4px 0 6px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+
+      /* ---------- Both runs' settings ---------- */
+      .runs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        font-size: 0.85rem;
+      }
+      .run {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: var(--surface);
+      }
+      .run h2 {
+        font: 700 0.95rem var(--font-head);
+        margin: 0 0 4px;
+      }
+      .run.local h2 {
+        color: var(--local);
+      }
+      .run.hosted h2 {
+        color: var(--hosted);
+      }
+      .stats {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .run dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+        margin: 6px 0 0;
+      }
+      .run dl > div {
+        margin-top: 8px;
+      }
+      .run dt {
+        font-family: var(--font-code);
+        font-size: 0.75rem;
+      }
+      .run dt .value {
+        color: var(--muted);
+      }
+      .run dd {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      .tag {
+        font: 700 0.62rem var(--font-code);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 1px 5px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tag.unrecorded {
+        border-style: dashed;
+      }
+
+      /* ---------- The pinned search bar ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        padding: 12px 0;
+        margin: 16px 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar input {
+        width: 100%;
+        font: inherit;
+        font-size: 1.05rem;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .legend {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 6px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .legend .local {
+        color: var(--local);
+      }
+      .legend .hosted {
+        color: var(--hosted);
+      }
+
+      /* ---------- The transcript ---------- */
+      .wrap {
+        display: grid;
+        grid-template-columns: 1fr 34px;
+        gap: 26px;
+        align-items: start;
+      }
+      .stream {
+        font-size: 1.05rem;
+        line-height: 2.3;
+        padding-left: 52px;
+      }
+      .stream p {
+        position: relative;
+        margin: 0 0 2px;
+      }
+      .ts {
+        position: absolute;
+        left: -52px;
+        top: 0.55em;
+        width: 44px;
+        text-align: right;
+        font: 0.7rem var(--font-code);
+        color: var(--muted);
+      }
+      .w {
+        border-radius: 3px;
+      }
+      .w.hit {
+        background: var(--mark-bg);
+        color: var(--mark-ink);
+      }
+      .w.hit.current {
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+      .fork {
+        display: inline-flex;
+        flex-direction: column;
+        vertical-align: middle;
+        line-height: 1.25;
+        border-left: 2px solid var(--accent);
+        padding: 0 4px;
+        margin: 0 2px;
+        font-size: 0.92em;
+      }
+      .fork > .local,
+      .bigfork .local h3 {
+        color: var(--local);
+      }
+      .fork > .hosted,
+      .bigfork .hosted h3 {
+        color: var(--hosted);
+      }
+      .nothing {
+        opacity: 0.6;
+      }
+      .bigfork {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 10px 0;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+      .bigfork h3 {
+        font: 700 0.72rem var(--font-head);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0 0 4px;
+      }
+
+      /* ---------- The strip of differences and hits ---------- */
+      .map {
+        position: sticky;
+        top: 110px;
+        height: calc(100vh - 210px);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+        cursor: pointer;
+      }
+      .lane {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      .tick {
+        position: absolute;
+        left: 1px;
+        right: 1px;
+        min-height: 2px;
+        border-radius: 1px;
+      }
+      .lane.local .tick.differs {
+        background: var(--local);
+      }
+      .lane.hosted .tick.differs {
+        background: var(--hosted);
+      }
+      .tick.hit {
+        background: var(--accent);
+        left: -3px;
+        right: -3px;
+        height: 3px;
+        z-index: 1;
+      }
+      .viewport {
+        position: absolute;
+        left: -3px;
+        right: -3px;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      @media (max-width: 860px) {
+        .runs,
+        .run dl,
+        .bigfork {
+          grid-template-columns: 1fr;
+        }
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .map {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Act 1 · Compare</div>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+      <div class="runs" id="runs"></div>
+      <div class="bar">
+        <input
+          type="search"
+          id="search"
+          placeholder="Search both transcripts (Enter for the next match, Shift+Enter for the one before)"
+          aria-label="Search both transcripts"
+        />
+        <div class="legend">
+          <span id="key"></span>
+          <span id="count"></span>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="stream" id="stream"></div>
+        <div class="map" id="map" title="Click to jump there">
+          <div class="lane local"></div>
+          <div class="lane hosted"></div>
+          <div class="viewport"></div>
+        </div>
+      </div>
+    </main>
+
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      const view = JSON.parse(document.getElementById("data").textContent);
+
+      // A fork with more words than this on either side gets its own box.
+      const bigFork = 24;
+
+      const escape = (text) =>
+        String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      // What search compares: the same key the alignment used.
+      const keyOf = (word) =>
+        word
+          .toLowerCase()
+          .replace(/[’‘]/g, "'")
+          .replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+
+      // ---------- The header and both runs' cards ----------
+      const words = { local: [], hosted: [] };
+      for (const piece of view.pieces) {
+        if (piece.kind === "same") {
+          words.local.push(...piece.words);
+          words.hosted.push(...piece.words);
+        }
+        if (piece.kind === "fork") {
+          words.local.push(...piece.local);
+          words.hosted.push(...piece.hosted);
+        }
+      }
+      const forkCount = view.pieces.filter((p) => p.kind === "fork").length;
+      // A dash or an ellipsis standing alone isn't a word.
+      const count = (list) => list.filter((w) => keyOf(w)).length;
+      document.title = `Compare: ${view.title}`;
+      document.getElementById("title").textContent = view.title;
+      document.getElementById("sub").innerHTML =
+        `<code>${escape(view.clip)}</code> · ${escape(view.audioLength)} of audio · ` +
+        `${count(words.local)} words local, ${count(words.hosted)} hosted`;
+
+      const card = (side, run) => `
+        <section class="run ${side}">
+          <h2>${escape(run.heading)}</h2>
+          <div class="stats">${escape(run.wallTime)} · ${escape(run.dollars)} · <code>${escape(run.file)}</code></div>
+          <dl>${run.settings
+            .map(
+              (s) => `<div>
+                <dt>${escape(s.name)} <span class="value">${escape(s.value)}</span>
+                  <span class="tag${s.recorded ? "" : " unrecorded"}">${s.recorded ? "in file" : "not in file"}</span></dt>
+                <dd>${escape(s.why)}</dd>
+              </div>`,
+            )
+            .join("")}</dl>
+        </section>`;
+      document.getElementById("runs").innerHTML =
+        card("local", view.local) + card("hosted", view.hosted);
+      document.getElementById("key").innerHTML =
+        `One text where they agree. Where they don't, <span class="local">local</span> sits over <span class="hosted">hosted</span>: ${forkCount} places.`;
+
+      // ---------- The stream ----------
+      // Each word is one span. A word both runs heard is one span that counts
+      // for both sides, so search finds it on each.
+      let html = "";
+      let open = false;
+      const index = { local: 0, hosted: 0 };
+      const span = (word, sides) => {
+        const data = sides
+          .map((side) => ` data-${side}="${index[side]++}"`)
+          .join("");
+        return `<span class="w"${data}>${escape(word)}</span>`;
+      };
+      const run = (list, side) =>
+        list.length
+          ? list.map((w) => span(w, [side])).join(" ")
+          : '<span class="nothing">∅</span>';
+      const paragraph = (at = "") => {
+        if (open) html += "</p>";
+        html += `<p>${at ? `<span class="ts">${escape(at)}</span>` : ""}`;
+        open = true;
+      };
+      view.pieces.forEach((piece, k) => {
+        if (piece.kind === "segment") return paragraph(piece.at);
+        if (piece.kind === "same") {
+          if (!open) paragraph();
+          html +=
+            piece.words.map((w) => span(w, ["local", "hosted"])).join(" ") +
+            " ";
+          return;
+        }
+        const { local, hosted } = piece;
+        if (local.length > bigFork || hosted.length > bigFork) {
+          if (open) html += "</p>";
+          open = false;
+          html += `<div class="bigfork" data-fork="${k}">
+            <div class="local"><h3>Local heard ${local.length} words</h3>${run(local, "local")}</div>
+            <div class="hosted"><h3>Hosted heard ${hosted.length} words</h3>${run(hosted, "hosted")}</div>
+          </div>`;
+          return;
+        }
+        if (!open) paragraph();
+        html += `<span class="fork" data-fork="${k}"><span class="local">${run(local, "local")}</span><span class="hosted">${run(hosted, "hosted")}</span></span> `;
+      });
+      if (open) html += "</p>";
+      const stream = document.getElementById("stream");
+      stream.innerHTML = html;
+
+      // Each side's words in order, as the spans that show them.
+      const spans = { local: [], hosted: [] };
+      for (const side of ["local", "hosted"]) {
+        stream.querySelectorAll(`.w[data-${side}]`).forEach((el) => {
+          spans[side][Number(el.dataset[side])] = el;
+        });
+      }
+
+      // ---------- Search ----------
+      // One word matches any word containing it. A phrase matches words in a
+      // row, the last one by its start, so a half-typed word still finds it.
+      function matches(side, query) {
+        const terms = query.split(/\s+/).map(keyOf).filter(Boolean);
+        const keys = words[side].map(keyOf);
+        const found = new Set();
+        if (!terms.length) return found;
+        for (let i = 0; i < keys.length; i++) {
+          const ok =
+            terms.length === 1
+              ? keys[i].includes(terms[0])
+              : terms.every((term, t) =>
+                  t === terms.length - 1
+                    ? (keys[i + t] ?? "").startsWith(term)
+                    : keys[i + t] === term,
+                );
+          if (ok) terms.forEach((_, t) => found.add(i + t));
+        }
+        return found;
+      }
+
+      let current = -1;
+      function search(query) {
+        current = -1;
+        stream
+          .querySelectorAll(".w.hit")
+          .forEach((el) => el.classList.remove("hit", "current"));
+        const found = {
+          local: matches("local", query),
+          hosted: matches("hosted", query),
+        };
+        for (const side of ["local", "hosted"]) {
+          found[side].forEach((i) => spans[side][i].classList.add("hit"));
+        }
+        document.getElementById("count").textContent = query.trim()
+          ? `local ${found.local.size} · hosted ${found.hosted.size}`
+          : "";
+        drawMap();
+      }
+
+      function step(direction) {
+        const hits = [...stream.querySelectorAll(".w.hit")];
+        if (!hits.length) return;
+        hits[current]?.classList.remove("current");
+        current = (current + direction + hits.length) % hits.length;
+        hits[current].classList.add("current");
+        hits[current].scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+
+      const input = document.getElementById("search");
+      input.addEventListener("input", () => search(input.value));
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") step(e.shiftKey ? -1 : 1);
+        if (e.key === "Escape") {
+          input.value = "";
+          search("");
+        }
+      });
+
+      // ---------- The strip ----------
+      // Marks every fork on its sides' lanes and every hit, at the height it
+      // sits in the stream. The box is what the window shows now.
+      const map = document.getElementById("map");
+      const lanes = {
+        local: map.querySelector(".lane.local"),
+        hosted: map.querySelector(".lane.hosted"),
+      };
+      const box = map.querySelector(".viewport");
+
+      function at(el) {
+        const s = stream.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return { top: (r.top - s.top) / s.height, height: r.height / s.height };
+      }
+      function tick(side, place, kind, tall) {
+        const t = document.createElement("div");
+        t.className = `tick ${kind}`;
+        t.style.top = `${place.top * 100}%`;
+        if (tall) t.style.height = `${place.height * 100}%`;
+        lanes[side].appendChild(t);
+      }
+      function drawMap() {
+        map.querySelectorAll(".tick").forEach((t) => t.remove());
+        stream.querySelectorAll("[data-fork]").forEach((el) => {
+          const piece = view.pieces[Number(el.dataset.fork)];
+          const place = at(el);
+          const tall = el.classList.contains("bigfork");
+          if (piece.local.length) tick("local", place, "differs", tall);
+          if (piece.hosted.length) tick("hosted", place, "differs", tall);
+        });
+        stream.querySelectorAll(".w.hit").forEach((el) => {
+          for (const side of ["local", "hosted"]) {
+            if (side in el.dataset) tick(side, at(el), "hit", false);
+          }
+        });
+        moveBox();
+      }
+      function moveBox() {
+        const s = stream.getBoundingClientRect();
+        box.style.top = `${(Math.max(0, -s.top) / s.height) * 100}%`;
+        box.style.height = `${(innerHeight / s.height) * 100}%`;
+      }
+      map.addEventListener("click", (e) => {
+        const r = map.getBoundingClientRect();
+        const s = stream.getBoundingClientRect();
+        const fraction = (e.clientY - r.top) / r.height;
+        scrollTo({
+          top: scrollY + s.top + fraction * s.height - innerHeight / 2,
+          behavior: "smooth",
+        });
+      });
+      addEventListener("scroll", moveBox, { passive: true });
+      addEventListener("resize", drawMap);
+      requestAnimationFrame(drawMap);
+    </script>
+  </body>
+</html>
