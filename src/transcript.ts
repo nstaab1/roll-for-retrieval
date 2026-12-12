@@ -12,8 +12,17 @@ export interface Segment {
   text: string;
 }
 
+// The settings whisper-cli records in its JSON. `model` is the weights file's
+// path.
+export interface WhisperParams {
+  model: string;
+  language: string;
+  translate: boolean;
+}
+
 // The part of whisper.cpp's JSON the workshop reads.
 export interface WhisperOutput {
+  params?: WhisperParams;
   transcription: Segment[];
 }
 
@@ -45,6 +54,8 @@ export interface TranscriptPaths {
   base: string;
   meta: string;
   hosted: string;
+  // The compare view's page.
+  view: string;
 }
 
 // Where an audio file's transcripts go: beside it, named after it. Nothing
@@ -59,13 +70,18 @@ export function transcriptPaths(audio: string): TranscriptPaths {
     json: `${base}.json`,
     meta: `${base}.meta.json`,
     hosted: `${base}.hosted.json`,
+    view: `${base}.compare.html`,
   };
+}
+
+// One of whisper.cpp's JSON files.
+export function readWhisperOutput(file: string): WhisperOutput {
+  return JSON.parse(readFileSync(file, "utf8")) as WhisperOutput;
 }
 
 // The segments in one of whisper.cpp's JSON files.
 export function readSegments(file: string): Segment[] {
-  const output = JSON.parse(readFileSync(file, "utf8")) as WhisperOutput;
-  return output.transcription;
+  return readWhisperOutput(file).transcription;
 }
 
 // One night's meta file.
