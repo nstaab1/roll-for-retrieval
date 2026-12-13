@@ -118,9 +118,9 @@
       </p>
       <p>
         Any recording works. A standup goes through the same command as a game
-        night. Put it in <code>audio/</code>, which git leaves out, so the audio
-        never goes to your fork. Then transcribe it locally, naming its
-        campaign:
+        <a class="term" href="definitions.html#night">night</a>. Put it in
+        <code>audio/</code>, which git leaves out, so the audio never goes to
+        your fork. Then transcribe it locally, naming its campaign:
       </p>
       <div class="codewrap">
         <pre class="code shell">
@@ -150,18 +150,20 @@ mv audio/standup.json audio/standup.meta.json transcripts/</pre>
       </div>
       <p>
         Hosted transcription won't do here. It returns no timestamps, so its
-        text can't be cited. A night's chunks get its campaign's party
-        visibility, so everything said in this recording is
-        <code>acme/party</code>.
+        text can't be cited. A night's
+        <a class="term" href="definitions.html#chunk">chunks</a> get its
+        campaign's party
+        <a class="term" href="definitions.html#visibility">visibility</a>, so
+        everything said in this recording is <code>acme/party</code>.
       </p>
       <h2 id="step-4">
         <span class="n"><span>4</span></span> Add your own documents
       </h2>
       <p>
         A document is a Markdown file in <code>documents/</code> that opens with
-        its visibility. The loader refuses a file without one, so nothing
-        untagged reaches the store. Save this as
-        <code>documents/acme-reorg-plan.md</code>:
+        its <a class="term" href="definitions.html#visibility">visibility</a>.
+        The loader refuses a file without one, so nothing untagged reaches the
+        store. Save this as <code>documents/acme-reorg-plan.md</code>:
       </p>
       <div class="codewrap">
         <div class="filebar"><span>documents/acme-reorg-plan.md</span></div>
@@ -214,7 +216,10 @@ In March the platform group joins the payments team. Dana leads the merged team.
       <h2 id="step-6">
         <span class="n"><span>6</span></span> Ask as two members
       </h2>
-      <p>Rebuild your index so it holds the new night and document.</p>
+      <p>
+        Rebuild your index so it holds the new
+        <a class="term" href="definitions.html#night">night</a> and document.
+      </p>
       <div class="codewrap">
         <pre class="code shell">npm run ingest</pre>
         <button class="copy" data-copy="npm%20run%20ingest">Copy</button>
@@ -231,8 +236,9 @@ npm run ask -- --user alice &quot;Which team is the platform group joining?&quot
         </button>
       </div>
       <p>
-        The reorg plan isn't among her chunks, so she gets "I don't know" or an
-        answer from the standup. Now ask as Bob:
+        The reorg plan isn't among her
+        <a class="term" href="definitions.html#chunk">chunks</a>, so she gets "I
+        don't know" or an answer from the standup. Now ask as Bob:
       </p>
       <div class="codewrap">
         <pre class="code shell">

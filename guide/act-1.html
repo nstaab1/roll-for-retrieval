@@ -53,8 +53,9 @@
       <div class="card">
         <b>Start Whisper first, and let it finish.</b> The clip is
         <b>The windmill finale</b>, 10 minutes of the 2025-12-29 Barovia game
-        night. <code>base.en</code> takes about 2 min on the 4-core codespace.
-        Start step 1 once it prints a line starting <i>Wrote</i>.
+        <a class="term" href="definitions.html#night">night</a>.
+        <code>base.en</code> takes about 2 min on the 4-core codespace. Start
+        step 1 once it prints a line starting <i>Wrote</i>.
       </div>
       <div class="codewrap">
         <pre class="code shell">
@@ -76,11 +77,13 @@ npm run transcribe -- --campaign barovia audio/barovia-2025-12-29-windmill-final
         wall time and the dollars.
       </p>
       <p class="replace">
-        In <code>src/transcribe-hosted.ts</code>, replace this line with the
+        In <code>src/transcribe-hosted.ts</code>, replace these lines with the
         code below it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-1.html, step 1.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-1, step 1.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -223,7 +226,7 @@ npm run compare -- audio/barovia-2025-12-29-windmill-finale.mp3 --view</pre>
         <li>
           <b>Settings.</b> Each run's settings sit on top. A setting marked
           <i>not in file</i> is what the code does, since neither run's file
-          records it.
+          keeps it.
         </li>
       </ul>
       <p>Press Ctrl+C in the terminal when you're done.</p>
@@ -248,9 +251,9 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         </button>
       </div>
       <p>
-        The transcripts you use after the break were made with
-        <code>large-v3-turbo</code>, a far bigger model, on the presenter's
-        machine. Here is one passage of this clip from each end:
+        The prepared transcripts you use from Act 2 on come from
+        <code>large-v3-turbo</code>, a much bigger model that ran on the
+        presenter's machine. Here's how each model heard the same passage:
       </p>
       <figure class="compare">
         <figcaption>
@@ -341,8 +344,9 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         None of these transcripts say who is speaking. Splitting a transcript by
         speaker is <b>diarization</b>. A hosted diarization model costs about
         $0.10 per audio hour, and it hands back <i>Speaker 1</i> and
-        <i>Speaker 2</i>, not names, so someone still listens to every night and
-        names the speakers by hand.
+        <i>Speaker 2</i>, not names, so someone still listens to every
+        <a class="term" href="definitions.html#night">night</a> and names the
+        speakers by hand.
       </p>
       <p>
         We skipped it. The questions you ask the pipeline are about what
@@ -357,7 +361,8 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
       </h2>
       <p>
         The hosted model never sends them. Ask <code>gpt-transcribe</code> for
-        <code>verbose_json</code>, the format that carries segments, and OpenAI
+        <code>verbose_json</code>, the format that carries
+        <a class="term" href="definitions.html#segment">segments</a>, and OpenAI
         and OpenRouter both refuse the request. It returns the words and nothing
         else.
       </p>
@@ -373,10 +378,12 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         with.
       </p>
       <p>
-        Whisper's segments each carry a start and an end time, and the chunks
-        you cut in Act 2 keep them. In Act 4 an answer cites the night and the
-        moment in it. An answer built on the hosted text could name the night
-        and never the moment. So the hosted file stays beside the clip for this
+        Whisper's segments each carry a start and an end time, and the
+        <a class="term" href="definitions.html#chunk">chunks</a> you cut in Act
+        2 keep them. In Act 4 an answer cites the
+        <a class="term" href="definitions.html#night">night</a> and the moment
+        in it. An answer built on the hosted text could name the night and never
+        the moment. So the hosted file stays beside the clip for this
         comparison, and the vector store never loads it.
       </p>
       <p>
@@ -393,10 +400,11 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
       <div class="q" data-check="store"></div>
       <p class="passed" hidden>✦ Wisdom check passed. On to act 2.</p>
       <div class="card">
-        <b>After the break,</b> everyone switches to the prepared transcripts in
-        <code>transcripts/</code>: seven whole game nights from both campaigns,
-        in the same shape your local run just wrote, made with
-        <code>large-v3-turbo</code>.
+        <b>From Act 2 on,</b> you use the prepared transcripts in
+        <code>transcripts/</code> instead of your clip. They cover seven whole
+        game <a class="term" href="definitions.html#night">nights</a> across
+        both campaigns. The files have the same shape as the transcript your
+        local run just wrote.
       </div>
       <div class="card">
         <b>Out of time, or the tests won't pass?</b> Run

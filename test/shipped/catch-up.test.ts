@@ -30,9 +30,22 @@ const guard = readFileSync(
   "utf8",
 );
 
+// The guard names the guide's address, which comes from these two files.
+const guideAddress = {
+  "src/guide.ts": readFileSync(
+    path.resolve(import.meta.dirname, "../../src/guide.ts"),
+    "utf8",
+  ),
+  "src/clips.ts": readFileSync(
+    path.resolve(import.meta.dirname, "../../src/clips.ts"),
+    "utf8",
+  ),
+};
+
 const starter: Files = {
   "package.json": '{ "name": "fixture", "type": "module" }\n',
   "test/require-choice.ts": guard,
+  ...guideAddress,
   "src/choices.ts": unsetChoices,
   "DECISIONS.md": emptyDecisions,
   "src/chunk.ts":
@@ -187,7 +200,7 @@ describe("npm run catch-up -- <checkpoint>", () => {
     assert.equal(run.status, 1);
     assert.match(
       run.stdout,
-      /Pick RETRIEVAL_K in src\/choices\.ts\. Open guide\/act-3\.html, step 2\./,
+      /Pick RETRIEVAL_K in src\/choices\.ts\. Open https:\/\/nstaab1\.github\.io\/roll-for-retrieval\/act-3\.html#step-2, step 2\./,
     );
     assert.doesNotMatch(run.stdout, /Pick CHUNK_SIZE/);
   });

@@ -91,15 +91,20 @@ npm run ask -- --user katie &quot;Who rolled the natural 20?&quot;</pre>
         </button>
       </div>
       <p>
-        Read the answer, then the scores under it. The reranker scores from 0 to
-        1, and the best chunk comes first.
+        Read the answer, then the scores under it. The
+        <a class="term" href="definitions.html#reranker-score"
+          >reranker scores</a
+        >
+        from 0 to 1, and the best
+        <a class="term" href="definitions.html#chunk">chunk</a> comes first.
       </p>
       <ul>
         <li>
           <b>Madam Eva</b> reads fortunes in the published adventure, and she
           never appeared at this table. No chunk mentions her, so the best score
           is tiny, with several zeros after the point. Whatever the model says,
-          it isn't from your nights.
+          it isn't from your
+          <a class="term" href="definitions.html#night">nights</a>.
         </li>
         <li>
           <b>Glinsky</b> is how Whisper heard Blinsky in one passage of the
@@ -109,8 +114,10 @@ npm run ask -- --user katie &quot;Who rolled the natural 20?&quot;</pre>
         </li>
         <li>
           <b>The natural 20</b> was rolled, and the transcripts have no
-          diarization, so no segment says who rolled it. Chunks about rolling
-          dice score high, near 1, and none holds the answer.
+          diarization, so no
+          <a class="term" href="definitions.html#segment">segment</a> says who
+          rolled it. Chunks about rolling dice score high, near 1, and none
+          holds the answer.
         </li>
       </ul>
       <h2 id="step-2">
@@ -128,11 +135,12 @@ npm run ask -- --user katie &quot;Who rolled the natural 20?&quot;</pre>
         </button>
       </div>
       <p>
-        The chunks and their scores barely move between runs. The answers do.
-        One run may say "I don't know", another may explain that the sources
-        don't name anyone, and another may cite chunks for an answer they don't
-        hold. <code>openai/gpt-6-sol</code> picks each word by sampling, so one
-        prompt can come back worded differently, or decided differently.
+        The <a class="term" href="definitions.html#chunk">chunks</a> and their
+        scores barely move between runs. The answers do. One run may say "I
+        don't know", another may explain that the sources don't name anyone, and
+        another may cite chunks for an answer they don't hold.
+        <code>openai/gpt-6-sol</code> picks each word by sampling, so one prompt
+        can come back worded differently, or decided differently.
       </p>
       <p>
         There's no temperature setting to turn down here, on purpose. Turning it
@@ -145,18 +153,23 @@ npm run ask -- --user katie &quot;Who rolled the natural 20?&quot;</pre>
       </h2>
       <p>
         Open <code>src/gate.ts</code>. The relevance gate runs after the
-        reranker and before the prompt. When even the best chunk scores under
+        reranker and before the prompt. When even the best
+        <a class="term" href="definitions.html#chunk">chunk</a> scores under
         your threshold, <code>ask</code> answers "I don't know" without calling
         the model at all. The gate reads the reranker's score, from
         <code>Xenova/ms-marco-MiniLM-L-6-v2</code>, because it read the question
-        and the chunk together. Vector distance only says how near two things
-        sit.
+        and the chunk together.
+        <a class="term" href="definitions.html#vector">Vector</a>
+        <a class="term" href="definitions.html#distance">distance</a> only says
+        how near two things sit.
       </p>
       <p class="replace">
-        In <code>src/gate.ts</code>, replace this line with the code below it:
+        In <code>src/gate.ts</code>, replace these lines with the code below it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/fix-hallucination.html, step 3.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/fix-hallucination.html#step-3, step 3.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -205,12 +218,13 @@ throw new Error(&quot;Not added yet. Open guide/fix-hallucination.html, step 3.&
         >. A best score under it gets "I don't know".
       </p>
       <p>
-        Use the scores from step 1. Most chunks in a chatty transcript score far
-        under 0.1, and the chunk that holds a real answer can score under 0.01.
-        Put the threshold above Madam Eva's best score and under the best score
-        of the questions your pipeline answers, such as the Blinsky question.
-        Too high, and your pipeline refuses questions it could answer. Too low,
-        and nothing gets stopped.
+        Use the scores from step 1. Most
+        <a class="term" href="definitions.html#chunk">chunks</a> in a chatty
+        transcript score far under 0.1, and the chunk that holds a real answer
+        can score under 0.01. Put the threshold above Madam Eva's best score and
+        under the best score of the questions your pipeline answers, such as the
+        Blinsky question. Too high, and your pipeline refuses questions it could
+        answer. Too low, and nothing gets stopped.
       </p>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Run the tests
@@ -249,9 +263,10 @@ npm run ask -- --user katie &quot;What did Madam Eva read in the cards?&quot;</p
       </p>
       <p>
         Ask the other two again. Both still get through, because each has a
-        chunk that scores well. The gate can't tell a misheard name from a right
-        one, and it can't tell a chunk about rolling dice from a chunk that
-        names who rolled. The second fix is in the prompt.
+        <a class="term" href="definitions.html#chunk">chunk</a> that scores
+        well. The gate can't tell a misheard name from a right one, and it can't
+        tell a chunk about rolling dice from a chunk that names who rolled. The
+        second fix is in the prompt.
       </p>
       <h2 id="step-7">
         <span class="n"><span>7</span></span> Rewrite your refusal instruction
@@ -300,7 +315,8 @@ npm run ask -- --user katie &quot;Who did the banshees at the windmill look like
         which asks it stops and lets through.
       </p>
       <p class="shape">
-        k ___, and "I don't know" under a best score of ___, because ___.
+        <a class="term" href="definitions.html#k">k</a> ___, and "I don't know"
+        under a best score of ___, because ___.
       </p>
 
       <div class="card">

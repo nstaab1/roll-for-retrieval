@@ -5,6 +5,7 @@
 import path from "node:path";
 import * as choices from "../src/choices.ts";
 import { sourceOf } from "../src/citation.ts";
+import { openStep } from "../src/guide.ts";
 import { search } from "../src/search.ts";
 import {
   countChunks,
@@ -18,7 +19,7 @@ import {
 export function kFrom({ RETRIEVAL_K }: Pick<typeof choices, "RETRIEVAL_K">) {
   if (RETRIEVAL_K === null) {
     throw new Error(
-      "Pick RETRIEVAL_K in src/choices.ts. Open guide/act-3.html, step 4.",
+      `Pick RETRIEVAL_K in src/choices.ts. ${openStep("act-3", 4)}`,
     );
   }
   return RETRIEVAL_K;

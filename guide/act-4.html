@@ -55,19 +55,29 @@
         <span class="n"><span>1</span></span> Add <code>rerank</code>
       </h2>
       <p>
-        Open <code>src/rerank.ts</code>. An embedding turns the question and
-        each chunk into vectors separately, so search only knows they're about
-        similar things. A reranker is a cross-encoder. It reads the question and
-        one chunk as a single input and scores how well the chunk answers it.
-        It's <code>Xenova/ms-marco-MiniLM-L-6-v2</code>, already in your
-        codespace, and it needs no key. It reads at most 512 tokens at once,
-        which is why Act 2's chunk sizes stop where they do.
+        Open <code>src/rerank.ts</code>. An
+        <a class="term" href="definitions.html#embedding">embedding</a> turns
+        the question and each
+        <a class="term" href="definitions.html#chunk">chunk</a> into
+        <a class="term" href="definitions.html#vector">vectors</a> separately,
+        so search only knows they're about similar things. A reranker is a
+        cross-encoder. It reads the question and one chunk as a single input and
+        scores how well the chunk answers it. It's
+        <code>Xenova/ms-marco-MiniLM-L-6-v2</code>, already in your codespace,
+        and it needs no key. It reads at most 512
+        <a class="term" href="definitions.html#token">tokens</a> at once, which
+        is why Act 2's chunk
+        <a class="term" href="definitions.html#size">sizes</a> stop where they
+        do.
       </p>
       <p class="replace">
-        In <code>src/rerank.ts</code>, replace this line with the code below it:
+        In <code>src/rerank.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-4.html, step 1.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-1, step 1.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -88,10 +98,16 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 1.&quot;);</pre
         </div>
         <div class="cards" style="--cols: 3">
           <div class="ncard" data-note="1">
-            <b><span class="badge">(1)</span> Depth is a hard cut.</b> A hit
-            past <code>depth</code> is never scored, so it can't reach the
-            prompt however well it answers. The last hour's wrong game night
-            turns on this line.
+            <b
+              ><span class="badge">(1)</span>
+              <a class="term" href="definitions.html#depth">Depth</a> is a hard
+              cut.</b
+            >
+            A <a class="term" href="definitions.html#hit">hit</a> past
+            <code>depth</code> is never scored, so it can't reach the prompt
+            however well it answers. The last hour's wrong game
+            <a class="term" href="definitions.html#night">night</a> turns on
+            this line.
           </div>
           <div class="ncard" data-note="2">
             <b
@@ -122,16 +138,19 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 1.&quot;);</pre
       </h2>
       <p>
         Open <code>src/context.ts</code>. This is context construction, where
-        the chunks you kept become the prompt. <code>answerRules</code> is
-        already there. It tells the model to use only the numbered sources and
-        to list the ones it used. Your refusal instruction goes right after it.
+        the <a class="term" href="definitions.html#chunk">chunks</a> you kept
+        become the prompt. <code>answerRules</code> is already there. It tells
+        the model to use only the numbered sources and to list the ones it used.
+        Your refusal instruction goes right after it.
       </p>
       <p class="replace">
-        In <code>src/context.ts</code>, replace this line with the code below
+        In <code>src/context.ts</code>, replace these lines with the code below
         it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-4.html, step 2.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-2, step 2.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -174,13 +193,17 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 2.&quot;);</pre
         Open <code>src/answer.ts</code>. The shipped client sends the prompt to
         <code>openai/gpt-6-sol</code>. <code>answerFormat</code> is already
         there: a JSON schema with the answer's text and a list of source
-        numbers. You turn those numbers back into the chunks they label.
+        numbers. You turn those numbers back into the
+        <a class="term" href="definitions.html#chunk">chunks</a> they label.
       </p>
       <p class="replace">
-        In <code>src/answer.ts</code>, replace this line with the code below it:
+        In <code>src/answer.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-4.html, step 3.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-3, step 3.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -223,9 +246,10 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 3.&quot;);</pre
               ><span class="badge">(8)</span> The citation comes from the
               row.</b
             >
-            The night and moment are copied from the chunk the store returned,
-            never from what the model wrote. The last hour's eval reads these
-            citations to check each answer used the right source.
+            The <a class="term" href="definitions.html#night">night</a> and
+            moment are copied from the chunk the store returned, never from what
+            the model wrote. The last hour's eval reads these citations to check
+            each answer used the right source.
           </div>
         </div>
       </div>
@@ -239,13 +263,18 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 3.&quot;);</pre
       <ul>
         <li>
           <b><code>RERANK_DEPTH</code></b> is how many of your
-          <code>RETRIEVAL_K</code> hits the reranker scores. Deeper finds an
-          answer search ranked low, and costs a little time on every question.
+          <code>RETRIEVAL_K</code>
+          <a class="term" href="definitions.html#hit">hits</a> the
+          <a class="term" href="definitions.html#reranker-score"
+            >reranker scores</a
+          >. Deeper finds an answer search ranked low, and costs a little time
+          on every question.
         </li>
         <li>
           <b><code>CHUNKS_KEPT</code></b> is how many of the best go into the
-          prompt. Each one costs input tokens on every question, and a weak one
-          gives the model something wrong to lean on.
+          prompt. Each one costs input
+          <a class="term" href="definitions.html#token">tokens</a> on every
+          question, and a weak one gives the model something wrong to lean on.
         </li>
         <li>
           <b><code>REFUSAL_INSTRUCTION</code></b> is what the model is told to
@@ -263,10 +292,13 @@ throw new Error(&quot;Not added yet. Open guide/act-4.html, step 3.&quot;);</pre
       </div>
       <p>
         Until all three are set, three tests fail and tell you which one to
-        pick. The rest run your reranker on a few short chunks, check the prompt
-        numbers every chunk with its source, and make a few real answer calls,
-        for well under a cent. The last one builds a small index from the start
-        of two nights and asks the Blinsky question through all of it.
+        pick. The rest run your reranker on a few short
+        <a class="term" href="definitions.html#chunk">chunks</a>, check the
+        prompt numbers every chunk with its source, and make a few real answer
+        calls, for well under a cent. The last one builds a small index from the
+        start of two
+        <a class="term" href="definitions.html#night">nights</a> and asks the
+        Blinsky question through all of it.
       </p>
       <h2 id="step-6">
         <span class="n"><span>6</span></span> Ask your pipeline
@@ -288,21 +320,26 @@ npm run ask -- --user katie &quot;What does Blinsky sell?&quot;</pre>
       <p>
         The first line says who you asked as and what
         <code>members.json</code> lets them see. Nothing reads that yet, so
-        every chunk can reach every asker. The last hour changes that.
+        every <a class="term" href="definitions.html#chunk">chunk</a> can reach
+        every asker. The last hour changes that.
       </p>
       <p>
-        Then comes the answer, and under it what it cites: a night and the
-        moment in it, or a document. Last come the chunks the prompt held, each
-        with its reranker score. Find the night it cites and check the moment
-        against the chunk's text.
+        Then comes the answer, and under it what it cites: a
+        <a class="term" href="definitions.html#night">night</a> and the moment
+        in it, or a document. Last come the chunks the prompt held, each with
+        its
+        <a class="term" href="definitions.html#reranker-score">reranker score</a
+        >. Find the night it cites and check the moment against the chunk's
+        text.
       </p>
       <h2 id="step-7">
         <span class="n"><span>7</span></span> Write it down
       </h2>
       <p>
         Open <code>DECISIONS.md</code> and write a line under <b>Reranking</b>:
-        the depth and chunks kept you picked, and what you saw in the scores
-        that makes them enough.
+        the <a class="term" href="definitions.html#depth">depth</a> and
+        <a class="term" href="definitions.html#chunks-kept">chunks kept</a> you
+        picked, and what you saw in the scores that makes them enough.
       </p>
       <p class="shape">Depth ___ and ___ kept, because ___.</p>
       <h2 id="step-8">
@@ -318,7 +355,9 @@ npm run ask -- --user katie &quot;What does Blinsky sell?&quot;</pre>
         <code>npm run catch-up -- 4</code>. It brings this act's code onto your
         branch and leaves your <code>choices.ts</code> as it is. If you haven't
         picked yet, <code>src/presenter-choices.ts</code> has the presenter's
-        depth, chunks kept and refusal instruction to start from.
+        <a class="term" href="definitions.html#depth">depth</a>,
+        <a class="term" href="definitions.html#chunks-kept">chunks kept</a> and
+        refusal instruction to start from.
       </div>
     </main>
     <script type="application/json" id="checks">
