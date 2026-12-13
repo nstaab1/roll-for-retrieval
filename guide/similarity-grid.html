@@ -52,11 +52,14 @@
         <span class="n"><span>1</span></span> Read the grid
       </h2>
       <p>
-        Each cell is the cosine similarity of two phrases, from
-        <code>openai/text-embedding-3-small</code>. It measures how close the
-        two vectors point: 1.00 is the same direction, and the lower the number,
-        the less alike in meaning. The darker a cell, the closer the pair. A
-        phrase against itself is always 1.00.
+        Each cell is the cosine
+        <a class="term" href="definitions.html#similarity">similarity</a> of two
+        phrases, from <code>openai/text-embedding-3-small</code>. It measures
+        how close the two
+        <a class="term" href="definitions.html#vector">vectors</a> point: 1.00
+        is the same direction, and the lower the number, the less alike in
+        meaning. The darker a cell, the closer the pair. A phrase against itself
+        is always 1.00.
       </p>
       <figure class="simgrid">
         <figcaption>
@@ -180,8 +183,8 @@
         well above <i>Blinsky</i> and <i>the toymaker</i> at 0.16. Blinsky is
         the toymaker, yet the model scores the toymaker nearer a blacksmith,
         another trade, than nearer his own name. It doesn't know a name is a
-        person, so a question that asks for him by name can miss the chunk about
-        him.
+        person, so a question that asks for him by name can miss the
+        <a class="term" href="definitions.html#chunk">chunk</a> about him.
       </p>
       <p>
         The highest pair off the diagonal is <i>Blinsky</i> and
@@ -203,10 +206,12 @@
         </button>
       </div>
       <p>
-        With a key set, it embeds the 8 phrases live, for under $0.000001, and
-        works out the cosine similarity in plain TypeScript, the same math
-        pgvector runs in Act 3. With no key, it prints the grid on this page and
-        says so.
+        With a key set, it
+        <a class="term" href="definitions.html#embedding">embeds</a> the 8
+        phrases live, for under $0.000001, and works out the cosine
+        <a class="term" href="definitions.html#similarity">similarity</a> in
+        plain TypeScript, the same math pgvector runs in Act 3. With no key, it
+        prints the grid on this page and says so.
       </p>
       <p>Now try your own. Put each phrase in quotes. It needs a key.</p>
       <div class="codewrap">
@@ -223,10 +228,12 @@ npm run quest:similarity -- &quot;Blinsky&quot; &quot;the man who makes toys&quo
         <span class="n"><span>3</span></span> What Act 3 does with it
       </h2>
       <p>
-        In Act 3 each chunk gets one vector, and a question gets one too. Search
-        returns the chunks whose vectors are nearest. A name, a place or a
-        paraphrase can all land near or far from the question, and you'll read
-        what comes back, mistakes included.
+        In Act 3 each
+        <a class="term" href="definitions.html#chunk">chunk</a> gets one
+        <a class="term" href="definitions.html#vector">vector</a>, and a
+        question gets one too. Search returns the chunks whose vectors are
+        nearest. A name, a place or a paraphrase can all land near or far from
+        the question, and you'll read what comes back, mistakes included.
       </p>
       <div class="card"><b>Ready?</b> Open <a href="act-3.html">Act 3</a>.</div>
     </main>

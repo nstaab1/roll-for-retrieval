@@ -20,7 +20,7 @@ describe("npm run ingest", () => {
   it("asks for each chunk value you haven't picked, and where to pick it", () => {
     assert.throws(
       () => settingsFrom({ CHUNK_SIZE: null, CHUNK_OVERLAP: 1 }),
-      /^Error: Pick CHUNK_SIZE in src\/choices\.ts\. Open guide\/act-2\.html, step 4\./,
+      /^Error: Pick CHUNK_SIZE in src\/choices\.ts\. Open https:\/\/nstaab1\.github\.io\/roll-for-retrieval\/act-2\.html#step-4, step 4\./,
     );
     assert.throws(
       () => settingsFrom({ CHUNK_SIZE: 600, CHUNK_OVERLAP: null }),
@@ -33,7 +33,7 @@ describe("npm run search", () => {
   it("asks for RETRIEVAL_K until you pick it", () => {
     assert.throws(
       () => kFrom({ RETRIEVAL_K: null }),
-      /^Error: Pick RETRIEVAL_K in src\/choices\.ts\. Open guide\/act-3\.html, step 4\.$/,
+      /^Error: Pick RETRIEVAL_K in src\/choices\.ts\. Open https:\/\/nstaab1\.github\.io\/roll-for-retrieval\/act-3\.html#step-4, step 4\.$/,
     );
     assert.equal(kFrom({ RETRIEVAL_K: 12 }), 12);
   });

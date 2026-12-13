@@ -52,7 +52,7 @@ describe("npm run ask", () => {
   it("asks for each choice you haven't picked, and the page that picks it", () => {
     assert.throws(
       () => settingsFrom({ ...allSet, RETRIEVAL_K: null }),
-      /^Error: Pick RETRIEVAL_K in src\/choices\.ts\. Open guide\/act-3\.html, step 4\.$/,
+      /^Error: Pick RETRIEVAL_K in src\/choices\.ts\. Open https:\/\/nstaab1\.github\.io\/roll-for-retrieval\/act-3\.html#step-4, step 4\.$/,
     );
     for (const name of [
       "RERANK_DEPTH",
@@ -62,7 +62,7 @@ describe("npm run ask", () => {
       assert.throws(
         () => settingsFrom({ ...allSet, [name]: null }),
         new RegExp(
-          `^Error: Pick ${name} in src/choices\\.ts\\. Open guide/act-4\\.html, step 4\\.$`,
+          `^Error: Pick ${name} in src/choices\\.ts\\. Open https://nstaab1\\.github\\.io/roll-for-retrieval/act-4\\.html#step-4, step 4\\.$`,
         ),
       );
     }
