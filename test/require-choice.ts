@@ -3,6 +3,7 @@
 // pick it, worded like a stub's message.
 import assert from "node:assert/strict";
 import * as choices from "../src/choices.ts";
+import { openStep } from "../src/guide.ts";
 
 export function choiceGuard<C extends object>(from: C) {
   return <K extends keyof C & string>(
@@ -13,7 +14,7 @@ export function choiceGuard<C extends object>(from: C) {
     const value = from[name];
     assert.ok(
       value !== null && value !== undefined,
-      `Pick ${name} in src/choices.ts. Open guide/${page}.html, step ${step}.`,
+      `Pick ${name} in src/choices.ts. ${openStep(page, step)}`,
     );
     return value;
   };

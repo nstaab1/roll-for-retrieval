@@ -28,12 +28,16 @@ export function chunkNight(
   size: number,
   overlap: number,
 ): Chunk[] {
-  throw new Error("Not added yet. Open guide/act-2.html, step 2.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-2, step 2.",
+  );
 }
 
 // Builds one chunk from its records.
 function toChunk(records: SegmentRecord[]): Chunk {
-  throw new Error("Not added yet. Open guide/act-2.html, step 3.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-3, step 3.",
+  );
 }
 
 // The records' text as one chunk holds it: joined by spaces.
