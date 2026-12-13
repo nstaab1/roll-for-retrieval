@@ -19,5 +19,7 @@ export interface SegmentRecord {
 // Turns one night's segments into records, in order, with Whisper's
 // repetition loops collapsed.
 export function clean(night: Night): SegmentRecord[] {
-  throw new Error("Not added yet. Open guide/act-2.html, step 1.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-1, step 1.",
+  );
 }

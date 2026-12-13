@@ -8,5 +8,7 @@ export const dontKnow = "I don't know.";
 // Whether the best of the reranked chunks scores at least `threshold`. When
 // none does, ask answers "I don't know" without calling the model.
 export function passesGate(ranked: Ranked[], threshold: number): boolean {
-  throw new Error("Not added yet. Open guide/fix-hallucination.html, step 3.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/fix-hallucination.html#step-3, step 3.",
+  );
 }

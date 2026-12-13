@@ -743,3 +743,34 @@ h2.flash {
   background: var(--accent);
   color: var(--accent-ink);
 }
+
+/* ---------- Defined words ---------- */
+/* A word the definitions page defines, linked at its first use in a step. A
+   dotted underline says "defined elsewhere" without shouting like a button. */
+a.term {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.terms {
+  margin: 8px 0 0;
+  max-width: 75ch;
+}
+.terms .entry {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin: 0 0 8px;
+  scroll-margin-top: 16px;
+}
+.terms .entry:target {
+  background: var(--accent-soft);
+}
+.terms dt {
+  font: 700 1rem var(--font-head);
+  margin: 0;
+}
+.terms dd {
+  margin: 2px 0 0;
+}

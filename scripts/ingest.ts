@@ -7,6 +7,7 @@ import path from "node:path";
 import * as choices from "../src/choices.ts";
 import { models } from "../src/config.ts";
 import { costLogPath, elapsedSince, readCostLog } from "../src/cost-log.ts";
+import { openStep } from "../src/guide.ts";
 import { buildIndex } from "../src/ingest.ts";
 import {
   countChunks,
@@ -30,7 +31,7 @@ export function settingsFrom({
   ] as const) {
     if (value === null) {
       throw new Error(
-        `Pick ${name} in src/choices.ts. Open guide/act-2.html, step 4.`,
+        `Pick ${name} in src/choices.ts. ${openStep("act-2", 4)}`,
       );
     }
   }

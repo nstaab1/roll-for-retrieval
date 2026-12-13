@@ -15,5 +15,7 @@ export async function rerank(
   hits: Hit[],
   depth: number,
 ): Promise<Ranked[]> {
-  throw new Error("Not added yet. Open guide/act-4.html, step 1.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-1, step 1.",
+  );
 }

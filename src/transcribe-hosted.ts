@@ -13,5 +13,7 @@ import { transcriptPaths, type HostedTranscript } from "./transcript.ts";
 export async function transcribeHosted(
   audio: string,
 ): Promise<HostedTranscript> {
-  throw new Error("Not added yet. Open guide/act-1.html, step 1.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-1, step 1.",
+  );
 }
