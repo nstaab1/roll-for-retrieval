@@ -92,6 +92,40 @@ describe("stream", () => {
     );
   });
 
+  it("keeps a three-word coincidence inside one long fork", () => {
+    const local = [
+      "Roll for damage and add up all the dice. How many did that come to?",
+      "Hang on, I need to count them again. Did that include the extra damage?",
+      "You think she is basically taking everything from you, your family,",
+      "their memories of you. Now you realize that they remember who you are.",
+      "In her final moment, what do you say to her?",
+    ].join(" ");
+    const hosted =
+      "You have advantage. She is basically considered restrained. Okay.";
+
+    assert.deepEqual(
+      forks(stream(segments(local), hosted)),
+      [{ kind: "fork", local: local.split(" "), hosted: hosted.split(" ") }],
+      'The two runs heard "she is basically" in different sentences. The whole stretch belongs in one box.',
+    );
+  });
+
+  it("keeps a shared phrase beside a small correction after a long gap", () => {
+    const pieces = stream(
+      segments(
+        "Roll for damage and add up all the dice. ".repeat(4) +
+          "Your weapon is silver.",
+      ),
+      "Your weapon is steel.",
+    );
+
+    assert.deepEqual(
+      pieces.filter((piece) => piece.kind === "same"),
+      [{ kind: "same", words: ["Your", "weapon", "is"] }],
+      'The runs agree on "Your weapon is" before they differ on the last word.',
+    );
+  });
+
   it("loses no word from either side", () => {
     const local = segments(
       "So Freya, the totem shatters.",
