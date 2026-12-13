@@ -48,11 +48,11 @@ interface Block {
 // 900 by 500; a whole night is 20,000 by 13,000 and would take gigabytes.
 const maxCells = 20_000_000;
 
-// A run of words both runs heard, at most `strayRun` long, between two
-// differences that add up to more than `strayGap` words, is a coincidence,
-// such as one "the" in a stretch the hosted run dropped.
-const strayRun = 2;
+// Treat one or two words as stray when the differences total more than
+// eight words. A longer phrase needs at least ten times its length in
+// differing words on each side, so a small correction keeps its context.
 const strayGap = 8;
+const gapRatio = 10;
 
 // The transcript as the page shows it: one text where both runs heard the
 // same words, and a fork where they didn't.
@@ -87,18 +87,28 @@ function shortTime(timestamp: string): string {
   return `${h * 60 + m}:${String(s).padStart(2, "0")}`;
 }
 
-// Aligns the two runs word by word, then unpairs the stray matches and aligns
-// what's left.
+// Unpair stray words first. Otherwise a single "the" can hide how much
+// of the transcript is missing on either side of a shared phrase.
 function align(local: Word[], hosted: Word[]): Block[] {
   const pairs = longestCommonWords(local, hosted);
-  const first = blocksFromPairs(pairs, local, hosted);
-  first.forEach((block, i) => {
-    if (!block.same || width(block.local) > strayRun) return;
-    const before = changed(first[i - 1]);
-    const after = changed(first[i + 1]);
-    if (!before || !after || before + after <= strayGap) return;
-    for (let l = block.local[0]; l < block.local[1]; l++) pairs[l] = -1;
-  });
+  const unpair = (
+    stray: (length: number, before: number, after: number) => boolean,
+  ) => {
+    const blocks = blocksFromPairs(pairs, local, hosted);
+    blocks.forEach((block, index) => {
+      if (!block.same) return;
+      const before = changed(blocks[index - 1]);
+      const after = changed(blocks[index + 1]);
+      if (before && after && stray(width(block.local), before, after)) {
+        pairs.fill(-1, ...block.local);
+      }
+    });
+  };
+  unpair((length, before, after) => length <= 2 && before + after > strayGap);
+  unpair(
+    (length, before, after) =>
+      length > 2 && Math.min(before, after) >= gapRatio * length,
+  );
   return blocksFromPairs(pairs, local, hosted);
 }
 
