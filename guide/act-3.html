@@ -47,25 +47,33 @@
         </div>
       </header>
       <div class="card">
-        <b>Similarity grid.</b> Before you embed anything, open the
-        <a href="similarity-grid.html">similarity grid</a> and see what an
-        embedding catches and misses in eight short phrases.
+        <b>Similarity grid.</b> Before you
+        <a class="term" href="definitions.html#embedding">embed</a> anything,
+        open the <a href="similarity-grid.html">similarity grid</a> and see what
+        an embedding catches and misses in eight short phrases.
       </div>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Add <code>embedChunks</code>
       </h2>
       <p>
-        Open <code>src/embed.ts</code>. An embedding model turns a text into a
-        vector, a long list of numbers, so that texts that mean similar things
-        get vectors that point in similar directions. The shipped client in
-        <code>src/hosted.ts</code> makes the call. You send it the chunks in
-        batches of 256.
+        Open <code>src/embed.ts</code>. An
+        <a class="term" href="definitions.html#embedding">embedding</a> model
+        turns a text into a
+        <a class="term" href="definitions.html#vector">vector</a>, a long list
+        of numbers, so that texts that mean similar things get vectors that
+        point in similar directions. The shipped client in
+        <code>src/hosted.ts</code> makes the call. You send it the
+        <a class="term" href="definitions.html#chunk">chunks</a> in batches of
+        256.
       </p>
       <p class="replace">
-        In <code>src/embed.ts</code>, replace this line with the code below it:
+        In <code>src/embed.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-3.html, step 1.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-1, step 1.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -106,9 +114,12 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 1.&quot;);</pre
               chunk.</b
             >
             <code>vectors[j]</code> belongs to <code>batch[j]</code>, and the
-            spread keeps the night, times, document and visibility beside it.
-            Get the pairing off by one and every chunk is filed under its
-            neighbour's meaning.
+            spread keeps the
+            <a class="term" href="definitions.html#night">night</a>, times,
+            document and
+            <a class="term" href="definitions.html#visibility">visibility</a>
+            beside it. Get the pairing off by one and every chunk is filed under
+            its neighbour's meaning.
           </div>
         </div>
       </div>
@@ -119,15 +130,19 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 1.&quot;);</pre
         Open <code>src/store.ts</code>. The vector store is PGlite, which is
         Postgres running inside Node, with the pgvector extension. The
         <code>chunks</code> table is already there. It has a column for
-        everything a chunk carries, <code>visibility</code> included, and an
-        <code>embedding</code> column of pgvector's <code>vector</code> type.
-        You write the insert.
+        everything a
+        <a class="term" href="definitions.html#chunk">chunk</a> carries,
+        <code>visibility</code> included, and an <code>embedding</code> column
+        of pgvector's <code>vector</code> type. You write the insert.
       </p>
       <p class="replace">
-        In <code>src/store.ts</code>, replace this line with the code below it:
+        In <code>src/store.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-3.html, step 2.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-2, step 2.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -154,9 +169,11 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 2.&quot;);</pre
           </div>
           <div class="ncard" data-note="5">
             <b><span class="badge">(5)</span> A column for everything.</b> Act 4
-            cites the night and <code>start_ms</code>, or the document, and the
-            last hour filters on <code>visibility</code>. A field left out here
-            is gone for every later step.
+            cites the
+            <a class="term" href="definitions.html#night">night</a> and
+            <code>start_ms</code>, or the document, and the last hour filters on
+            <code>visibility</code>. A field left out here is gone for every
+            later step.
           </div>
         </div>
       </div>
@@ -164,16 +181,22 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 2.&quot;);</pre
         <span class="n"><span>3</span></span> Add <code>search</code>
       </h2>
       <p>
-        Open <code>src/search.ts</code>. A search embeds the question, then asks
-        Postgres for the rows whose vectors are nearest it.
-        <code>&lt;=&gt;</code> is pgvector's cosine distance: 0 when two vectors
-        point the same way, and bigger the further apart they point.
+        Open <code>src/search.ts</code>. A search
+        <a class="term" href="definitions.html#embedding">embeds</a> the
+        question, then asks Postgres for the rows whose
+        <a class="term" href="definitions.html#vector">vectors</a> are nearest
+        it. <code>&lt;=&gt;</code> is pgvector's cosine
+        <a class="term" href="definitions.html#distance">distance</a>: 0 when
+        two vectors point the same way, and bigger the further apart they point.
       </p>
       <p class="replace">
-        In <code>src/search.ts</code>, replace this line with the code below it:
+        In <code>src/search.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-3.html, step 3.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-3, step 3.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -200,13 +223,18 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 3.&quot;);</pre
             >
             Each embedding model places texts in a space of its own, so a
             distance only means something between two vectors from the same
-            model. That's why the index records the model it was built with.
+            model. That's why the index keeps the model it was built with.
           </div>
           <div class="ncard" data-note="7">
-            <b><span class="badge">(7)</span> Nearest first, then stop at k.</b>
+            <b
+              ><span class="badge">(7)</span> Nearest first, then stop at
+              <a class="term" href="definitions.html#k">k</a>.</b
+            >
             <code>ORDER BY distance</code> puts the closest meaning first and
             <code>LIMIT</code> keeps k. Nothing in this query reads
-            <code>visibility</code> yet, so any chunk can come back to anyone.
+            <code>visibility</code> yet, so any
+            <a class="term" href="definitions.html#chunk">chunk</a> can come
+            back to anyone.
           </div>
         </div>
       </div>
@@ -219,8 +247,10 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 3.&quot;);</pre
       </h2>
       <p>
         Open <code>src/choices.ts</code> and fill in <code>RETRIEVAL_K</code>,
-        the number of chunks a search returns. In Act 4 the reranker reads all k
-        and keeps the best few for the prompt.
+        the number of <a class="term" href="definitions.html#chunk">chunks</a> a
+        search returns. In Act 4 the reranker reads all
+        <a class="term" href="definitions.html#k">k</a> and keeps the best few
+        for the prompt.
       </p>
       <ul>
         <li>
@@ -242,10 +272,15 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 3.&quot;);</pre
       </div>
       <p>
         Until <code>RETRIEVAL_K</code> is set, one test fails and tells you to
-        pick it. The rest embed a few short chunks for real, for well under a
-        cent. They check one vector per chunk, sent in batches; every field in
-        its column; nearest first; and the question embedded with the index's
-        model. One builds a small index from the start of one night and a DM
+        pick it. The rest
+        <a class="term" href="definitions.html#embedding">embed</a> a few short
+        <a class="term" href="definitions.html#chunk">chunks</a> for real, for
+        well under a cent. They check one
+        <a class="term" href="definitions.html#vector">vector</a> per chunk,
+        sent in batches; every field in its column; nearest first; and the
+        question embedded with the index's model. One builds a small index from
+        the start of one
+        <a class="term" href="definitions.html#night">night</a> and a DM
         document.
       </p>
       <h2 id="step-6">
@@ -253,20 +288,26 @@ throw new Error(&quot;Not added yet. Open guide/act-3.html, step 3.&quot;);</pre
       </h2>
       <p>
         The act 3 checkpoint ships an index at
-        <code>index/shipped.tar.gz</code>, built at chunk size 600, overlap 1,
-        with <code>openai/text-embedding-3-small</code>. If your chunk values
-        from Act 2 are the same, skip this step. If not, build one at yours:
+        <code>index/shipped.tar.gz</code>, built at
+        <a class="term" href="definitions.html#chunk">chunk</a>
+        <a class="term" href="definitions.html#size">size</a> 600,
+        <a class="term" href="definitions.html#overlap">overlap</a> 1, with
+        <code>openai/text-embedding-3-small</code>. If your chunk values from
+        Act 2 are the same, skip this step. If not, build one at yours:
       </p>
       <div class="codewrap">
         <pre class="code shell">npm run ingest</pre>
         <button class="copy" data-copy="npm%20run%20ingest">Copy</button>
       </div>
       <p>
-        It prints the nights it found, grouped by campaign, then loads the
-        documents. It runs your cleaning and chunker, embeds every chunk, and
-        saves <code>index/yours.tar.gz</code> with the values it was built at.
-        At the shipped values that's 1,021 chunks for about $0.003. From then
-        on, <code>npm run search</code> searches yours.
+        It prints the
+        <a class="term" href="definitions.html#night">nights</a> it found,
+        grouped by campaign, then loads the documents. It runs your cleaning and
+        chunker,
+        <a class="term" href="definitions.html#embedding">embeds</a> every
+        chunk, and saves <code>index/yours.tar.gz</code> with the values it was
+        built at. At the shipped values that's 1,021 chunks for about $0.003.
+        From then on, <code>npm run search</code> searches yours.
       </p>
       <h2 id="step-7">
         <span class="n"><span>7</span></span> Read what comes back
@@ -287,8 +328,11 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
       </div>
       <p>
         The first line says which index you searched and what it was built at.
-        Each hit gives its distance, then its night and the moment in it, or its
-        document, then its visibility.
+        Each <a class="term" href="definitions.html#hit">hit</a> gives its
+        <a class="term" href="definitions.html#distance">distance</a>, then its
+        <a class="term" href="definitions.html#night">night</a> and the moment
+        in it, or its document, then its
+        <a class="term" href="definitions.html#visibility">visibility</a>.
       </p>
       <p>
         The party burned the windmill in <code>barovia-2026-01-07</code>. At
@@ -298,9 +342,11 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
       </p>
       <p>
         Look for hits from other nights near the top. Distance measures how
-        alike the words and the topic are, not whether a chunk answers the
+        alike the words and the topic are, not whether a
+        <a class="term" href="definitions.html#chunk">chunk</a> answers the
         question. That's the job Act 4 gives the reranker, which reads the
-        question and each chunk together and sorts your k again. The last hour
+        question and each chunk together and sorts your
+        <a class="term" href="definitions.html#k">k</a> again. The last hour
         comes back to this question to see how far that gets you.
       </p>
       <h2 id="step-8">
@@ -308,8 +354,9 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
       </h2>
       <p>
         Open <code>DECISIONS.md</code> and write a line under <b>Retrieval</b>:
-        the k you picked, and what you saw in the list that makes it enough. The
-        last hour adds to this line.
+        the <a class="term" href="definitions.html#k">k</a> you picked, and what
+        you saw in the list that makes it enough. The last hour adds to this
+        line.
       </p>
       <p class="shape">k ___, because ___.</p>
       <h2 id="step-9">
@@ -324,7 +371,8 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         <b>Out of time, or the tests won't pass?</b> Run
         <code>npm run catch-up -- 3</code>. It brings this act's code and the
         shipped index onto your branch and leaves your
-        <code>choices.ts</code> as it is. If you haven't picked k yet,
+        <code>choices.ts</code> as it is. If you haven't picked
+        <a class="term" href="definitions.html#k">k</a> yet,
         <code>src/presenter-choices.ts</code> has the presenter's to start from.
       </div>
     </main>

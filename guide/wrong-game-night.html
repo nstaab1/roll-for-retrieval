@@ -71,16 +71,18 @@ npm run ask -- --user katie &quot;How did the party destroy the windmill?&quot;<
         The party burned the windmill on <code>barovia-2026-01-07</code>. At
         0:12:11 the DM says
         <i>The windmill starts to take off in flames.</i> Expect a refusal, or
-        an answer from another night. Read the chunks under the reply, which
-        <code>npm run ask</code> lists either way. Is one of them from
-        <code>barovia-2026-01-07</code> near 0:12:11?
+        an answer from another
+        <a class="term" href="definitions.html#night">night</a>. Read the
+        <a class="term" href="definitions.html#chunk">chunks</a> under the
+        reply, which <code>npm run ask</code> lists either way. Is one of them
+        from <code>barovia-2026-01-07</code> near 0:12:11?
       </p>
       <p>
         Probably not. Other Barovia nights mention the windmill far more often
         than the night it burns. Their chunks are full of the word, so search
         ranks them nearest the question, and the reranker sorts what search gave
         it. If a DM document turns up too, hold that thought. The access leak is
-        this hour's last segment.
+        this hour's last part.
       </p>
       <div class="card">
         <b>Already see it?</b> Your chunk values found the burning. Ask the
@@ -94,7 +96,9 @@ npm run ask -- --user katie &quot;How did the party destroy the windmill?&quot;<
       </h2>
       <p>
         Run the search from Act 3, which lists your
-        <code>RETRIEVAL_K</code> nearest chunks before the reranker sees them:
+        <code>RETRIEVAL_K</code> nearest
+        <a class="term" href="definitions.html#chunk">chunks</a> before the
+        reranker sees them:
       </p>
       <div class="codewrap">
         <pre class="code shell">
@@ -125,8 +129,9 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         <li>
           <b>It isn't in the list.</b> The reranker only sorts what search
           returns, so a deeper rerank can't reach it. Change
-          <code>CHUNK_SIZE</code> in <code>src/choices.ts</code> to another size
-          from Act 2's list: 300, 600, 900, 1200. Then rebuild your index.
+          <code>CHUNK_SIZE</code> in <code>src/choices.ts</code> to another
+          <a class="term" href="definitions.html#size">size</a> from Act 2's
+          list: 300, 600, 900, 1200. Then rebuild your index.
         </li>
       </ul>
       <div class="codewrap">
@@ -134,11 +139,13 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         <button class="copy" data-copy="npm%20run%20ingest">Copy</button>
       </div>
       <p>
-        The rebuild takes about a minute and costs about $0.003. A chunk's
-        vector stands for all of its text at once. At one size, the fire shares
-        a chunk with talk about other things, and the vector lands somewhere in
-        between. At another size the cuts fall elsewhere, and the chunk that
-        holds the fire can read more like the question.
+        The rebuild takes about a minute and costs about $0.003. A
+        <a class="term" href="definitions.html#chunk">chunk</a>'s
+        <a class="term" href="definitions.html#vector">vector</a> stands for all
+        of its text at once. At one size, the fire shares a chunk with talk
+        about other things, and the vector lands somewhere in between. At
+        another size the cuts fall elsewhere, and the chunk that holds the fire
+        can read more like the question.
       </p>
       <h2 id="step-4">
         <span class="n"><span>4</span></span> Ask again
@@ -154,14 +161,17 @@ npm run ask -- --user katie &quot;How did the party destroy the windmill?&quot;<
         </button>
       </div>
       <p>
-        Look for <code>barovia-2026-01-07</code> near 0:12:11 among the chunks
-        again. Once it's in the prompt, the answer can cite that night.
+        Look for <code>barovia-2026-01-07</code> near 0:12:11 among the
+        <a class="term" href="definitions.html#chunk">chunks</a> again. Once
+        it's in the prompt, the answer can cite that
+        <a class="term" href="definitions.html#night">night</a>.
       </p>
       <p>
-        Still missing? Try another size from the list, or the other knob. Then
-        ask the Blinsky question from Act 4 again too. A knob changes every
-        question, not only this one, and the next segment's eval measures what
-        yours did to the rest.
+        Still missing? Try another
+        <a class="term" href="definitions.html#size">size</a> from the list, or
+        the other knob. Then ask the Blinsky question from Act 4 again too. A
+        knob changes every question, not only this one, and the next part's eval
+        measures what yours did to the rest.
       </p>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Write it down

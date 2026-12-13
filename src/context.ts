@@ -16,5 +16,7 @@ export function buildPrompt(
   chunks: ChunkRow[],
   refusal: string,
 ): ChatCompletionMessageParam[] {
-  throw new Error("Not added yet. Open guide/act-4.html, step 2.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-2, step 2.",
+  );
 }

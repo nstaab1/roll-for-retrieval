@@ -43,5 +43,7 @@ export async function generateAnswer(
   messages: ChatCompletionMessageParam[],
   chunks: ChunkRow[],
 ): Promise<Answer> {
-  throw new Error("Not added yet. Open guide/act-4.html, step 3.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-4.html#step-3, step 3.",
+  );
 }

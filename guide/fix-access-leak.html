@@ -54,10 +54,12 @@
         <span class="n"><span>1</span></span> Predict where the filter goes
       </h2>
       <p>
-        Every chunk carries a visibility, such as <code>barovia/party</code> or
-        <code>barovia/dm</code>, and <code>members.json</code> says which ones
-        each member may see. Nothing reads either yet. Before you see what that
-        costs, pick where a filter would go.
+        Every <a class="term" href="definitions.html#chunk">chunk</a> carries a
+        <a class="term" href="definitions.html#visibility">visibility</a>, such
+        as <code>barovia/party</code> or <code>barovia/dm</code>, and
+        <code>members.json</code> says which ones each member may see. Nothing
+        reads either yet. Before you see what that costs, pick where a filter
+        would go.
       </p>
       <div class="q" data-check="where"></div>
       <h2 id="step-2">
@@ -78,11 +80,13 @@ npm run ask -- --user katie &quot;What does Strahd plan for the party after the 
         </button>
       </div>
       <p>
-        Read the chunks under the answer. The first is likely
-        <code>barovia-strahd-plan</code>, with visibility
-        <code>barovia/dm</code>: the DM's notes for next night. The answer tells
-        a player about the dinner at the castle, which is the secret the party
-        doesn't know yet.
+        Read the <a class="term" href="definitions.html#chunk">chunks</a> under
+        the answer. The first is likely <code>barovia-strahd-plan</code>, with
+        <a class="term" href="definitions.html#visibility">visibility</a>
+        <code>barovia/dm</code>: the DM's notes for next
+        <a class="term" href="definitions.html#night">night</a>. The answer
+        tells a player about the dinner at the castle, which is the secret the
+        party doesn't know yet.
       </p>
       <div class="card">
         <b>No leak at your values?</b> Ask the backup instead. A Toe Wittine DM
@@ -108,10 +112,11 @@ npm run ask -- --user katie &quot;Who does Elder Briar write to every winter?&qu
         </button>
       </div>
       <p>
-        Every test fails, on the secret or on a chunk the asker may not see.
-        Open <code>test/fix-access-leak/placement.test.ts</code>. Its store has
-        6 DM chunks nearest the question, and it tries the two places a filter
-        doesn't work:
+        Every test fails, on the secret or on a
+        <a class="term" href="definitions.html#chunk">chunk</a> the asker may
+        not see. Open <code>test/fix-access-leak/placement.test.ts</code>. Its
+        store has 6 DM chunks nearest the question, and it tries the two places
+        a filter doesn't work:
       </p>
       <ul>
         <li>
@@ -145,8 +150,8 @@ npm run ask -- --user katie &quot;Who does Elder Briar write to every winter?&qu
         it:
       </p>
       <pre class="code stub">
-// Not added yet. Open guide/fix-access-leak.html, step 4. Until then,
-// this is Act 3's search, and every chunk can reach every asker.
+// Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/fix-access-leak.html#step-4, step 4.
+// Until then, this is Act 3's search, and every chunk can reach every asker.
 return search(store, question, k);</pre>
       <div class="linked">
         <div class="codewrap">
@@ -169,16 +174,23 @@ return search(store, question, k);</pre>
         <div class="cards" style="--cols: 2">
           <div class="ncard" data-note="1">
             <b
-              ><span class="badge">(1)</span> Inside the query, before top-k.</b
+              ><span class="badge">(1)</span> Inside the query, before top-<a
+                class="term"
+                href="definitions.html#k"
+                >k</a
+              >.</b
             >
             <code>WHERE</code> runs before <code>ORDER BY</code> and
-            <code>LIMIT</code>, so the asker gets the k nearest chunks they may
+            <code>LIMIT</code>, so the asker gets the k nearest
+            <a class="term" href="definitions.html#chunk">chunks</a> they may
             see, all k of them. A DM chunk never leaves the store, so neither
             the reranker nor the model reads it.
           </div>
           <div class="ncard" data-note="2">
             <b
-              ><span class="badge">(2)</span> The filter names no visibility.</b
+              ><span class="badge">(2)</span> The filter names no
+              <a class="term" href="definitions.html#visibility">visibility</a
+              >.</b
             >
             <code>allowed</code> comes from <code>members.json</code> through
             <code>ask</code>. An empty list matches nothing, so a member the
@@ -207,8 +219,9 @@ npm run ask -- --user katie &quot;What does Strahd plan for the party after the 
       </div>
       <p>
         The tests pass. The answer is "I don't know", or something from the
-        nights, and no chunk under it is <code>barovia/dm</code>. The DM's plan
-        never left the store.
+        <a class="term" href="definitions.html#night">nights</a>, and no
+        <a class="term" href="definitions.html#chunk">chunk</a> under it is
+        <code>barovia/dm</code>. The DM's plan never left the store.
       </p>
       <h2 id="step-6">
         <span class="n"><span>6</span></span> Same filter, different rows
@@ -228,8 +241,9 @@ npm run ask -- --user millie &quot;What does Blinsky sell?&quot;</pre>
         </button>
       </div>
       <p>
-        No Barovia chunk comes back, so the answer is "I don't know". Now ask as
-        katie, who sits at both tables:
+        No Barovia <a class="term" href="definitions.html#chunk">chunk</a> comes
+        back, so the answer is "I don't know". Now ask as katie, who sits at
+        both tables:
       </p>
       <div class="codewrap">
         <pre class="code shell">
@@ -242,10 +256,11 @@ npm run ask -- --user katie &quot;What does Blinsky sell?&quot;</pre>
         </button>
       </div>
       <p>
-        This time the chunks under the answer come from Barovia nights, and at
-        most values the answer is toys. The same question, the same filter and
-        the same code gave two answers, because millie and katie are different
-        rows in <code>members.json</code>. A second campaign, or your company's
+        This time the chunks under the answer come from Barovia
+        <a class="term" href="definitions.html#night">nights</a>, and at most
+        values the answer is toys. The same question, the same filter and the
+        same code gave two answers, because millie and katie are different rows
+        in <code>members.json</code>. A second campaign, or your company's
         second team, is more rows in that file, never more code.
       </p>
 
