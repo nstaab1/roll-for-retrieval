@@ -56,7 +56,9 @@
         petrified.
       </p>
       <p>
-        The cutter counts characters and ignores where segments end, on purpose.
+        The cutter counts characters and ignores where
+        <a class="term" href="definitions.html#segment">segments</a> end, on
+        purpose.
       </p>
       <figure class="cuts" data-size="200">
         <figcaption>200 characters: 7 chunks, 2 words cut in two</figcaption>
@@ -156,7 +158,8 @@
         </div>
       </figure>
       <p>
-        At 800, the cut lands inside a place name. Chunk 1 ends
+        At 800, the cut lands inside a place name.
+        <a class="term" href="definitions.html#chunk">Chunk</a> 1 ends
         <i>Elderhe</i> and chunk 2 starts <i>art</i>. Ask where Freya's home is,
         and neither chunk has the name.
       </p>
@@ -175,13 +178,15 @@
         </button>
       </div>
       <p>
-        It prints the same 3 cuts as tables, one numbered row per chunk, with a
-        line where the page draws each gold break. It reads the transcript on
-        your machine and calls no model, so it spends nothing.
+        It prints the same 3 cuts as tables, one numbered row per
+        <a class="term" href="definitions.html#chunk">chunk</a>, with a line
+        where the page draws each gold break. It reads the transcript on your
+        machine and calls no model, so it spends nothing.
       </p>
       <p>
-        Now try a size of your own. Find a size that keeps the place name whole,
-        then count the words it still splits.
+        Now try a <a class="term" href="definitions.html#size">size</a> of your
+        own. Find a size that keeps the place name whole, then count the words
+        it still splits.
       </p>
       <div class="codewrap">
         <pre class="code shell">npm run quest:chunks -- --size 500</pre>
@@ -196,9 +201,12 @@
         <span class="n"><span>3</span></span> What your chunker does instead
       </h2>
       <p>
-        In Act 2 you write a chunker that closes a chunk between segments, never
+        In Act 2 you write a chunker that closes a
+        <a class="term" href="definitions.html#chunk">chunk</a> between
+        <a class="term" href="definitions.html#segment">segments</a>, never
         inside one, so no word is cut in two. A fact can still fall across a
-        break between segments, and that's what overlap is for.
+        break between segments, and that's what
+        <a class="term" href="definitions.html#overlap">overlap</a> is for.
       </p>
       <div class="card"><b>Ready?</b> Open <a href="act-2.html">Act 2</a>.</div>
     </main>

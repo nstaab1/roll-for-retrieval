@@ -49,27 +49,37 @@
       <div class="card">
         <b>Chunk viewer.</b> Before you write a chunker, open the
         <a href="chunk-viewer.html">chunk viewer</a> and see where a cutter that
-        ignores segments cuts a scene from the windmill finale.
+        ignores
+        <a class="term" href="definitions.html#segment">segments</a> cuts a
+        scene from the windmill finale.
       </div>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Add <code>clean</code>
       </h2>
       <p>
-        Open <code>src/clean.ts</code>. Cleaning turns a night's segments into
-        records: the text, when it was said, which night and campaign it's from,
-        and who may see it.
+        Open <code>src/clean.ts</code>. Cleaning turns a
+        <a class="term" href="definitions.html#night">night</a>'s
+        <a class="term" href="definitions.html#segment">segments</a> into
+        <a class="term" href="definitions.html#record">records</a>: the text,
+        when it was said, which night and campaign it's from, and who may see
+        it.
       </p>
       <p>
-        It also fixes one of Whisper's habits. On a long stretch of table noise
-        it can get stuck and write the same segment again and again. In Toe
-        Wittine's first game night it wrote <i>Over-packed a little bit.</i> 277
-        times in a row.
+        It also fixes one of Whisper's habits, the
+        <a class="term" href="definitions.html#repetition-loop"
+          >repetition loop</a
+        >. On a long stretch of table noise it can get stuck and write the same
+        segment again and again. In Toe Wittine's first game night it wrote
+        <i>Over-packed a little bit.</i> 277 times in a row.
       </p>
       <p class="replace">
-        In <code>src/clean.ts</code>, replace this line with the code below it:
+        In <code>src/clean.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-2.html, step 1.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-1, step 1.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -90,7 +100,11 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 1.&quot;);</pre
         </div>
         <div class="cards" style="--cols: 3">
           <div class="ncard" data-note="1">
-            <b><span class="badge">(1)</span> Visibility from the campaign.</b>
+            <b
+              ><span class="badge">(1)</span>
+              <a class="term" href="definitions.html#visibility">Visibility</a>
+              from the campaign.</b
+            >
             Every night gets <code>&lt;campaign&gt;/party</code>, because
             whatever the DM says at the table, the players heard. DM-only
             content lives in DM documents instead, and the last hour's filter
@@ -105,8 +119,8 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 1.&quot;);</pre
           <div class="ncard" data-note="3">
             <b><span class="badge">(3)</span> Collapse the loop.</b> Only a run
             in a row collapses, since the same words later in the night are a
-            new moment. Without this line, one stuck sentence fills chunk after
-            chunk.
+            new moment. Without this line, one stuck sentence fills
+            <a class="term" href="definitions.html#chunk">chunk</a> after chunk.
           </div>
         </div>
       </div>
@@ -115,15 +129,23 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 1.&quot;);</pre
       </h2>
       <p>
         Now the chunker. Open <code>src/chunk.ts</code>.
-        <code>chunkNight</code> walks one night's records in order and closes a
-        chunk when the next segment won't fit. <code>size</code> counts
-        characters. <code>overlap</code> counts segments.
+        <code>chunkNight</code> walks one
+        <a class="term" href="definitions.html#night">night</a>'s
+        <a class="term" href="definitions.html#record">records</a> in order and
+        closes a <a class="term" href="definitions.html#chunk">chunk</a> when
+        the next
+        <a class="term" href="definitions.html#segment">segment</a> won't fit.
+        <code>size</code> counts characters. <code>overlap</code> counts
+        segments.
       </p>
       <p class="replace">
-        In <code>src/chunk.ts</code>, replace this line with the code below it:
+        In <code>src/chunk.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-2.html, step 2.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-2, step 2.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -147,25 +169,31 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 2.&quot;);</pre
             <b><span class="badge">(4)</span> Close before it overflows.</b> The
             check runs before the segment goes in, so a chunk is whole segments
             and only goes over <code>size</code> when one segment is longer than
-            that by itself. That segment gets a chunk of its own.
+            that by itself, an
+            <a class="term" href="definitions.html#oversize-segment"
+              >oversize segment</a
+            >. It gets a chunk of its own.
           </div>
           <div class="ncard" data-note="5">
             <b><span class="badge">(5)</span> Repeat the last few segments.</b>
             <code>overlap</code> counts segments, so a question at the end of
             one chunk and its answer at the start of the next end up together.
-            The price: repeated segments are embedded, stored and paid for
-            twice.
+            The price: repeated segments are
+            <a class="term" href="definitions.html#embedding">embedded</a>,
+            stored and paid for twice.
           </div>
           <div class="ncard" data-note="6">
             <b><span class="badge">(6)</span> Make room for the new segment.</b>
             If the repeated segments and the new one are already over
             <code>size</code>, drop repeated segments from the front. Without
-            this line a big overlap could fill a chunk with nothing new.
+            this line a big
+            <a class="term" href="definitions.html#overlap">overlap</a> could
+            fill a chunk with nothing new.
           </div>
           <div class="ncard" data-note="7">
             <b><span class="badge">(7)</span> Close the last chunk.</b> The loop
             only closes a chunk when a segment doesn't fit, and a night's last
-            chunk never hits that. Leave this out and the end of every night
+            chunk never reaches that. Leave this out and the end of every night
             goes missing.
           </div>
         </div>
@@ -178,15 +206,19 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 2.&quot;);</pre
         <span class="n"><span>3</span></span> Add <code>toChunk</code>
       </h2>
       <p>
-        A chunk is more than its text. It carries what Act 4 needs to cite it
-        and what the last hour needs to filter it. Replace the
-        <code>throw</code> in <code>toChunk</code>, in the same file.
+        A <a class="term" href="definitions.html#chunk">chunk</a> is more than
+        its text. It carries what Act 4 needs to cite it and what the last hour
+        needs to filter it. Replace the <code>throw</code> in
+        <code>toChunk</code>, in the same file.
       </p>
       <p class="replace">
-        In <code>src/chunk.ts</code>, replace this line with the code below it:
+        In <code>src/chunk.ts</code>, replace these lines with the code below
+        it:
       </p>
       <pre class="code stub">
-throw new Error(&quot;Not added yet. Open guide/act-2.html, step 3.&quot;);</pre>
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-3, step 3.&quot;,
+);</pre>
       <div class="linked">
         <div class="codewrap">
           <div class="filebar">
@@ -211,9 +243,12 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 3.&quot;);</pre
               ><span class="badge">(8)</span> Where it came from, and who may
               see it.</b
             >
-            Act 4 cites the night and the start time, and the last hour filters
-            on visibility. If the chunk doesn't carry them, nothing later in the
-            pipeline can get them back.
+            Act 4 cites the
+            <a class="term" href="definitions.html#night">night</a> and the
+            start time, and the last hour filters on
+            <a class="term" href="definitions.html#visibility">visibility</a>.
+            If the chunk doesn't carry them, nothing later in the pipeline can
+            get them back.
           </div>
         </div>
       </div>
@@ -228,17 +263,24 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 3.&quot;);</pre
       </p>
       <ul>
         <li>
-          <b>Smaller chunks</b> match a question tightly, but a fact can get
-          split: a name in one chunk, what happened to it in the next.
+          <b
+            >Smaller <a class="term" href="definitions.html#chunk">chunks</a></b
+          >
+          match a question tightly, but a fact can get split: a name in one
+          chunk, what happened to it in the next.
         </li>
         <li>
           <b>Bigger chunks</b> keep facts together, but each covers more of the
-          night, its embedding says less about any one moment, and every chunk
-          in a prompt costs more tokens.
+          <a class="term" href="definitions.html#night">night</a>, its
+          <a class="term" href="definitions.html#embedding">embedding</a> says
+          less about any one moment, and every chunk in a prompt costs more
+          <a class="term" href="definitions.html#token">tokens</a>.
         </li>
         <li>
-          <b>Overlap</b> of a segment or two rescues a fact split at a boundary.
-          More than that mostly repeats text.
+          <b><a class="term" href="definitions.html#overlap">Overlap</a></b> of
+          a <a class="term" href="definitions.html#segment">segment</a> or two
+          rescues a fact split at a boundary. More than that mostly repeats
+          text.
         </li>
       </ul>
       <p>
@@ -256,17 +298,24 @@ throw new Error(&quot;Not added yet. Open guide/act-2.html, step 3.&quot;);</pre
       </div>
       <p>
         Until both values are set, two tests fail and tell you which one to
-        pick. The rest run your chunker on a night from each campaign: whole
-        segments, in order, within size, the overlap you asked for, and the
-        night, times, campaign and visibility on every chunk.
+        pick. The rest run your chunker on a
+        <a class="term" href="definitions.html#night">night</a> from each
+        campaign: whole
+        <a class="term" href="definitions.html#segment">segments</a>, in order,
+        within <a class="term" href="definitions.html#size">size</a>, the
+        <a class="term" href="definitions.html#overlap">overlap</a> you asked
+        for, and the night, times, campaign and
+        <a class="term" href="definitions.html#visibility">visibility</a> on
+        every <a class="term" href="definitions.html#chunk">chunk</a>.
       </p>
       <h2 id="step-6">
         <span class="n"><span>6</span></span> Write it down
       </h2>
       <p>
         Open <code>DECISIONS.md</code> and write a line under <b>Chunking</b>:
-        the size and overlap you picked, and what you'd point to if someone in a
-        design review asked why.
+        the <a class="term" href="definitions.html#size">size</a> and
+        <a class="term" href="definitions.html#overlap">overlap</a> you picked,
+        and what you'd point to if someone in a design review asked why.
       </p>
       <p class="shape">Size ___, overlap ___, because ___.</p>
       <h2 id="step-7">
