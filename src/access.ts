@@ -13,7 +13,7 @@ export async function searchVisible(
   k: number,
   allowed: string[],
 ): Promise<Hit[]> {
-  // Not added yet. Open guide/fix-access-leak.html, step 4. Until then,
-  // this is Act 3's search, and every chunk can reach every asker.
+  // Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/fix-access-leak.html#step-4, step 4.
+  // Until then, this is Act 3's search, and every chunk can reach every asker.
   return search(store, question, k);
 }

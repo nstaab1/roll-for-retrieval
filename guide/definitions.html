@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reference: Words That Blur</title>
+    <link rel="stylesheet" href="guide.css" />
+    <script src="guide.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="kicker">
+          <svg
+            class="d20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 2 21 7v10l-9 5-9-5V7z" />
+            <path
+              d="M12 2 7.5 9.5h9zM7.5 9.5 3 7M16.5 9.5 21 7M7.5 9.5 12 17l4.5-7.5M12 17v5M12 17H3M12 17h9"
+            />
+          </svg>
+          Roll for Retrieval · Reference
+        </div>
+        <div>
+          <h1>Words That Blur</h1>
+          <p class="lede">
+            A few words in this guide sound alike and count different things. A
+            segment is not a chunk, and chunk size counts characters while
+            overlap counts segments. This page defines each one. The other pages
+            link a word here the first time it comes up in a step.
+          </p>
+        </div>
+      </header>
+      <figure class="compare">
+        <figcaption>What each one counts.</figcaption>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Word</th>
+              <th scope="col">Counts</th>
+              <th scope="col">You set it as</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#size">Size</a></td>
+              <td><b>characters</b> in a chunk</td>
+              <td><code>CHUNK_SIZE</code></td>
+            </tr>
+            <tr>
+              <td><a href="#overlap">Overlap</a></td>
+              <td><b>segments</b> a chunk repeats</td>
+              <td><code>CHUNK_OVERLAP</code></td>
+            </tr>
+            <tr>
+              <td><a href="#token">Token</a></td>
+              <td>what a model reads and bills by, about four characters</td>
+              <td>nothing: the model sets it</td>
+            </tr>
+            <tr>
+              <td><a href="#k">k</a></td>
+              <td><b>chunks</b> search returns</td>
+              <td><code>RETRIEVAL_K</code></td>
+            </tr>
+            <tr>
+              <td><a href="#depth">Depth</a></td>
+              <td><b>chunks</b> the reranker scores</td>
+              <td><code>RERANK_DEPTH</code></td>
+            </tr>
+            <tr>
+              <td><a href="#chunks-kept">Chunks kept</a></td>
+              <td><b>chunks</b> in the prompt</td>
+              <td><code>CHUNKS_KEPT</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        Three of them count chunks at three stages. Search returns
+        <a href="#k">k</a> hits, the reranker scores the first
+        <a href="#depth">depth</a> of them, and the prompt keeps the best few,
+        which is <a href="#chunks-kept">chunks kept</a>.
+      </p>
+      <h2 id="act-2">Act 2: clean and chunk</h2>
+      <p>
+        Whisper writes segments. Cleaning turns them into records, and the
+        chunker cuts a night's records into chunks.
+      </p>
+      <dl class="terms">
+        <div class="entry" id="night">
+          <dt>Night</dt>
+          <dd>
+            One recorded game night, a whole transcript. Every segment, record
+            and chunk belongs to one night, and an answer cites the night and
+            the moment in it.
+          </dd>
+        </div>
+        <div class="entry" id="segment">
+          <dt>Segment</dt>
+          <dd>
+            One line Whisper writes: a start time, an end time and some text.
+            The chunker never cuts inside one.
+          </dd>
+        </div>
+        <div class="entry" id="repetition-loop">
+          <dt>Repetition loop</dt>
+          <dd>
+            Whisper writing one segment again and again in a row, usually over
+            table noise. Cleaning keeps the first and drops the rest.
+          </dd>
+        </div>
+        <div class="entry" id="record">
+          <dt>Record</dt>
+          <dd>
+            A segment after cleaning. It carries its night, its start and end,
+            its campaign and its visibility, which is what the chunker builds
+            chunks from.
+          </dd>
+        </div>
+        <div class="entry" id="chunk">
+          <dt>Chunk</dt>
+          <dd>
+            A run of whole segments from one night. Act 3 embeds it, search
+            returns it and Act 4 cites it. It carries its segments' night,
+            times, campaign and visibility.
+          </dd>
+        </div>
+        <div class="entry" id="size">
+          <dt>Size</dt>
+          <dd>
+            The most characters a chunk may hold. It counts <b>characters</b>,
+            not tokens and not segments. You set it as <code>CHUNK_SIZE</code>.
+          </dd>
+        </div>
+        <div class="entry" id="overlap">
+          <dt>Overlap</dt>
+          <dd>
+            How many segments a chunk repeats from the one before it. It counts
+            <b>segments</b>, not characters. You set it as
+            <code>CHUNK_OVERLAP</code>.
+          </dd>
+        </div>
+        <div class="entry" id="oversize-segment">
+          <dt>Oversize segment</dt>
+          <dd>
+            A segment longer than size on its own. It gets a chunk to itself and
+            goes over size, the one case a chunk does.
+          </dd>
+        </div>
+        <div class="entry" id="token">
+          <dt>Token</dt>
+          <dd>
+            What a model's input limit and price are counted in, about four
+            characters of English. Chunk size counts characters, but the
+            reranker reads at most 512 tokens, the question and the chunk
+            together.
+          </dd>
+        </div>
+        <div class="entry" id="visibility">
+          <dt>Visibility</dt>
+          <dd>
+            A tag saying who may see something, such as
+            <code>barovia/party</code>. Cleaning tags every record with its
+            night's campaign and <code>party</code>, each chunk carries the tag
+            from its segments, and the last hour filters on it.
+          </dd>
+        </div>
+      </dl>
+      <h2 id="act-3">Act 3: embed and search</h2>
+      <dl class="terms">
+        <div class="entry" id="vector">
+          <dt>Vector</dt>
+          <dd>
+            A list of numbers that stands for what one text means. A chunk gets
+            one when it is embedded, and a question gets one when it is
+            searched.
+          </dd>
+        </div>
+        <div class="entry" id="embedding">
+          <dt>Embedding</dt>
+          <dd>
+            Turning a text into a vector, and the vector you get back. Only two
+            vectors from the same model can be compared.
+          </dd>
+        </div>
+        <div class="entry" id="similarity">
+          <dt>Similarity</dt>
+          <dd>
+            How closely two vectors point the same way, from -1 to 1. 1.00 is
+            the same direction, and <b>higher is closer</b>. The similarity grid
+            shows it for 8 phrases.
+            <a href="#three-numbers"
+              >Side by side with distance and reranker score.</a
+            >
+          </dd>
+        </div>
+        <div class="entry" id="distance">
+          <dt>Distance</dt>
+          <dd>
+            How far apart two vectors are, which is 1 minus their similarity, so
+            from 0 to 2. 0 is the same direction and <b>lower is nearer</b>.
+            Search sorts by it. It says how near a chunk sits, not whether it
+            answers. <a href="#three-numbers">Side by side.</a>
+          </dd>
+        </div>
+        <div class="entry" id="hit">
+          <dt>Hit</dt>
+          <dd>
+            A chunk that search returns, with its distance, its night and the
+            moment in it, and its visibility.
+          </dd>
+        </div>
+        <div class="entry" id="k">
+          <dt>k</dt>
+          <dd>
+            How many hits search returns, nearest first. It counts
+            <b>chunks</b>. You set it as <code>RETRIEVAL_K</code>. The first of
+            three counts of chunks: <a href="#depth">depth</a> and
+            <a href="#chunks-kept">chunks kept</a> are the other two.
+          </dd>
+        </div>
+      </dl>
+      <h2 id="act-4">Act 4: rerank and answer</h2>
+      <dl class="terms">
+        <div class="entry" id="reranker-score">
+          <dt>Reranker score</dt>
+          <dd>
+            How well a chunk answers the question, from 0 to 1, found by reading
+            the two together. <b>Higher is better</b>. The reranker sorts by it,
+            and the last hour's relevance gate reads it. Distance never does.
+            <a href="#three-numbers">Side by side.</a>
+          </dd>
+        </div>
+        <div class="entry" id="depth">
+          <dt>Depth</dt>
+          <dd>
+            How many of search's hits the reranker scores, counted from the top.
+            The rest never reach the prompt. It counts <b>chunks</b>, and you
+            set it as <code>RERANK_DEPTH</code>.
+          </dd>
+        </div>
+        <div class="entry" id="chunks-kept">
+          <dt>Chunks kept</dt>
+          <dd>
+            How many of the best-scored chunks go into the prompt. Each one
+            costs input tokens on every question. You set it as
+            <code>CHUNKS_KEPT</code>.
+          </dd>
+        </div>
+      </dl>
+      <h2 id="three-numbers">Three numbers, side by side</h2>
+      <p>
+        Three numbers say how close or how good a chunk is. They don't run the
+        same way, so check which one you're reading.
+      </p>
+      <figure class="compare">
+        <figcaption>Similarity, distance and reranker score.</figcaption>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col"><a href="#similarity">Similarity</a></th>
+              <th scope="col"><a href="#distance">Distance</a></th>
+              <th scope="col"><a href="#reranker-score">Reranker score</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Reads</td>
+              <td>two vectors</td>
+              <td>two vectors</td>
+              <td>the question and one chunk, together</td>
+            </tr>
+            <tr>
+              <td>Better is</td>
+              <td><b>higher</b></td>
+              <td><b>lower</b></td>
+              <td><b>higher</b></td>
+            </tr>
+            <tr>
+              <td>Range</td>
+              <td>-1 to 1, and 1.00 is the same direction</td>
+              <td>0 to 2, and 0 is the same direction</td>
+              <td>0 to 1</td>
+            </tr>
+            <tr>
+              <td>Shown by</td>
+              <td>the similarity grid</td>
+              <td>search, on every hit</td>
+              <td>the Act 4 answer, on every chunk the prompt held</td>
+            </tr>
+            <tr>
+              <td>Decides</td>
+              <td>nothing in the pipeline</td>
+              <td>the order search returns</td>
+              <td>the order after reranking, and the relevance gate</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        Distance is 1 minus similarity, so those two say the same thing the
+        opposite way round. The reranker score is a different measure. It can
+        say a near chunk doesn't answer the question, which distance can't.
+      </p>
+    </main>
+    <script type="application/json" id="checks">
+      {}
+    </script>
+  </body>
+</html>

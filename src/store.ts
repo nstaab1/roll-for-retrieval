@@ -181,5 +181,7 @@ export async function indexChunks(
   store: Store,
   chunks: EmbeddedChunk[],
 ): Promise<void> {
-  throw new Error("Not added yet. Open guide/act-3.html, step 2.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-2, step 2.",
+  );
 }

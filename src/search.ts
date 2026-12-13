@@ -8,5 +8,7 @@ export async function search(
   question: string,
   k: number,
 ): Promise<Hit[]> {
-  throw new Error("Not added yet. Open guide/act-3.html, step 3.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-3, step 3.",
+  );
 }

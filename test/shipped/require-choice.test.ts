@@ -12,7 +12,7 @@ describe("a choice guard", () => {
     assert.throws(() => requireChoice("CHUNK_SIZE", "act-2", 3), {
       name: "AssertionError",
       message:
-        "Pick CHUNK_SIZE in src/choices.ts. Open guide/act-2.html, step 3.",
+        "Pick CHUNK_SIZE in src/choices.ts. Open https://nstaab1.github.io/roll-for-retrieval/act-2.html#step-3, step 3.",
     });
   });
 

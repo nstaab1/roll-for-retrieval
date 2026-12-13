@@ -13,5 +13,7 @@ export async function embedChunks(
   chunks: ChunkRow[],
   model: string,
 ): Promise<EmbeddedChunk[]> {
-  throw new Error("Not added yet. Open guide/act-3.html, step 1.");
+  throw new Error(
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-3.html#step-1, step 1.",
+  );
 }

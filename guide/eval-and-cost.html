@@ -54,11 +54,12 @@
       </h2>
       <p>
         The eval set is <code>eval-set.json</code>. Each question names the
-        night or document that answers it. 7 are one per night, 1 only the party
-        document answers, and 2 have no answer anywhere, so they pass only by
-        refusing. Every question is asked as <code>katie</code>, who sits at
-        both tables and may see every answer. That way the score means the same
-        before and after the access leak is fixed.
+        <a class="term" href="definitions.html#night">night</a> or document that
+        answers it. 7 are one per night, 1 only the party document answers, and
+        2 have no answer anywhere, so they pass only by refusing. Every question
+        is asked as <code>katie</code>, who sits at both tables and may see
+        every answer. That way the score means the same before and after the
+        access leak is fixed.
       </p>
       <div class="codewrap">
         <pre class="code shell">npm run eval</pre>
@@ -74,10 +75,12 @@
       </h2>
       <ul>
         <li>
-          <b>Expected source in the top 5.</b> The reranker's first 5 chunks
-          include the night or document that answers. Search and the reranker
-          don't sample, so this is one number, and the eval says so. A miss here
-          is retrieval's fault: the answer model never saw the source.
+          <b>Expected source in the top 5.</b> The reranker's first 5
+          <a class="term" href="definitions.html#chunk">chunks</a> include the
+          <a class="term" href="definitions.html#night">night</a> or document
+          that answers. Search and the reranker don't sample, so this is one
+          number, and the eval says so. A miss here is retrieval's fault: the
+          answer model never saw the source.
         </li>
         <li>
           <b>Expected source cited.</b> The answer's citations name that source.
@@ -132,11 +135,17 @@
       </p>
       <ul>
         <li>
-          <b>A bigger embedding model.</b>
+          <b
+            >A bigger
+            <a class="term" href="definitions.html#embedding">embedding</a>
+            model.</b
+          >
           <code>openai/text-embedding-3-large</code> instead of
-          <code>openai/text-embedding-3-small</code>. Its vectors don't match
-          your index's, so the eval rebuilds the index at your chunk values
-          first, for about $0.019. A second run reuses it.
+          <code>openai/text-embedding-3-small</code>. Its
+          <a class="term" href="definitions.html#vector">vectors</a> don't match
+          your index's, so the eval rebuilds the index at your
+          <a class="term" href="definitions.html#chunk">chunk</a> values first,
+          for about $0.019. A second run reuses it.
         </li>
         <li>
           <b>A hosted reranker.</b> <code>cohere/rerank-v3.5</code> instead of
@@ -147,7 +156,8 @@
         <li>
           <b>A newer answer model.</b> <code>openai/gpt-6.2-astra</code> instead
           of <code>openai/gpt-6-sol</code>. It's larger and costs four times as
-          much a token, so weigh what it gains against what a question costs.
+          much a <a class="term" href="definitions.html#token">token</a>, so
+          weigh what it gains against what a question costs.
         </li>
       </ul>
       <div class="codewrap">

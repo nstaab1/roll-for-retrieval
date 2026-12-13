@@ -17,6 +17,7 @@ import {
   type Asker,
 } from "../src/ask.ts";
 import { dontKnow } from "../src/gate.ts";
+import { openStep } from "../src/guide.ts";
 import { membersFileName } from "../src/members.ts";
 import { countChunks, findIndex, openStore } from "../src/store.ts";
 import { describeIndex } from "./search.ts";
@@ -47,9 +48,7 @@ export function settingsFrom({
     ["REFUSAL_INSTRUCTION", REFUSAL_INSTRUCTION, "act-4"],
   ] as const) {
     if (value === null) {
-      throw new Error(
-        `Pick ${name} in src/choices.ts. Open guide/${page}.html, step 4.`,
-      );
+      throw new Error(`Pick ${name} in src/choices.ts. ${openStep(page, 4)}`);
     }
   }
   return {

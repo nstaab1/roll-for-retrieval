@@ -3,8 +3,11 @@
 
 // Act 2: chunking.
 // Most characters in one chunk. A token is about 4 characters.
+// Try 300, 600, 900 or 1200 characters.
 export const CHUNK_SIZE: number | null = null;
 // Segments repeated from the end of one chunk at the start of the next.
+// Try 1 or 2 segments to keep a fact together across a chunk boundary.
+// More than that mostly repeats text.
 export const CHUNK_OVERLAP: number | null = null;
 
 // Act 3: retrieval.
