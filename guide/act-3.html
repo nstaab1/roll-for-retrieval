@@ -262,6 +262,10 @@ throw new Error(
           costs a reranker pass on every extra one.
         </li>
       </ul>
+      <p>
+        <code>src/presenter-choices.ts</code> has the presenter's k, and why.
+        Start from it if you like. Yours goes in <code>src/choices.ts</code>.
+      </p>
       <div class="q" data-check="net"></div>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Run the tests
@@ -371,9 +375,7 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         <b>Out of time, or the tests won't pass?</b> Run
         <code>npm run catch-up -- 3</code>. It brings this act's code and the
         shipped index onto your branch and leaves your
-        <code>choices.ts</code> as it is. If you haven't picked
-        <a class="term" href="definitions.html#k">k</a> yet,
-        <code>src/presenter-choices.ts</code> has the presenter's to start from.
+        <code>choices.ts</code> as it is.
       </div>
     </main>
     <script type="application/json" id="checks">

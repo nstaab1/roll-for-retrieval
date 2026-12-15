@@ -226,6 +226,10 @@ throw new Error(
         Blinsky question. Too high, and your pipeline refuses questions it could
         answer. Too low, and nothing gets stopped.
       </p>
+      <p>
+        <code>src/presenter-choices.ts</code> has the presenter's threshold and
+        the scores it sits between.
+      </p>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Run the tests
       </h2>
@@ -288,6 +292,11 @@ npm run ask -- --user katie &quot;What did Madam Eva read in the cards?&quot;</p
         </li>
       </ul>
       <p>
+        The presenter's whole rewrite is
+        <code>REWRITTEN_REFUSAL_INSTRUCTION</code> in
+        <code>src/presenter-choices.ts</code>.
+      </p>
+      <p>
         Ask the natural 20 question three times again. Then ask a question that
         does have an answer:
       </p>
@@ -322,10 +331,7 @@ npm run ask -- --user katie &quot;Who did the banshees at the windmill look like
       <div class="card">
         <b>Out of time, or the tests won't pass?</b> Run
         <code>npm run catch-up -- fix-hallucination</code>. It brings the gate
-        onto your branch and leaves your <code>choices.ts</code> as it is. If
-        you haven't picked a threshold yet,
-        <code>src/presenter-choices.ts</code> has the presenter's, and the
-        presenter's rewritten refusal instruction, to start from.
+        onto your branch and leaves your <code>choices.ts</code> as it is.
       </div>
     </main>
     <script type="application/json" id="checks">
