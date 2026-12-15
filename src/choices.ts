@@ -1,5 +1,6 @@
 // Your choices. Each act asks you to fill some in, and every one starts as null.
 // The tests never check these values. DECISIONS.md is where you say why you picked them.
+// src/presenter-choices.ts has the presenter's values and why, if you want somewhere to start.
 
 // Act 2: chunking.
 // Most characters in one chunk. A token is about 4 characters.

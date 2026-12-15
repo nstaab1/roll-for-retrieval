@@ -288,6 +288,12 @@ throw new Error(
         reads at most 512 tokens, question and chunk together, so the list stops
         at 1,200, which leaves room for the question.
       </p>
+      <p>
+        <code>src/presenter-choices.ts</code> has the presenter's
+        <a class="term" href="definitions.html#size">size</a> and overlap, and
+        why each was picked. Start from them if you like. Yours go in
+        <code>src/choices.ts</code>.
+      </p>
       <div class="q" data-check="boundary"></div>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Run the tests
@@ -329,9 +335,7 @@ throw new Error(
       <div class="card">
         <b>Out of time, or the tests won't pass?</b> Run
         <code>npm run catch-up -- 2</code>. It brings this act's code onto your
-        branch and leaves your <code>choices.ts</code> as it is. If you haven't
-        picked yet, <code>src/presenter-choices.ts</code> has the presenter's
-        values to start from.
+        branch and leaves your <code>choices.ts</code> as it is.
       </div>
     </main>
     <script type="application/json" id="checks">
