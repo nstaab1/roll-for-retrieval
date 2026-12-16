@@ -18,14 +18,9 @@ import {
   type HostedTranscript,
   type Meta,
 } from "../src/transcript.ts";
-import {
-  compareViewPort,
-  runSettings,
-  serveView,
-  stream,
-  viewPage,
-  type View,
-} from "./compare-view.ts";
+import { comparePage, runSettings, stream, type View } from "./compare-view.ts";
+import { terminalColumns, wrap } from "./terminal.ts";
+import { serveView, viewPort } from "./view.ts";
 
 // One side of the comparison.
 interface Side {
@@ -81,27 +76,6 @@ function sideBySide(left: Side, right: Side, columns: number): string {
     }
   }
   return lines.join("\n");
-}
-
-// Breaks text on spaces so no line is wider than `width`, except a single
-// word that is.
-function wrap(text: string, width: number): string[] {
-  const lines: string[] = [];
-  let line = "";
-  for (const word of text.split(/\s+/).filter(Boolean)) {
-    if (line && line.length + 1 + word.length > width) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = line ? `${line} ${word}` : word;
-    }
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
-function terminalColumns(): number {
-  return process.stdout.columns || Number(process.env.COLUMNS) || 100;
 }
 
 // The clip's two transcripts, or the messages saying which are missing.
@@ -163,12 +137,12 @@ function clipTitle(name: string): string {
 
 // Writes the compare view beside the clip and serves it until Ctrl+C.
 async function serveCompareView(audio: string): Promise<void> {
-  const page = viewPage(viewOf(audio));
+  const page = comparePage(viewOf(audio));
   const file = transcriptPaths(audio).view;
   writeFileSync(file, page);
   const port = await serveView(
     page,
-    Number(process.env.COMPARE_PORT ?? compareViewPort),
+    Number(process.env.COMPARE_PORT ?? viewPort),
   );
   console.log(`Wrote ${file}.`);
   console.log(

@@ -1,0 +1,340 @@
+<!doctype html>
+<!-- The search view's page. scripts/search-view.ts puts one search's hits in
+     place of the DATA comment, and scripts/search.ts serves the result. Everything it needs is in this
+     file, so it opens with the network off. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search</title>
+    <style>
+      /* The guide's colours: Dungeon dark, Lintel light, from the system setting. */
+      :root {
+        --font-head: Georgia, "Times New Roman", serif;
+        --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-code: ui-monospace, Menlo, Consolas, monospace;
+        --bg: #1d1a18;
+        --surface: #27231f;
+        --ink: #efe3c8;
+        --muted: #b9a98a;
+        --line: #463b2f;
+        --accent: #e0a440;
+        --on-accent: #1b1712;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eee8dc;
+          --surface: #f8f4ec;
+          --ink: #221b14;
+          --muted: #5a4834;
+          --line: #d4c7af;
+          --accent: #6b420a;
+          --on-accent: #f8f4ec;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 16px/1.55 var(--font-body);
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 28px 24px 80px;
+      }
+      .kicker {
+        font: 700 0.78rem var(--font-head);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        font: 700 2rem/1.15 var(--font-head);
+        margin: 4px 0 6px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 6px;
+        font-size: 0.9rem;
+      }
+      .how {
+        color: var(--muted);
+        margin: 0 0 24px;
+        font-size: 0.9rem;
+      }
+      .mono {
+        font-family: var(--font-code);
+        font-size: 0.85em;
+      }
+
+      /* ---------- The lanes ---------- */
+      .lanes {
+        display: grid;
+        grid-template-columns: minmax(160px, 220px) 1fr;
+        gap: 18px 20px;
+        align-items: center;
+      }
+      .lane-name {
+        font-weight: 600;
+        text-align: right;
+        line-height: 1.25;
+      }
+      .lane-name small {
+        display: block;
+        font: 400 0.75rem var(--font-code);
+        color: var(--muted);
+      }
+      .lane-name.empty {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .track {
+        position: relative;
+        height: 40px;
+        border-bottom: 2px solid var(--line);
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        font: 0.7rem var(--font-code);
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .dot {
+        position: absolute;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        border: 2px solid var(--bg);
+        background: var(--accent);
+        color: var(--on-accent);
+        font: 700 0.72rem var(--font-code);
+        display: grid;
+        place-items: center;
+        padding: 0;
+        cursor: pointer;
+      }
+      .docs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .selected {
+        outline: 3px solid var(--ink);
+        outline-offset: 1px;
+        z-index: 2;
+      }
+
+      /* ---------- Rank order and the chunk ---------- */
+      .ranks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        margin: 32px 0 12px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .rank {
+        min-width: 34px;
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+        font: 0.8rem var(--font-code);
+        cursor: pointer;
+      }
+      .reader {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 20px;
+        max-width: 90ch;
+      }
+      .reader h2 {
+        font: 700 1.15rem var(--font-head);
+        margin: 0 0 6px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+      .vis {
+        font: 0.75rem var(--font-code);
+        padding: 1px 6px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+      }
+      .closeness {
+        width: 90px;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .closeness > div {
+        height: 100%;
+        background: var(--accent);
+      }
+      .reader p {
+        white-space: pre-wrap;
+        margin: 10px 0 0;
+      }
+
+      @media (max-width: 760px) {
+        .lanes {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .lane-name {
+          text-align: left;
+          margin-top: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Act 3 · Search</div>
+      <h1 id="title"></h1>
+      <p class="sub mono" id="sub"></p>
+      <p class="how">
+        One lane per night, each hit at the moment its chunk starts. Bigger,
+        brighter dots are closer to the question. Click a hit, or use ← and →,
+        to read it.
+      </p>
+      <div class="lanes" id="lanes"></div>
+      <div class="ranks" id="ranks"></div>
+      <div class="reader" id="reader"></div>
+    </main>
+
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      const view = JSON.parse(document.getElementById("data").textContent);
+
+      const escape = (text) =>
+        String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+      const hits = view.hits.map((hit, i) => ({ ...hit, rank: i + 1 }));
+      const closest = Math.min(...hits.map((h) => h.distance));
+      const furthest = Math.max(...hits.map((h) => h.distance));
+      // 0 for the closest hit, 1 for the furthest.
+      const far = (h) => (h.distance - closest) / (furthest - closest || 1);
+
+      const documents = hits.filter((h) => !h.night);
+
+      document.getElementById("title").textContent = `“${view.question}”`;
+      document.getElementById("sub").textContent =
+        `${view.indexLine} The ${hits.length} nearest, from ${closest.toFixed(3)} to ${furthest.toFixed(3)}.`;
+
+      // A hit this close to one already placed, as a share of its night, sits
+      // a row higher, so no dot hides another. Closer hits take the low rows.
+      const nearby = 0.025;
+      const rowHeight = 30;
+      function placed(mine, lane) {
+        const rows = [];
+        return mine.map((h) => {
+          const at = h.start_ms / lane.lengthMs;
+          let row = 0;
+          while ((rows[row] ?? []).some((x) => Math.abs(x - at) < nearby)) {
+            row++;
+          }
+          (rows[row] ??= []).push(at);
+          return { h, at, row };
+        });
+      }
+      const dot = ({ h, at, row }) => {
+        const size = 32 - 12 * far(h);
+        return `<button class="dot" data-rank="${h.rank}"
+          title="#${h.rank} · ${escape(h.source)} · distance ${h.distance.toFixed(3)}"
+          style="left:${at * 100}%;bottom:${-14 + row * rowHeight}px;width:${size}px;height:${size}px;opacity:${1 - 0.5 * far(h)}">${h.rank}</button>`;
+      };
+      document.getElementById("lanes").innerHTML =
+        view.nights
+          .map((lane) => {
+            const mine = hits.filter((h) => h.night === lane.night);
+            const dots = placed(mine, lane);
+            const height =
+              40 + Math.max(0, ...dots.map((d) => d.row)) * rowHeight;
+            // The furthest hits first, so the closest draw on top.
+            const track = dots.toReversed().map(dot).join("");
+            return `<div class="lane-name ${mine.length ? "" : "empty"}">${escape(lane.night)}
+                <small>${plural(mine.length, "hit")} · ${lane.length}</small></div>
+              <div><div class="track" style="height:${height}px">${track}</div>
+                <div class="axis"><span>0:00:00</span><span>${lane.length}</span></div></div>`;
+          })
+          .join("") +
+        `<div class="lane-name ${documents.length ? "" : "empty"}">Documents
+          <small>${plural(documents.length, "hit")}</small></div>
+        <div class="docs">${
+          documents
+            .map(
+              (h) =>
+                `<button class="chip" data-rank="${h.rank}">#${h.rank} ${escape(h.document)} <span class="mono">${h.distance.toFixed(3)}</span></button>`,
+            )
+            .join("") || '<span class="sub">None in this search.</span>'
+        }</div>`;
+      document.getElementById("ranks").innerHTML =
+        "Nearest first:" +
+        hits
+          .map(
+            (h) =>
+              `<button class="rank" data-rank="${h.rank}" title="${escape(h.source)}">#${h.rank}</button>`,
+          )
+          .join("");
+
+      let selected = 1;
+      function select(rank) {
+        selected = rank;
+        for (const el of document.querySelectorAll("[data-rank]")) {
+          el.classList.toggle("selected", Number(el.dataset.rank) === rank);
+        }
+        const h = hits[rank - 1];
+        document.getElementById("reader").innerHTML = `
+          <h2>#${h.rank} · ${escape(h.source)}</h2>
+          <div class="meta">
+            <span class="vis">${escape(h.visibility)}</span>
+            <span class="mono">distance ${h.distance.toFixed(3)}</span>
+            <div class="closeness" title="Full is as close as this search got"><div style="width:${(1 - far(h)) * 100}%"></div></div>
+          </div>
+          <p>${escape(h.text)}</p>`;
+      }
+      document.addEventListener("click", (event) => {
+        const el = event.target.closest("[data-rank]");
+        if (el) select(Number(el.dataset.rank));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" && selected < hits.length) {
+          select(selected + 1);
+        } else if (event.key === "ArrowLeft" && selected > 1) {
+          select(selected - 1);
+        }
+      });
+      select(1);
+    </script>
+  </body>
+</html>
