@@ -14,7 +14,8 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
-import { compareViewPort, type View } from "../../scripts/compare-view.ts";
+import type { View } from "../../scripts/compare-view.ts";
+import { viewPort } from "../../scripts/view.ts";
 import {
   transcriptPaths,
   type HostedTranscript,
@@ -258,7 +259,7 @@ describe("npm run compare -- --view", () => {
 });
 
 describe("the dev container", () => {
-  it("opens a browser on the compare view's port", () => {
+  it("opens a browser on the compare and search views' port", () => {
     const config = JSON.parse(
       readFileSync(
         path.resolve(
@@ -270,7 +271,7 @@ describe("the dev container", () => {
     );
 
     assert.equal(
-      config.portsAttributes?.[String(compareViewPort)]?.onAutoForward,
+      config.portsAttributes?.[String(viewPort)]?.onAutoForward,
       "openBrowser",
     );
   });
