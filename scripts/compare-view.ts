@@ -3,8 +3,6 @@
 // shows both runs' settings, then the transcript as one text where local and
 // hosted agree and a fork where they don't. It lines up an Act 1 clip, not a
 // whole night.
-import { readFileSync } from "node:fs";
-import { createServer } from "node:http";
 import path from "node:path";
 import { models } from "../src/config.ts";
 import { whisperModels } from "../src/local-models.ts";
@@ -14,9 +12,7 @@ import type {
   Segment,
   WhisperParams,
 } from "../src/transcript.ts";
-
-// The port the view serves on. devcontainer.json opens a browser when it does.
-export const compareViewPort = 4173;
+import { viewPage } from "./view.ts";
 
 // One piece of the stream, in clip order. `same` is words both runs heard,
 // shown once in the local spelling. `fork` is where they heard different
@@ -332,38 +328,7 @@ export interface View {
 
 const template = path.join(import.meta.dirname, "compare-view.html");
 
-// The page: the template with the view's data in it. `<` is escaped so no
-// transcript can close the data's script tag.
-export function viewPage(view: View): string {
-  const data = JSON.stringify(view).replace(/</g, "\\u003c");
-  return readFileSync(template, "utf8").replace("/*DATA*/", () => data);
-}
-
-// Serves the page at `port` until Ctrl+C. It listens on every address, so the
-// codespace's port forwarding finds it whether localhost means IPv4 or IPv6.
-// Resolves with the port, which is the OS's pick when `port` is 0.
-export function serveView(page: string, port: number): Promise<number> {
-  const server = createServer((request, response) => {
-    if (request.url !== "/") {
-      response.writeHead(404).end();
-      return;
-    }
-    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    response.end(page);
-  });
-  return new Promise((resolve, reject) => {
-    server.once("error", (error: NodeJS.ErrnoException) => {
-      reject(
-        error.code === "EADDRINUSE"
-          ? new Error(
-              `Port ${port} is busy, most likely with another compare view. Press Ctrl+C in the terminal that runs it, then run this again.`,
-            )
-          : error,
-      );
-    });
-    server.listen(port, () => {
-      const address = server.address();
-      resolve(typeof address === "object" && address ? address.port : port);
-    });
-  });
+// The page: the template with the view's data in it.
+export function comparePage(view: View): string {
+  return viewPage(template, view);
 }
