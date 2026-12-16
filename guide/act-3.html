@@ -332,11 +332,16 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
       </div>
       <p>
         The first line says which index you searched and what it was built at.
-        Each <a class="term" href="definitions.html#hit">hit</a> gives its
-        <a class="term" href="definitions.html#distance">distance</a>, then its
+        The ruler under it puts every
+        <a class="term" href="definitions.html#hit">hit</a>'s rank at its
+        <a class="term" href="definitions.html#distance">distance</a>, closest
+        on the left, so you can see which hits bunch together and where the gaps
+        are. Then comes each hit in full, with the question's words lit up.
+        Under each one is its
         <a class="term" href="definitions.html#night">night</a> and the moment
         in it, or its document, then its
-        <a class="term" href="definitions.html#visibility">visibility</a>.
+        <a class="term" href="definitions.html#visibility">visibility</a> and
+        its distance.
       </p>
       <p>
         The party burned the windmill in <code>barovia-2026-01-07</code>. At
@@ -345,9 +350,25 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         list. Which nights do the nearest hits come from?
       </p>
       <p>
+        To see that at a glance, add <code>--view</code>. It opens a page with
+        one lane per night and each hit at the moment its
+        <a class="term" href="definitions.html#chunk">chunk</a> starts. The
+        closer the hit, the bigger its dot. Click a dot to read the chunk, and
+        press Ctrl+C to stop the page.
+      </p>
+      <div class="codewrap">
+        <pre class="code shell">
+npm run search -- &quot;How did the party destroy the windmill?&quot; --view</pre>
+        <button
+          class="copy"
+          data-copy="npm%20run%20search%20--%20%22How%20did%20the%20party%20destroy%20the%20windmill%3F%22%20--view"
+        >
+          Copy
+        </button>
+      </div>
+      <p>
         Look for hits from other nights near the top. Distance measures how
-        alike the words and the topic are, not whether a
-        <a class="term" href="definitions.html#chunk">chunk</a> answers the
+        alike the words and the topic are, not whether a chunk answers the
         question. That's the job Act 4 gives the reranker, which reads the
         question and each chunk together and sorts your
         <a class="term" href="definitions.html#k">k</a> again. The last hour
@@ -377,6 +398,13 @@ npm run search -- &quot;How did the party destroy the windmill?&quot;</pre>
         shipped index onto your branch and leaves your
         <code>choices.ts</code> as it is.
       </div>
+      <nav class="pager" aria-label="Pages">
+        <a rel="prev" href="similarity-grid.html"
+          ><span>Previous</span> Before Act 3: The Similarity Grid</a
+        ><a rel="next" href="act-4.html"
+          ><span>Next</span> Act 4: Rerank, Prompt and Answer</a
+        >
+      </nav>
     </main>
     <script type="application/json" id="checks">
       {

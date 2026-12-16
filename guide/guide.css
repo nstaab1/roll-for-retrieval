@@ -774,3 +774,46 @@ a.term {
 .terms dd {
   margin: 2px 0 0;
 }
+
+/* ---------- Previous and next ---------- */
+/* The foot of every page: the page before on the left, the next on the right,
+   each a card naming where it goes. */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 36px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--rule);
+}
+.pager a {
+  flex: 1 1 240px;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 16px;
+  text-decoration: none;
+  font: 700 1rem/1.4 var(--font-head);
+}
+.pager a:hover,
+.pager a:focus-visible {
+  border-color: var(--accent);
+}
+.pager a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
+.pager span {
+  display: block;
+  font: 700 0.75rem var(--font-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pager a[rel="prev"] span::before {
+  content: "← ";
+}
+.pager a[rel="next"] span::after {
+  content: " →";
+}
