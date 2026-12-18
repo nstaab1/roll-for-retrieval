@@ -134,6 +134,7 @@ describe("npm run ask", () => {
     citations: [{ night: "barovia-2025-12-01", start_ms: 44_750 }],
     asker: { name: "katie", allowed: [] },
     gated: false,
+    hits: kept,
     kept,
     ranked: kept,
   };
