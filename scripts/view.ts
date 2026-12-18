@@ -1,14 +1,14 @@
-// What the compare, search and ask views share: the ports they serve on, the
-// page built from a template and its data, and the server.
+// What the compare, search, cleaning and ask views share: the ports they serve
+// on, the page built from a template and its data, and the server.
 import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 
-// The port the compare and search views share, so only one of them runs at a
-// time. devcontainer.json opens a browser when either does.
+// The port the compare, search and cleaning views share, so only one of them
+// runs at a time. devcontainer.json opens a browser when any of them does.
 export const viewPort = 4173;
 
-// The ask view's own port, so it can stay open beside a compare or search
-// view. devcontainer.json opens a browser on it too.
+// The ask view's own port, so it can stay open beside a compare, search or
+// cleaning view. devcontainer.json opens a browser on it too.
 export const askViewPort = 4174;
 
 // The page: `template` with `data` in place of its DATA comment. `<` is
@@ -27,22 +27,30 @@ export interface ViewServer {
   ask?: (body: unknown) => Promise<unknown>;
 }
 
-const compareOrSearch: ViewServer = { views: "compare or search view" };
+const sharedPortServer: ViewServer = {
+  views: "compare, search or cleaning view",
+};
 
-// Serves the page at `port` until Ctrl+C. It listens on every address, so the
-// codespace's port forwarding finds it whether localhost means IPv4 or IPv6.
-// Resolves with the port, which is the OS's pick when `port` is 0.
+// Serves the page at `port` until Ctrl+C. A page given as a function is built
+// again on every load, so a browser refresh shows what changed since. It
+// listens on every address, so the codespace's port forwarding finds it
+// whether localhost means IPv4 or IPv6. Resolves with the port, which is the
+// OS's pick when `port` is 0.
 export function serveView(
-  page: string,
+  page: string | (() => Promise<string>),
   port: number,
-  { views, ask }: ViewServer = compareOrSearch,
+  { views, ask }: ViewServer = sharedPortServer,
 ): Promise<number> {
   const server = createServer(async (request, response) => {
     // A link can carry a query, such as the ask view's ?q=, so match the path.
     const { pathname } = new URL(request.url ?? "/", "http://localhost");
     if (request.method === "GET" && pathname === "/") {
-      response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-      response.end(page);
+      const html = typeof page === "string" ? page : await page();
+      response.writeHead(200, {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+      });
+      response.end(html);
       return;
     }
     if (ask && request.method === "POST" && pathname === "/ask") {

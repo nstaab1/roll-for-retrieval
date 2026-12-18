@@ -1,0 +1,469 @@
+<!doctype html>
+<!-- The cleaning view's page. scripts/clean-view.ts puts one run of the
+     attendee's clean in place of the DATA comment and serves the result on
+     every load. Everything it needs is in this file, so it opens with the
+     network off. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cleaning</title>
+    <style>
+      /* The guide's colours: Dungeon dark, Lintel light, from the system setting. */
+      :root {
+        --font-head: Georgia, "Times New Roman", serif;
+        --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-code: ui-monospace, Menlo, Consolas, monospace;
+        --bg: #1d1a18;
+        --surface: #27231f;
+        --ink: #efe3c8;
+        --muted: #b9a98a;
+        --line: #463b2f;
+        --accent: #e0a440;
+        --kept: #a9cf8a;
+        --dropped: #e39483;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eee8dc;
+          --surface: #f8f4ec;
+          --ink: #221b14;
+          --muted: #5a4834;
+          --line: #d4c7af;
+          --accent: #6b420a;
+          --kept: #3c6a2a;
+          --dropped: #9b2e1c;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 16px/1.55 var(--font-body);
+      }
+      code,
+      pre {
+        font-family: var(--font-code);
+        font-size: 0.85em;
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 28px 24px 120px;
+      }
+      .kicker {
+        font: 700 0.78rem var(--font-head);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      h1 {
+        font: 700 2rem/1.15 var(--font-head);
+        margin: 4px 0 6px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+
+      /* ---------- The whole night's counts ---------- */
+      .counts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .count {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: var(--surface);
+      }
+      .count b {
+        display: block;
+        font: 700 1.6rem/1.2 var(--font-head);
+      }
+      .count span {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .count.dropped b {
+        color: var(--dropped);
+      }
+
+      /* ---------- The error ---------- */
+      .error {
+        border: 1px solid var(--dropped);
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: var(--surface);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      /* ---------- The pinned bar: examples, legend and column heads ---------- */
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        padding: 12px 0 0;
+        margin: 16px 0 6px;
+        border-bottom: 1px solid var(--line);
+      }
+      .examples {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .examples button {
+        font: inherit;
+        font-size: 0.95rem;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .examples button:hover,
+      .examples button:focus-visible {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .legend {
+        margin-top: 6px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .heads {
+        margin-top: 8px;
+        font: 700 0.72rem var(--font-head);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ---------- The rows ---------- */
+      .wrap {
+        display: grid;
+        grid-template-columns: 1fr 34px;
+        gap: 26px;
+        align-items: start;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+        overflow-wrap: anywhere;
+        padding: 3px 8px;
+        border-left: 2px solid transparent;
+        border-radius: 3px;
+      }
+      /* Clear of the strip's column, so each head sits over its column. */
+      .heads.row {
+        padding-bottom: 6px;
+        margin-right: 60px;
+      }
+      .ts {
+        font: 0.75rem/1.9 var(--font-code);
+        color: var(--muted);
+      }
+      .space {
+        color: var(--accent);
+        font-family: var(--font-code);
+      }
+      .vis {
+        font: 700 0.65rem var(--font-code);
+        padding: 1px 5px;
+        margin-left: 6px;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .nothing {
+        opacity: 0.6;
+      }
+      .row.dropped {
+        border-left-color: var(--accent);
+        background: var(--surface);
+      }
+      .row.dropped .raw {
+        color: var(--dropped);
+      }
+      .row.extra {
+        border-left-color: var(--kept);
+        background: var(--surface);
+      }
+      .row.flash {
+        box-shadow: 0 0 0 2px var(--ink);
+      }
+      details.fold {
+        border-left: 2px solid var(--accent);
+        border-radius: 3px;
+        background: var(--surface);
+        margin: 2px 0;
+      }
+      details.fold summary {
+        cursor: pointer;
+        padding: 6px 8px 6px 125px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      details.fold summary b {
+        color: var(--dropped);
+      }
+      details.fold .row {
+        border-left-color: transparent;
+      }
+
+      /* ---------- The strip of drops ---------- */
+      .map {
+        position: sticky;
+        top: 150px;
+        height: calc(100vh - 250px);
+        cursor: pointer;
+      }
+      .lane {
+        position: absolute;
+        inset: 0;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+      }
+      .tick {
+        position: absolute;
+        left: 1px;
+        right: 1px;
+        min-height: 2px;
+        border-radius: 1px;
+        background: var(--dropped);
+      }
+      .viewport {
+        position: absolute;
+        left: -3px;
+        right: -3px;
+        border: 2px solid var(--ink);
+        border-radius: 4px;
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      @media (max-width: 860px) {
+        .counts {
+          grid-template-columns: 1fr;
+        }
+        main {
+          padding: 20px 16px 80px;
+        }
+        .bar {
+          position: static;
+        }
+        .row {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .heads.row > :first-child {
+          display: none;
+        }
+        .row .ts {
+          grid-column: 1 / -1;
+        }
+        .heads.row {
+          margin-right: 0;
+        }
+        details.fold summary {
+          padding-left: 8px;
+        }
+        .wrap {
+          grid-template-columns: 1fr;
+        }
+        .map {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Act 2 · Cleaning</div>
+      <h1 id="title">What your clean did</h1>
+      <p class="sub" id="sub"></p>
+      <div id="top"></div>
+      <div class="bar" id="bar" hidden>
+        <div class="examples" id="examples"></div>
+        <div class="legend">
+          <span class="space">␣</span> is a leading space. A gold edge marks a
+          segment with no record beside it. The strip on the right marks every
+          one; click it to jump there.
+        </div>
+        <div class="row heads">
+          <span>Starts</span><span>Raw segment</span
+          ><span>Your record and its visibility</span>
+        </div>
+      </div>
+      <div class="wrap">
+        <div id="rows"></div>
+        <div class="map" id="map" title="Click to jump there" hidden>
+          <div class="lane"></div>
+          <div class="viewport"></div>
+        </div>
+      </div>
+    </main>
+
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      const view = JSON.parse(document.getElementById("data").textContent);
+
+      const escape = (text) =>
+        String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const number = (n) => n.toLocaleString("en-US");
+      // Text as it is, with each leading space drawn as ␣ so a trim shows.
+      const shown = (text) => {
+        const lead = /^ */.exec(text)[0].length;
+        if (text === "") return '<span class="nothing">(empty)</span>';
+        return (
+          (lead ? `<span class="space">${"␣".repeat(lead)}</span>` : "") +
+          escape(text.slice(lead))
+        );
+      };
+
+      document.title = `Cleaning: ${view.night}`;
+      const head = document.getElementById("top");
+      const rowsEl = document.getElementById("rows");
+
+      if ("error" in view) {
+        document.getElementById("title").textContent = "Your clean threw";
+        document.getElementById("sub").innerHTML =
+          `<code>${escape(view.night)}</code> · no records to show, so nothing stands in for them.`;
+        head.innerHTML = `<pre class="error">${escape(view.error)}</pre>
+          <p>Fix <code>src/clean.ts</code>, save it, then refresh this page.</p>`;
+      } else {
+        showView();
+      }
+
+      function showView() {
+        document.getElementById("sub").innerHTML =
+          `<code>${escape(view.night)}</code> · campaign <code>${escape(view.campaign)}</code> · ` +
+          `run through your <code>src/clean.ts</code> as it was saved when this page loaded`;
+        const { segmentsIn, recordsOut, dropped } = view.counts;
+        head.innerHTML = `<div class="counts">
+          <div class="count"><b>${number(segmentsIn)}</b><span>segments in</span></div>
+          <div class="count"><b>${number(recordsOut)}</b><span>records out</span></div>
+          <div class="count dropped"><b>${number(dropped)}</b><span>segments dropped</span></div>
+        </div>`;
+        document.getElementById("bar").hidden = false;
+        document.getElementById("map").hidden = false;
+        document.getElementById("examples").innerHTML =
+          `<span class="legend">Jump to</span>` +
+          view.examples
+            .map(
+              (e) =>
+                `<button type="button" data-jump="${e.index}">${escape(e.label)}</button>`,
+            )
+            .join("");
+
+        const record = (r) =>
+          r
+            ? `<span>${shown(r.text)}<span class="vis">${escape(r.visibility)}</span></span>`
+            : '<span class="nothing">∅</span>';
+        const segmentRow = (row) =>
+          `<div class="row${row.record ? "" : " dropped"}" data-index="${row.index}">
+            <span class="ts">${escape(row.at)}</span>
+            <span class="raw">${shown(row.text)}</span>
+            ${record(row.record)}
+          </div>`;
+        rowsEl.innerHTML = view.rows
+          .map((row) => {
+            if (row.kind === "segment") return segmentRow(row);
+            if (row.kind === "fold") {
+              const n = row.rows.length;
+              return `<details class="fold">
+                <summary><b>${number(n)} more</b> dropped copies of “${shown(row.text)}” in a row,
+                  ${escape(row.rows[0].at)} to ${escape(row.rows[n - 1].at)}</summary>
+                ${row.rows.map(segmentRow).join("")}
+              </details>`;
+            }
+            return `<div class="row extra">
+              <span class="ts">${escape(row.at)}</span>
+              <span class="nothing">no segment at this record's times</span>
+              ${record(row.record)}
+            </div>`;
+          })
+          .join("");
+
+        document.getElementById("examples").addEventListener("click", (e) => {
+          const index = e.target.closest("[data-jump]")?.dataset.jump;
+          if (index !== undefined) jump(index);
+        });
+        rowsEl.addEventListener("toggle", drawMap, true);
+        addEventListener("scroll", moveBox, { passive: true });
+        addEventListener("resize", drawMap);
+        requestAnimationFrame(drawMap);
+      }
+
+      // Scrolls the segment at `index` to the middle of the window, opening
+      // the fold it's in, and outlines it for a moment.
+      function jump(index) {
+        const row = rowsEl.querySelector(`.row[data-index="${index}"]`);
+        if (!row) return;
+        const fold = row.closest("details");
+        if (fold && !fold.open) fold.open = true;
+        row.scrollIntoView({ block: "center" });
+        row.classList.add("flash");
+        setTimeout(() => row.classList.remove("flash"), 1600);
+      }
+
+      // ---------- The strip ----------
+      // Marks every dropped segment at the height it sits on the page, and a
+      // closed fold as one mark. The box is what the window shows now.
+      const map = document.getElementById("map");
+      const lane = map.querySelector(".lane");
+      const box = map.querySelector(".viewport");
+
+      function at(el) {
+        const s = rowsEl.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        return { top: (r.top - s.top) / s.height, height: r.height / s.height };
+      }
+      function drawMap() {
+        lane.replaceChildren();
+        const marks = rowsEl.querySelectorAll(
+          ".row.dropped, details.fold:not([open])",
+        );
+        for (const el of marks) {
+          if (el.matches(".row") && el.closest("details:not([open])")) continue;
+          const place = at(el);
+          const t = document.createElement("div");
+          t.className = "tick";
+          t.style.top = `${place.top * 100}%`;
+          t.style.height = `${place.height * 100}%`;
+          lane.appendChild(t);
+        }
+        moveBox();
+      }
+      function moveBox() {
+        const s = rowsEl.getBoundingClientRect();
+        box.style.top = `${(Math.max(0, -s.top) / s.height) * 100}%`;
+        box.style.height = `${(innerHeight / s.height) * 100}%`;
+      }
+      map.addEventListener("click", (e) => {
+        const r = map.getBoundingClientRect();
+        const s = rowsEl.getBoundingClientRect();
+        const fraction = (e.clientY - r.top) / r.height;
+        scrollTo({
+          top: scrollY + s.top + fraction * s.height - innerHeight / 2,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
