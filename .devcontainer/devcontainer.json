@@ -8,7 +8,7 @@
   "postCreateCommand": "npm run fetch-clips; npm run doctor",
   "portsAttributes": {
     "4173": {
-      "label": "Compare and search views",
+      "label": "Compare, search and cleaning views",
       "onAutoForward": "openBrowser"
     },
     "4174": {

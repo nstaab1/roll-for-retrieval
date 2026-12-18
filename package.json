@@ -9,6 +9,7 @@
     "transcribe": "node scripts/transcribe.ts",
     "transcribe:hosted": "node scripts/transcribe-hosted.ts",
     "compare": "node scripts/compare.ts",
+    "clean:view": "node scripts/clean-view.ts",
     "quest:chunks": "node scripts/quest-chunks.ts",
     "quest:similarity": "node scripts/quest-similarity.ts",
     "ingest": "node scripts/ingest.ts",
