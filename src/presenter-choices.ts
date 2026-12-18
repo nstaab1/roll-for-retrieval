@@ -1,7 +1,8 @@
 // The presenter's choices for every act, each with the reason it was picked.
 // Read them whenever you like. Yours go in src/choices.ts, which catch-up never
-// touches. The tests never read this file. DECISIONS.md is where you say why
-// yours differ.
+// touches. The tests never check your values against these. A few run a
+// command with these in place of yours, so it runs as though every choice
+// were picked. DECISIONS.md is where you say why yours differ.
 
 // Act 2: chunking. 600 characters is about 150 tokens, a few exchanges at the
 // table. One repeated segment carries a question into the chunk with its

@@ -61,6 +61,23 @@ describe("ask", () => {
         `Cited ${JSON.stringify(asked.citations)} for: ${asked.text}`,
       );
 
+      assert.ok(
+        asked.hits.length >= asked.ranked.length &&
+          asked.hits.length <= settings.k,
+        `Search returns up to ${settings.k} hits, every one the reranker scored among them, and returned ${asked.hits.length}.`,
+      );
+      for (const chunk of asked.ranked) {
+        assert.ok(
+          asked.hits.some((hit) => hit.text === chunk.text),
+          "Every chunk the reranker scored is among search's hits.",
+        );
+      }
+      for (const [i, hit] of asked.hits.entries()) {
+        assert.ok(
+          i === 0 || hit.distance >= asked.hits[i - 1].distance,
+          "The hits come in search order, nearest first.",
+        );
+      }
       assert.ok(asked.kept.length <= settings.kept);
       for (const [i, chunk] of asked.kept.entries()) {
         if (i > 0) assert.ok(chunk.score <= asked.kept[i - 1].score);
