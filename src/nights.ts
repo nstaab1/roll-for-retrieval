@@ -63,8 +63,10 @@ function byId(a: string, b: string): number {
   return a.localeCompare(b, "en", { numeric: true });
 }
 
-// One night: its id from the file name, its campaign from the meta file only.
-function loadNight(file: string): Night {
+// One night from whisper.cpp's JSON at `file`: its id from the file name, its
+// campaign from the meta file beside it, never from the folder. Throws when it
+// can't place the night in a campaign.
+export function loadNight(file: string): Night {
   const paths = transcriptPaths(file);
   const id = path.basename(paths.base);
   if (!existsSync(paths.meta)) {

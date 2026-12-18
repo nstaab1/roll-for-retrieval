@@ -124,6 +124,43 @@ throw new Error(
           </div>
         </div>
       </div>
+      <h4>See what cleaning did</h4>
+      <p>
+        Two of those lines leave no mark you'd see by reading the records:
+        <code>trim</code> takes off a space, and the loop check drops segments
+        without a word. Run your <code>clean</code> on Toe Wittine's first night
+        and look.
+      </p>
+      <div class="codewrap">
+        <pre class="code shell">npm run clean:view</pre>
+        <button class="copy" data-copy="npm%20run%20clean%3Aview">Copy</button>
+      </div>
+      <p>
+        It opens in a browser tab, with the night's segments on the left and
+        your records on the right. A gold edge and an <code>∅</code> beside it
+        mark a segment your <code>clean</code> dropped. The counts at the top
+        and the strip down the right come from this run of your code.
+      </p>
+      <ul>
+        <li>
+          <b>The loop.</b> Click <b>The 277 repetitions</b>. The first copy has
+          a record and the rest don't. The long tail folds into one row you can
+          open.
+        </li>
+        <li>
+          <b>The same rule, somewhere else.</b> Click
+          <b>Two people saying yeah?</b>. Two <i>Yeah.</i> segments in a row,
+          and the second one disappears under the same rule. Would you keep this
+          rule if the second <i>Yeah.</i> was another player agreeing? The
+          transcript can't tell you who spoke.
+        </li>
+      </ul>
+      <p>
+        The <code>␣</code> on the left is the space <code>trim</code> takes off,
+        and each record shows the visibility it got. To try a change, edit
+        <code>src/clean.ts</code>. Save it. Refresh the page. Press Ctrl+C in
+        the terminal when you're done.
+      </p>
       <h2 id="step-2">
         <span class="n"><span>2</span></span> Add <code>chunkNight</code>
       </h2>
