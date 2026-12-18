@@ -1,0 +1,684 @@
+<!doctype html>
+<!-- The ask view's page. scripts/ask-view.ts puts the members in place of the
+     DATA comment and serves it, and each ask posts to /ask, which runs
+     `npm run ask -- --json` afresh. Everything else it needs is in this file,
+     so it opens with the network off. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask</title>
+    <style>
+      /* The guide's colours: Dungeon dark, Lintel light, from the system setting. */
+      :root {
+        --font-head: Georgia, "Times New Roman", serif;
+        --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-code: ui-monospace, Menlo, Consolas, monospace;
+        --bg: #1d1a18;
+        --surface: #27231f;
+        --ink: #efe3c8;
+        --muted: #b9a98a;
+        --line: #463b2f;
+        --accent: #e0a440;
+        --on-accent: #1b1712;
+        --warn: #e07a5f;
+        --ok: #a9cf8a;
+        --dm: #d08ec4;
+        /* A line for a chunk the reranker left in place. */
+        --still: #8fa9c4;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #eee8dc;
+          --surface: #f8f4ec;
+          --ink: #221b14;
+          --muted: #5a4834;
+          --line: #d4c7af;
+          --accent: #6b420a;
+          --on-accent: #f8f4ec;
+          --warn: #a2391e;
+          --ok: #3c6a2a;
+          --dm: #7d2f70;
+          --still: #3d5a80;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font: 16px/1.55 var(--font-body);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      main {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 28px 24px 80px;
+      }
+      .kicker {
+        font: 700 0.78rem var(--font-head);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .mono {
+        font-family: var(--font-code);
+        font-size: 0.85em;
+      }
+
+      /* ---------- The question bar ---------- */
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: end;
+        margin-bottom: 24px;
+      }
+      form .question {
+        flex: 1;
+        min-width: 280px;
+      }
+      label {
+        display: block;
+      }
+      .field {
+        display: block;
+        width: 100%;
+        margin-top: 2px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 9px 12px;
+      }
+      .run {
+        background: var(--accent);
+        color: var(--on-accent);
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .run:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      /* ---------- The run ---------- */
+      h1 {
+        font: 700 1.6rem/1.2 var(--font-head);
+        margin: 0 0 8px;
+      }
+      .said {
+        color: var(--muted);
+        margin: 0 0 16px;
+        font-size: 0.9rem;
+      }
+      .said p {
+        margin: 0;
+      }
+
+      /* ---------- The four columns ---------- */
+      .scroll {
+        overflow-x: auto;
+      }
+      .columns {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 44px 1fr 44px 1fr 1.25fr;
+        min-width: 1040px;
+      }
+      .column h2 {
+        font: 700 1rem var(--font-head);
+        margin: 0;
+      }
+      .caption {
+        font-size: 0.78rem;
+        color: var(--muted);
+        min-height: 2.6em;
+        margin-bottom: 8px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .legend svg {
+        vertical-align: middle;
+        margin-right: 4px;
+      }
+      .card {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin-bottom: 5px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 0.78rem;
+        line-height: 1.35;
+        cursor: pointer;
+      }
+      .card .top {
+        display: flex;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .card .rank {
+        font: 700 0.75rem var(--font-code);
+        color: var(--accent);
+        min-width: 2.2em;
+      }
+      .card .source {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card .value {
+        margin-left: auto;
+        font-family: var(--font-code);
+        color: var(--muted);
+      }
+      .card .visibility {
+        display: block;
+        padding-left: calc(2.2em + 6px);
+        font-family: var(--font-code);
+        color: var(--muted);
+      }
+      .card .visibility.dm {
+        color: var(--dm);
+        font-weight: 700;
+      }
+      .card.dm {
+        border-left: 4px solid var(--dm);
+      }
+      .card.cut {
+        opacity: 0.4;
+      }
+      .card.kept {
+        border-color: var(--accent);
+      }
+      .card.in-answer .value {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .card.lit {
+        outline: 2px solid var(--accent);
+        opacity: 1;
+      }
+      .card.picked {
+        background: var(--line);
+      }
+      .cutline {
+        border-top: 2px dashed var(--warn);
+        margin: 8px 0;
+        padding-top: 2px;
+        font: 0.7rem var(--font-code);
+        color: var(--warn);
+      }
+      .gate {
+        margin-top: 10px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        font-size: 0.8rem;
+      }
+      .gate.answered {
+        border: 2px solid var(--warn);
+      }
+      .never {
+        color: var(--warn);
+        font-weight: 700;
+      }
+      .lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .lines path {
+        fill: none;
+        stroke-width: 1.5;
+        stroke: var(--still);
+      }
+      .lines path.up {
+        stroke: var(--ok);
+        stroke-width: 2;
+      }
+      .lines path.down {
+        stroke: var(--warn);
+        stroke-dasharray: 5 4;
+      }
+      .lines path.into {
+        stroke: var(--accent);
+      }
+      .lines path.lit {
+        stroke-width: 4;
+      }
+      .answer {
+        margin-left: 18px;
+      }
+      .answer .box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .answer .box > p {
+        white-space: pre-wrap;
+        margin: 0 0 12px;
+        font-size: 1.05rem;
+      }
+      .gated {
+        color: var(--warn);
+        font-size: 0.85rem;
+        margin: 0 0 8px;
+      }
+      .detail {
+        margin-top: 24px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 18px;
+      }
+      .detail h3 {
+        font: 700 1.05rem var(--font-head);
+        margin: 0 0 4px;
+      }
+      .detail .facts {
+        font-family: var(--font-code);
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+      .detail .facts .dm {
+        color: var(--dm);
+        font-weight: 700;
+      }
+      .detail .text {
+        white-space: pre-wrap;
+        margin: 0;
+      }
+      .cited {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .citation {
+        font: 0.8rem var(--font-code);
+        color: var(--ink);
+        padding: 2px 8px;
+        border: 1px solid var(--accent);
+        border-radius: 999px;
+      }
+      .error {
+        border: 2px dashed var(--warn);
+        border-radius: 10px;
+        padding: 12px 16px;
+        white-space: pre-wrap;
+        max-width: 90ch;
+      }
+      .waiting {
+        color: var(--muted);
+      }
+      .waiting::after {
+        content: "…";
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="kicker">Act 4 · Ask</div>
+      <form id="ask">
+        <label class="question"
+          >Question
+          <input
+            class="field"
+            name="question"
+            placeholder="What does Blinsky sell?"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <label
+          >Ask as
+          <select class="field" name="member"></select>
+        </label>
+        <button class="run" type="submit">Run</button>
+      </form>
+      <section id="run" aria-live="polite">
+        <p class="said">
+          Type a question, pick who asks it, and run it. Each run is one
+          <span class="mono">npm run ask</span> on your code and your choices as
+          they are now.
+        </p>
+      </section>
+    </main>
+
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      const page = JSON.parse(document.getElementById("data").textContent);
+
+      const escape = (text) =>
+        String(text).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+
+      const form = document.getElementById("ask");
+      const run = document.getElementById("run");
+      const button = form.querySelector("button");
+
+      // Every member of members.json, and the command's --user when it names
+      // someone the file doesn't, so the page asks as the terminal would.
+      function offer(member) {
+        const names = page.members.map((m) => m.name);
+        if (member && !names.includes(member.toLowerCase())) names.push(member);
+        form.member.innerHTML = names
+          .map((name) => `<option>${escape(name)}</option>`)
+          .join("");
+        if (member) {
+          form.member.value = names.includes(member.toLowerCase())
+            ? member.toLowerCase()
+            : member;
+        }
+      }
+
+      // A reranker score as the terminal prints it, and a distance.
+      const score = (n) => n.toPrecision(2);
+      const distance = (n) => n.toFixed(3);
+
+      // The run on show, and the chunk whose detail is open, by search rank.
+      let shown = null;
+      let picked = null;
+
+      // A chunk's visibility, saying so when it's DM-only content.
+      const visibilityOf = (chunk) =>
+        `${escape(chunk.visibility)}${chunk.dmOnly ? " · DM only" : ""}`;
+
+      // One card: a chunk in one column. Every card of one chunk carries its
+      // search rank, so hover and click find it in every column.
+      function card(view, searchRank, rank, value, classes) {
+        const chunk = view.search[searchRank - 1];
+        const dm = chunk.dmOnly ? " dm" : "";
+        return `<button type="button" class="card${dm} ${classes}" data-chunk="${searchRank}">
+            <span class="top"><span class="rank">${rank}</span><span class="source">${escape(chunk.source)}</span><span class="value">${value}</span></span>
+            <span class="visibility${dm}">${visibilityOf(chunk)}</span>
+          </button>`;
+      }
+
+      // A column's cards in order, with a dashed line saying `cut` before the
+      // first card under it. `under(i)` says whether card i falls under it.
+      function cardsWithCut(cards, under, cut) {
+        const first = cards.findIndex((_, i) => under(i));
+        return cards
+          .map(
+            (html, i) =>
+              (i === first ? `<div class="cutline">${cut}</div>` : "") + html,
+          )
+          .join("");
+      }
+
+      function searchColumn(view) {
+        const cards = view.search.map((chunk, i) =>
+          card(
+            view,
+            i + 1,
+            i + 1,
+            distance(chunk.distance),
+            chunk.underDepthCut ? "cut" : "",
+          ),
+        );
+        return `<h2>1 · Search</h2>
+          <div class="caption">The ${view.search.length} nearest chunks, nearest first, with their distances</div>
+          ${cardsWithCut(cards, (i) => view.search[i].underDepthCut, "RERANK_DEPTH: the reranker never scores these")}`;
+      }
+
+      function gateLine(gate) {
+        if (!gate) return "";
+        const compared =
+          gate.best === null
+            ? `the reranker scored nothing to hold against threshold ${gate.threshold}`
+            : `best score ${score(gate.best)} ${gate.answered ? "&lt;" : "≥"} threshold ${gate.threshold}`;
+        return `<div class="gate${gate.answered ? " answered" : ""}">Relevance gate: ${compared}, so the ${gate.answered ? "gate" : "model"} answers.</div>`;
+      }
+
+      function rerankColumn(view) {
+        const cards = view.rerank.map((chunk, i) =>
+          card(
+            view,
+            chunk.searchRank,
+            i + 1,
+            score(chunk.score),
+            chunk.underKeptCut ? "cut" : "kept",
+          ),
+        );
+        return `<h2>2 · Rerank</h2>
+          <div class="caption">The ${view.rerank.length} the reranker scored, best first, with their scores</div>
+          ${cardsWithCut(cards, (i) => view.rerank[i].underKeptCut, "CHUNKS_KEPT: these stay out of the prompt")}
+          ${gateLine(view.gate)}`;
+      }
+
+      function promptColumn(view) {
+        const answered = view.gate?.answered;
+        const cards = view.prompt.map((chunk) =>
+          card(
+            view,
+            chunk.searchRank,
+            `[${chunk.number}]`,
+            chunk.cited ? "cited" : "",
+            `${answered ? "cut" : "kept"}${chunk.cited ? " in-answer" : ""}`,
+          ),
+        );
+        const caption = answered
+          ? `<span class="never">The prompt was never built.</span> These are the ${view.prompt.length} chunks it would have held`
+          : `The ${view.prompt.length} kept chunks, numbered as the prompt numbers them`;
+        return `<h2>3 · Prompt</h2><div class="caption">${caption}</div>${cards.join("")}`;
+      }
+
+      function answerColumn(view) {
+        const answered = view.gate?.answered;
+        const cited = view.citations.length
+          ? view.citations
+              .map((c) => `<span class="citation">${escape(c)}</span>`)
+              .join("")
+          : "nothing.";
+        return `<h2>4 · Answer</h2>
+          <div class="caption">${answered ? "From the relevance gate, not the model" : "From the model, with what it cited"}</div>
+          <div class="box">
+            ${answered ? `<p class="gated">The relevance gate answered, not the model: the best score is under your threshold.</p>` : ""}
+            <p>${escape(view.answer)}</p>
+            <div class="cited">Cited: ${cited}</div>
+          </div>`;
+      }
+
+      // A small sample of each kind of line, for the legend.
+      const sample = (kind) =>
+        `<svg width="28" height="8" class="lines" style="position:static"><path class="${kind}" d="M0,4 L28,4" /></svg>`;
+
+      function show(reply) {
+        shown = null;
+        picked = null;
+        if (reply.error) {
+          run.innerHTML = `<div class="error">${escape(reply.error)}</div>`;
+          return;
+        }
+        const view = reply.view;
+        shown = view;
+        run.innerHTML = `
+          <h1>“${escape(view.question)}”</h1>
+          <div class="said mono">
+            <p>${escape(view.askerLine)}</p>
+            <p>${escape(view.indexLine)}</p>
+            <p>${escape(view.settingsLine)}</p>
+          </div>
+          <div class="legend">
+            <span>${sample("up")}the reranker moved it up</span>
+            <span>${sample("down")}moved it down</span>
+            <span>${sample("")}left it in place</span>
+            ${view.gate?.answered ? "" : `<span>${sample("into")}into the prompt</span>`}
+            <span>Hover a card to follow its chunk. Click it to read it.</span>
+          </div>
+          <div class="scroll">
+            <div class="columns">
+              <svg class="lines" aria-hidden="true"></svg>
+              <div class="column" data-column="search">${searchColumn(view)}</div>
+              <div></div>
+              <div class="column" data-column="rerank">${rerankColumn(view)}</div>
+              <div></div>
+              <div class="column" data-column="prompt">${promptColumn(view)}</div>
+              <div class="column answer">${answerColumn(view)}</div>
+            </div>
+          </div>
+          <div id="detail"></div>`;
+        drawLines();
+      }
+
+      // A line from each chunk's search card to its rerank card, and from its
+      // rerank card to its prompt card, drawn once the cards are laid out.
+      // When the gate answered, no prompt was built, so nothing goes into it.
+      function drawLines() {
+        const columns = run.querySelector(".columns");
+        if (!shown || !columns) return;
+        const svg = columns.querySelector(".lines");
+        const box = columns.getBoundingClientRect();
+        svg.setAttribute("width", box.width);
+        svg.setAttribute("height", box.height);
+        const [search, rerank, prompt] = ["search", "rerank", "prompt"].map(
+          (name) => columns.querySelectorAll(`[data-column="${name}"] .card`),
+        );
+        const path = (from, to, kind, chunk) => {
+          const a = from.getBoundingClientRect();
+          const b = to.getBoundingClientRect();
+          const x1 = a.right - box.left;
+          const y1 = a.top + a.height / 2 - box.top;
+          const x2 = b.left - box.left;
+          const y2 = b.top + b.height / 2 - box.top;
+          const mid = (x1 + x2) / 2;
+          return `<path class="${kind}" data-chunk="${chunk}" d="M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}" />`;
+        };
+        let paths = "";
+        for (const [i, chunk] of shown.rerank.entries()) {
+          paths += path(
+            search[chunk.searchRank - 1],
+            rerank[i],
+            chunk.move === "stayed" ? "" : chunk.move,
+            chunk.searchRank,
+          );
+        }
+        if (!shown.gate?.answered) {
+          for (const [i, chunk] of shown.prompt.entries()) {
+            paths += path(rerank[i], prompt[i], "into", chunk.searchRank);
+          }
+        }
+        svg.innerHTML = paths;
+      }
+      addEventListener("resize", drawLines);
+
+      // Hovering a card lights its chunk in every column, lines too.
+      function light(chunk) {
+        for (const el of run.querySelectorAll(".lit"))
+          el.classList.remove("lit");
+        if (chunk === null) return;
+        for (const el of run.querySelectorAll(`[data-chunk="${chunk}"]`)) {
+          el.classList.add("lit");
+        }
+      }
+      run.addEventListener("mouseover", (event) => {
+        light(event.target.closest(".card")?.dataset.chunk ?? null);
+      });
+      run.addEventListener("mouseleave", () => light(null));
+
+      // Clicking a card shows its chunk whole: source, visibility, distance,
+      // score, and its text.
+      run.addEventListener("click", (event) => {
+        const el = event.target.closest(".card");
+        if (!el || !shown) return;
+        picked = Number(el.dataset.chunk);
+        const chunk = shown.search[picked - 1];
+        const ranked = shown.rerank.find((c) => c.searchRank === picked);
+        for (const c of run.querySelectorAll(".picked"))
+          c.classList.remove("picked");
+        for (const c of run.querySelectorAll(`.card[data-chunk="${picked}"]`))
+          c.classList.add("picked");
+        const detail = document.getElementById("detail");
+        detail.innerHTML = `<div class="detail">
+            <h3>${escape(chunk.source)}</h3>
+            <p class="facts">
+              <span class="${chunk.dmOnly ? "dm" : ""}">${visibilityOf(chunk)}</span>
+              · search rank ${picked}, distance ${distance(chunk.distance)}
+              · ${ranked ? `reranker score ${score(ranked.score)}` : "never scored: under the depth cut"}
+            </p>
+            <p class="text">${escape(chunk.text)}</p>
+          </div>`;
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      // One ask at a time: the button stays off until this one comes back.
+      async function ask(question, member) {
+        button.disabled = true;
+        button.textContent = "Running…";
+        run.innerHTML = `<p class="waiting">Asking as ${escape(member)}: searching, reranking and answering</p>`;
+        // The address becomes a link that opens on this question.
+        const link = new URL(location.href);
+        link.search = new URLSearchParams({
+          q: question,
+          user: member,
+        }).toString();
+        history.replaceState(null, "", link);
+        try {
+          const response = await fetch("/ask", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ question, member }),
+          });
+          show(await response.json());
+        } catch (error) {
+          show({
+            error: `The ask view stopped answering. Run npm run ask -- --view again. (${error.message})`,
+          });
+        } finally {
+          button.disabled = false;
+          button.textContent = "Run";
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const question = form.question.value.trim();
+        if (question && !button.disabled) ask(question, form.member.value);
+      });
+
+      // A link's ?q= and user=, or the question on the command line, asks as
+      // the page opens.
+      const params = new URLSearchParams(location.search);
+      const question = params.get("q") ?? page.question;
+      offer(params.get("user") ?? page.member);
+      if (question) {
+        form.question.value = question;
+        ask(question, form.member.value);
+      }
+    </script>
+  </body>
+</html>

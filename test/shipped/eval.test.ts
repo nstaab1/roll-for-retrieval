@@ -64,6 +64,7 @@ const asked = (overrides: Partial<Asked>): Asked => ({
   text: "An answer.",
   citations: [],
   asker: { name: "katie", allowed: [] },
+  hits: ranked,
   kept: ranked.slice(0, 4),
   ranked,
   gated: false,
