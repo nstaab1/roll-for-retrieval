@@ -14,7 +14,7 @@ import {
   type Members,
 } from "./members.ts";
 import { rerank, type Ranked } from "./rerank.ts";
-import type { Store } from "./store.ts";
+import type { Hit, Store } from "./store.ts";
 
 // Your Act 3 and Act 4 choices, as the pipeline reads them.
 export interface AskSettings {
@@ -41,9 +41,11 @@ export interface Asker {
 // An answer, who asked, and the chunks the prompt held, best first, with their
 // reranker scores. A gated answer is the gate's "I don't know", and its chunks
 // are the ones the prompt would have held. `ranked` is every chunk the
-// reranker scored, best first, which the eval reads its top 5 from.
+// reranker scored, best first, which the eval reads its top 5 from. `hits` is
+// what search returned, nearest first, before the reranker saw it.
 export interface Asked extends Answer {
   asker: Asker;
+  hits: Hit[];
   kept: Ranked[];
   ranked: Ranked[];
   gated: boolean;
@@ -73,9 +75,17 @@ export async function ask(
     settings.threshold !== undefined &&
     !passesGate(ranked, settings.threshold)
   ) {
-    return { text: dontKnow, citations: [], asker, kept, ranked, gated: true };
+    return {
+      text: dontKnow,
+      citations: [],
+      asker,
+      hits,
+      kept,
+      ranked,
+      gated: true,
+    };
   }
   const messages = buildPrompt(question, kept, settings.refusal);
   const answer = await generateAnswer(messages, kept);
-  return { ...answer, asker, kept, ranked, gated: false };
+  return { ...answer, asker, hits, kept, ranked, gated: false };
 }
