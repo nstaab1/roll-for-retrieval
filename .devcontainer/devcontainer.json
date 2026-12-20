@@ -5,7 +5,7 @@
     "cpus": 4
   },
   "updateContentCommand": "npm ci",
-  "postCreateCommand": "npm run fetch-clips; npm run doctor",
+  "postCreateCommand": "npm run fetch-clips; npm run doctor || echo 'First time here? Add your key to .env (README step 3), then run npm run doctor again.'",
   "portsAttributes": {
     "4173": {
       "label": "Compare, search and cleaning views",
