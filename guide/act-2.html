@@ -124,12 +124,20 @@ throw new Error(
           </div>
         </div>
       </div>
+      <div class="codewrap">
+        <pre class="code shell">npm test -- 2</pre>
+        <button class="copy" data-copy="npm%20test%20--%202">Copy</button>
+      </div>
+      <p>
+        The cleaning tests pass. The rest wait on steps you haven't done yet, so
+        one line at the end counts them and links to the next step.
+      </p>
       <h4>See what cleaning did</h4>
       <p>
-        Two of those lines leave no mark you'd see by reading the records:
-        <code>trim</code> takes off a space, and the loop check drops segments
-        without a word. Run your <code>clean</code> on Toe Wittine's first night
-        and look.
+        Two lines of <code>clean</code> leave no mark you'd see by reading the
+        records: <code>trim</code> takes off a space, and the loop check drops
+        segments without a word. Run your <code>clean</code> on Toe Wittine's
+        first night and look.
       </p>
       <div class="codewrap">
         <pre class="code shell">npm run clean:view</pre>
@@ -340,8 +348,8 @@ throw new Error(
         <button class="copy" data-copy="npm%20test%20--%202">Copy</button>
       </div>
       <p>
-        Until both values are set, two tests fail and tell you which one to
-        pick. The rest run your chunker on a
+        Until both values are set, two tests wait, and the last line names what
+        to pick. The rest run your chunker on a
         <a class="term" href="definitions.html#night">night</a> from each
         campaign: whole
         <a class="term" href="definitions.html#segment">segments</a>, in order,
