@@ -16,23 +16,23 @@ export async function transcribeHosted(
 ): Promise<HostedTranscript> {
   // #region transcribeHosted
   const started = performance.now();
-  // (1) The shipped client refuses a file over 25 MB, sends the rest to
+  // (4) The shipped client refuses a file over 25 MB, sends the rest to
   // gpt-transcribe and writes the cost log line.
   const text = await transcribe(audio);
   const wallSeconds = elapsedSince(started);
-  // (2) ffprobe reads the clip's length. Hosted transcription is priced by it.
+  // (5) ffprobe reads the clip's length. Hosted transcription is priced by it.
   const audioSeconds = audioDuration(audio);
   const result: HostedTranscript = {
     source: path.basename(audio),
     model: models.hostedTranscription,
     audioSeconds,
     wallSeconds,
-    // (3) Priced from the table in src/config.ts, the same way the cost log is.
+    // (6) Priced from the table in src/config.ts, the same way the cost log is.
     dollars: dollarsFor(models.hostedTranscription, { audioSeconds }),
-    // (4) Plain text. No timestamps, so nothing here can be cited.
+    // (7) Plain text. No timestamps, so nothing here can be cited.
     text,
   };
-  // (5) Beside the clip, next to the local transcript, where compare looks.
+  // (8) Beside the clip, next to the local transcript, where compare looks.
   writeFileSync(
     transcriptPaths(audio).hosted,
     `${JSON.stringify(result, null, 2)}\n`,
