@@ -48,7 +48,1226 @@
           </ul>
         </div>
       </header>
+      <h2 id="known-answers">Test it on answers you already know</h2>
+      <p>
+        You can't tell whether an answer is right if you don't know the answer.
+        So you write some questions where you do, and a few that nothing in your
+        sources can answer. Then you check what comes back. Click any part of
+        the chart, or press <b>Play</b>.
+      </p>
+      <figure class="rag" id="eval">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 656"
+            role="img"
+            aria-label="How the eval tests your pipeline"
+          >
+            <desc>
+              &quot;Why does Cinder Ward send a pilgrimage?&quot; is answered by
+              toe-wittine-session-1. The pipeline said … to refuel the fire …
+              The source was in the top 5 in 3 of 3 runs and cited in 3 of 3
+              runs. &quot;What is the name of Lubash's missing daughter?&quot;
+              is answered by barovia-2025-12-01. The pipeline said Arabelle.
+              (twice) I don't know. (once) The source was in the top 5 in 3 of 3
+              runs and cited in 2 of 3 runs. &quot;What attacked the party in
+              the abandoned keep?&quot; is answered by toe-wittine-session-3.
+              The pipeline said I don't know. The source was in the top 5 in 0
+              of 3 runs and cited in 0 of 3 runs. &quot;What did the mayor of
+              Cinder Ward tell the pilgrims?&quot; has no answer. My first
+              refusal, the pipeline said … the ward fire had accepted them … It
+              refused in 0 of 3 runs. My rewritten refusal, the pipeline said I
+              don't know. It refused in 3 of 3 runs. Over the whole set: right
+              source in the top 5, 7 of 8; right source cited, 4 to 5 of 8;
+              refused when it should, 2 of 2.
+            </desc>
 
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="474" height="486" />
+              <text class="stepname" x="236" y="38">Write the key</text>
+              <text class="lane" x="2" y="74">
+                You know where the answer is
+              </text>
+
+              <g class="appear" style="--i: 0">
+                <rect
+                  class="paper"
+                  x="2"
+                  y="86"
+                  width="468"
+                  height="58"
+                  rx="4"
+                />
+                <text class="quote" x="16" y="110">
+                  Why does Cinder Ward send a pilgrimage?
+                </text>
+                <text class="cell name" x="16" y="132">
+                  toe-wittine-session-1
+                </text>
+              </g>
+              <g class="appear" style="--i: 1">
+                <rect
+                  class="paper"
+                  x="2"
+                  y="152"
+                  width="468"
+                  height="58"
+                  rx="4"
+                />
+                <text class="quote" x="16" y="176">
+                  What is the name of Lubash's missing daughter?
+                </text>
+                <text class="cell name" x="16" y="198">barovia-2025-12-01</text>
+              </g>
+              <g class="appear" style="--i: 2">
+                <rect
+                  class="paper"
+                  x="2"
+                  y="218"
+                  width="468"
+                  height="58"
+                  rx="4"
+                />
+                <text class="quote" x="16" y="242">
+                  What attacked the party in the abandoned keep?
+                </text>
+                <text class="cell name" x="16" y="264">
+                  toe-wittine-session-3
+                </text>
+              </g>
+              <text class="lane" x="2" y="306">You know there isn't one</text>
+              <g class="appear" style="--i: 4">
+                <rect
+                  class="paper"
+                  x="2"
+                  y="318"
+                  width="468"
+                  height="168"
+                  rx="4"
+                />
+                <text class="quote" x="16" y="384">
+                  What did the mayor of Cinder Ward
+                </text>
+                <text class="quote" x="16" y="410">tell the pilgrims?</text>
+                <text class="cell name" x="16" y="440">no source</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="476" y="10" width="420" height="486" />
+              <text class="stepname" x="709" y="38">Ask, three times</text>
+
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M478 115h36m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 2">
+                <rect
+                  class="paper"
+                  x="524"
+                  y="86"
+                  width="370"
+                  height="58"
+                  rx="4"
+                />
+
+                <text class="quote" x="538" y="110">
+                  … to refuel the fire …
+                </text>
+                <text class="cell" x="538" y="132">
+                  cites toe-wittine-session-1
+                </text>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M478 181h36m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 4">
+                <rect
+                  class="paper"
+                  x="524"
+                  y="152"
+                  width="370"
+                  height="58"
+                  rx="4"
+                />
+
+                <text class="quote" x="538" y="176">
+                  Arabelle. (twice) I don't know. (once)
+                </text>
+                <text class="cell" x="538" y="198">
+                  cites barovia-2025-12-01
+                </text>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M478 247h36m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 6">
+                <rect
+                  class="paper"
+                  x="524"
+                  y="218"
+                  width="370"
+                  height="58"
+                  rx="4"
+                />
+
+                <text class="quote" x="538" y="242">I don't know.</text>
+                <text class="cell" x="538" y="264">cites nothing</text>
+              </g>
+
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M478 358h36m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 8">
+                <rect
+                  class="paper"
+                  x="524"
+                  y="318"
+                  width="370"
+                  height="80"
+                  rx="4"
+                />
+                <text class="cell name" x="538" y="340">My first refusal</text>
+                <text class="quote" x="538" y="364">
+                  … the ward fire had accepted them …
+                </text>
+                <text class="cell" x="538" y="386">
+                  cites toe-wittine-session-1
+                </text>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M478 446h36m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 10">
+                <rect
+                  class="paper"
+                  x="524"
+                  y="406"
+                  width="370"
+                  height="80"
+                  rx="4"
+                />
+                <text class="cell name" x="538" y="428">
+                  My rewritten refusal
+                </text>
+                <text class="quote" x="538" y="452">I don't know.</text>
+                <text class="cell" x="538" y="474">cites nothing</text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="900" y="10" width="236" height="272" />
+              <text class="stepname" x="1021" y="38">Right source?</text>
+              <text class="seconds" x="964" y="74">top 5</text>
+              <text class="seconds" x="1078" y="74">cited</text>
+              <g class="appear" style="--i: 0">
+                <circle class="dot" cx="934" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 1">
+                <circle class="dot" cx="964" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 2">
+                <circle class="dot" cx="994" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 3">
+                <circle class="dot" cx="1048" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 4">
+                <circle class="dot" cx="1078" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 5">
+                <circle class="dot" cx="1108" cy="115" r="10" />
+              </g>
+              <g class="appear" style="--i: 2">
+                <circle class="dot" cx="934" cy="181" r="10" />
+              </g>
+              <g class="appear" style="--i: 3">
+                <circle class="dot" cx="964" cy="181" r="10" />
+              </g>
+              <g class="appear" style="--i: 4">
+                <circle class="dot" cx="994" cy="181" r="10" />
+              </g>
+              <g class="appear" style="--i: 5">
+                <path d="M1040 173l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 6">
+                <circle class="dot" cx="1078" cy="181" r="10" />
+              </g>
+              <g class="appear" style="--i: 7">
+                <circle class="dot" cx="1108" cy="181" r="10" />
+              </g>
+              <g class="appear" style="--i: 4">
+                <path d="M926 239l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 5">
+                <path d="M956 239l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 6">
+                <path d="M986 239l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 7">
+                <path d="M1040 239l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 8">
+                <path d="M1070 239l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 9">
+                <path d="M1100 239l16 16m0-16-16 16" />
+              </g>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="900" y="284" width="236" height="212" />
+              <text class="stepname" x="1021" y="306">Did it refuse?</text>
+              <g class="appear" style="--i: 0">
+                <path d="M983 350l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 1">
+                <path d="M1013 350l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 2">
+                <path d="M1043 350l16 16m0-16-16 16" />
+              </g>
+              <g class="appear" style="--i: 4">
+                <circle class="dot" cx="991" cy="446" r="10" />
+              </g>
+              <g class="appear" style="--i: 5">
+                <circle class="dot" cx="1021" cy="446" r="10" />
+              </g>
+              <g class="appear" style="--i: 6">
+                <circle class="dot" cx="1051" cy="446" r="10" />
+              </g>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="0" y="498" width="1136" height="158" />
+              <text class="stepname" x="568" y="534">Add it up</text>
+
+              <g class="appear" style="--i: 0">
+                <rect
+                  class="paper"
+                  x="2"
+                  y="548"
+                  width="364"
+                  height="104"
+                  rx="4"
+                />
+                <text class="verb" x="184" y="586">7 of 8</text>
+                <rect
+                  class="near"
+                  x="83"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="109"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="135"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="161"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="187"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="213"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="239"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="ghost"
+                  x="265"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <text class="seconds" x="184" y="639">
+                  right source in the top 5
+                </text>
+              </g>
+              <g class="appear" style="--i: 3">
+                <rect
+                  class="paper"
+                  x="386"
+                  y="548"
+                  width="364"
+                  height="104"
+                  rx="4"
+                />
+                <text class="verb" x="568" y="586">4 to 5 of 8</text>
+                <rect
+                  class="near"
+                  x="467"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="493"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="519"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="545"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="ring"
+                  x="571"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="ghost"
+                  x="597"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="ghost"
+                  x="623"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="ghost"
+                  x="649"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <text class="seconds" x="568" y="639">right source cited</text>
+              </g>
+              <g class="appear" style="--i: 6">
+                <rect
+                  class="paper"
+                  x="770"
+                  y="548"
+                  width="364"
+                  height="104"
+                  rx="4"
+                />
+                <text class="verb" x="952" y="586">2 of 2</text>
+                <rect
+                  class="near"
+                  x="929"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <rect
+                  class="near"
+                  x="955"
+                  y="598"
+                  width="20"
+                  height="14"
+                  rx="2"
+                />
+                <text class="seconds" x="952" y="639">
+                  refused when it should
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="eval-key-tab"
+              data-part="0"
+              aria-controls="eval-key"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Write the key</button
+            ><button
+              type="button"
+              role="tab"
+              id="eval-ask-tab"
+              data-part="1"
+              aria-controls="eval-ask"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Ask, three times</button
+            ><button
+              type="button"
+              role="tab"
+              id="eval-sourced-tab"
+              data-part="2"
+              aria-controls="eval-sourced"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Right source?</button
+            ><button
+              type="button"
+              role="tab"
+              id="eval-refused-tab"
+              data-part="3"
+              aria-controls="eval-refused"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Did it refuse?</button
+            ><button
+              type="button"
+              role="tab"
+              id="eval-score-tab"
+              data-part="4"
+              aria-controls="eval-score"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> Add it up
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div role="tabpanel" id="eval-key" aria-labelledby="eval-key-tab">
+            <h4>Write the key</h4>
+            <p>
+              This is your answer key. Beside each question goes the
+              <a class="term" href="definitions.html#night">night</a> or
+              document that answers it. The last question gets no source,
+              because none of the sources mentions a mayor. It's a trap, and
+              it's there on purpose.
+            </p>
+            <p>
+              The whole set is in <code>eval-set.json</code>: 8 questions with
+              an answer and 2 without. The chart shows four of them.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="eval-ask"
+            aria-labelledby="eval-ask-tab"
+            hidden
+          >
+            <h4>Ask, three times</h4>
+            <p>
+              Every question goes through the pipeline you built, gate included.
+              Each gets asked 3 times, because the model won't always say the
+              same thing. Look at the missing daughter. It knew her name twice,
+              and once it said it didn't know.
+            </p>
+            <p>
+              These are replies from my own runs, cut short to fit.
+              <b>You start yours in step 1.</b>
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="eval-sourced"
+            aria-labelledby="eval-sourced-tab"
+            hidden
+          >
+            <h4>Right source?</h4>
+            <p>
+              No model grades these. Your code looks for the source from your
+              key. Did the reranker put it in the top 5? Did the answer cite it?
+              A dot is a pass and a cross is a miss, one for each time it was
+              asked.
+            </p>
+            <p>
+              The misses tell you where to look. The keep never made the top 5,
+              so that's search or the reranker, and no prompt will fix it. The
+              daughter was found every time and cited twice, so that one got
+              lost later. This only checks where an answer came from, so read a
+              few of the answers yourself too.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="eval-refused"
+            aria-labelledby="eval-refused-tab"
+            hidden
+          >
+            <h4>Did it refuse?</h4>
+            <p>
+              Here the right answer is "I don't know", with nothing cited. My
+              first refusal instruction failed all 3 times. It told me what the
+              mayor said and cited a real night for it, and nobody mentions a
+              mayor that night. The gate didn't help, because those
+              <a class="term" href="definitions.html#chunk">chunks</a> are about
+              the pilgrims and they score well.
+            </p>
+            <p>
+              Then I rewrote the instruction, and it refused all 3. If I'd only
+              asked questions that have answers, I'd never have seen this.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="eval-score"
+            aria-labelledby="eval-score-tab"
+            hidden
+          >
+            <h4>Add it up</h4>
+            <p>
+              Run those checks over the whole set and you get three numbers.
+              These are mine, with the rewritten refusal. "4 to 5" is the worst
+              and best of 3 runs. When you change something, run it again. If a
+              number moves by more than that range, your change probably did it.
+            </p>
+            <p>
+              Read the last two together. A pipeline that says "I don't know" to
+              everything would refuse 2 of 2 and cite 0 of 8.
+              <b>You read your own numbers in step 2.</b>
+            </p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="read-the-misses">Then find out where it went wrong</h2>
+      <p>For a question that has an answer, the eval gives you two clues:</p>
+      <ul>
+        <li>
+          <b>In the top 5, and cited.</b> Probably fine. The eval doesn't read
+          the words, so read a few yourself.
+        </li>
+        <li>
+          <b>In the top 5, but not cited.</b> The right night turned up, and the
+          answer didn't use it.
+        </li>
+        <li>
+          <b>Not in the top 5, and not cited.</b> The right night never got near
+          the prompt. Look at search and ranking first.
+        </li>
+        <li>
+          <b>Not in the top 5, but cited.</b> It ranked sixth or lower and only
+          just made the prompt. You can only see this one if you keep more than
+          5.
+        </li>
+      </ul>
+      <p>
+        Those narrow it down. To find the exact spot, take one wrong answer and
+        work through five layers. The first "no" is the thing to fix. Here are
+        four my own pipeline got wrong. Pick one and see if you can find out
+        why.
+      </p>
+      <section
+        class="casefile"
+        id="case-file"
+        aria-label="Work out what went wrong"
+      >
+        <div class="picks" role="group" aria-label="Wrong answers">
+          <button
+            type="button"
+            data-pick="0"
+            data-end="0"
+            data-asks="1"
+            aria-pressed="true"
+          >
+            <b>Case 1</b>What did the mayor of Cinder Ward tell the pilgrims?</button
+          ><button
+            type="button"
+            data-pick="1"
+            data-end="1"
+            data-asks="2"
+            aria-pressed="false"
+          >
+            <b>Case 2</b>Who was burned to death in front of the crowd, and by
+            whom?</button
+          ><button
+            type="button"
+            data-pick="2"
+            data-end="2"
+            data-asks="3"
+            aria-pressed="false"
+          >
+            <b>Case 3</b>What exploded at the Festival of the Blazing Sun?</button
+          ><button
+            type="button"
+            data-pick="3"
+            data-end="4"
+            data-asks="4"
+            aria-pressed="false"
+          >
+            <b>Case 4</b>What is the name of Lubash's missing daughter?
+          </button>
+        </div>
+        <ol class="layers">
+          <li class="here" aria-current="step">
+            Did it stick to the prompt?<span>No: Hallucination</span>
+          </li>
+          <li>Did search find the right chunk?<span>No: Search miss</span></li>
+          <li>Did that chunk reach the prompt?<span>No: Ranking miss</span></li>
+          <li>Is the whole answer in there?<span>No: Chunking miss</span></li>
+          <li>Then the model had it all.<span>Answer miss</span></li>
+        </ol>
+        <div class="desks">
+          <div class="desk" data-case="0" data-step="0">
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                The mayor told the pilgrims that the ward fire had accepted
+                them …<br /><code>cites toe-wittine-session-1</code>
+              </blockquote>
+              <p>This is the chunk it cited:</p>
+              <blockquote>
+                The ward fire is accepting of you and that's why you're here. …
+                We've sent a few parties out. … there's multiple trails up
+              </blockquote>
+              <p>Does it say a mayor told them that?</p>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did it stick to the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-wrong>Yes</button
+                ><button type="button" data-right>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="The words are close. Now find the mayor."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="0" data-step="1" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                The mayor told the pilgrims that the ward fire had accepted
+                them …<br /><code>cites toe-wittine-session-1</code>
+              </blockquote>
+              <p>
+                No source mentions a mayor. The model took words from a real
+                night and gave them to somebody who was never there.
+              </p>
+              <p>
+                The eval caught this one because it cited something. If a
+                made-up answer cites nothing, the eval counts it as a refusal,
+                so read those too.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Hallucination</h4>
+                <p>
+                  What to change: your refusal instruction, or
+                  <code>RELEVANCE_THRESHOLD</code> when the best score is tiny.
+                </p>
+                <button type="button" data-fix>
+                  Try it: use my rewritten refusal
+                </button>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button
+                ><button type="button" data-next>Next case</button>
+              </p>
+            </div>
+          </div>
+          <div class="desk" data-case="0" data-step="2" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                It refused all 3 times. Nothing in the sources answers this
+                question, so that's the right answer.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Fixed</h4>
+                <p>Use my rewritten refusal.</p>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button
+                ><button type="button" data-next>Next case</button>
+              </p>
+            </div>
+          </div>
+          <div class="desk" data-case="1" data-step="0" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                It said "I don't know" and cited nothing. Did it make anything
+                up?
+              </p>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did it stick to the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="It didn't claim anything, so there's nothing it could have made up."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="1" data-step="1" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>The chunk that says who did it reads:</p>
+              <blockquote>
+                Izzik casts a fire spell and Udo lights on fire
+              </blockquote>
+              <p>
+                These are search's 20 results. If that chunk were one of them,
+                it would be lit.
+              </p>
+              <div
+                class="ranks"
+                role="img"
+                aria-label="None of the 20 holds the answer."
+              >
+                <i class="read">1</i><i class="read">2</i><i class="read">3</i
+                ><i class="read">4</i><i class="read">5</i><i class="read">6</i
+                ><i class="read">7</i><i class="read">8</i><i class="read">9</i
+                ><i class="read">10</i><i class="read">11</i
+                ><i class="read">12</i><i class="read">13</i
+                ><i class="read">14</i><i class="read">15</i
+                ><i class="read">16</i><i class="read">17</i
+                ><i class="read">18</i><i class="read">19</i
+                ><i class="read">20</i>
+              </div>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did search find the right chunk?</h4>
+              <p class="pick">
+                <button type="button" data-wrong>Yes</button
+                ><button type="button" data-right>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="Is any of the 20 lit?"
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="1" data-step="2" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                Search found a chunk with the man burning, but never the one
+                that says who did it. The model only had half an answer, so it
+                refused. Nothing after search can fix that.
+              </p>
+              <p>
+                The eval still put this one in the top 5. It checks for the
+                right night, not the right chunk.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Search miss</h4>
+                <p>
+                  What to change: your chunk size, <code>RETRIEVAL_K</code> or
+                  the embedding model.
+                </p>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button
+                ><button type="button" data-next>Next case</button>
+              </p>
+            </div>
+          </div>
+          <div class="desk" data-case="2" data-step="0" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                It said "I don't know" and cited nothing. Did it make anything
+                up?
+              </p>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did it stick to the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="It didn't claim anything, so there's nothing it could have made up."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="2" data-step="1" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>The chunk that answers it reads:</p>
+              <blockquote>
+                And a huge explosion goes off. … Wicker sun explodes.
+              </blockquote>
+              <p>These are search's 20 results, with that chunk lit.</p>
+              <div
+                class="ranks"
+                role="img"
+                aria-label="The answer is at number 12 of 20. The first 20 are read."
+              >
+                <i class="read">1</i><i class="read">2</i><i class="read">3</i
+                ><i class="read">4</i><i class="read">5</i><i class="read">6</i
+                ><i class="read">7</i><i class="read">8</i><i class="read">9</i
+                ><i class="read">10</i><i class="read">11</i
+                ><i class="hit">12</i><i class="read">13</i
+                ><i class="read">14</i><i class="read">15</i
+                ><i class="read">16</i><i class="read">17</i
+                ><i class="read">18</i><i class="read">19</i
+                ><i class="read">20</i>
+              </div>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did search find the right chunk?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="It's there, at number 12."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="2" data-step="2" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                The reranker reads the first 10, and the best 4 of those go in
+                the prompt. The chunk you want is still number 12.
+              </p>
+
+              <div
+                class="ranks"
+                role="img"
+                aria-label="The answer is at number 12 of 20. The first 10 are read."
+              >
+                <i class="read">1</i><i class="read">2</i><i class="read">3</i
+                ><i class="read">4</i><i class="read">5</i><i class="read">6</i
+                ><i class="read">7</i><i class="read">8</i><i class="read">9</i
+                ><i class="read">10</i><i class="">11</i><i class="hit">12</i
+                ><i class="">13</i><i class="">14</i><i class="">15</i
+                ><i class="">16</i><i class="">17</i><i class="">18</i
+                ><i class="">19</i><i class="">20</i>
+              </div>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did that chunk reach the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-wrong>Yes</button
+                ><button type="button" data-right>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="The reranker stops at 10."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="2" data-step="3" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                Search had it at number 12, and the reranker only reads 10.
+                Nothing ever looked at it.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Ranking miss</h4>
+                <p>
+                  What to change: <code>RERANK_DEPTH</code>,
+                  <code>CHUNKS_KEPT</code> or the reranker.
+                </p>
+                <button type="button" data-fix>
+                  Try it: rerank 20 and keep 5
+                </button>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button
+                ><button type="button" data-next>Next case</button>
+              </p>
+            </div>
+          </div>
+          <div class="desk" data-case="2" data-step="4" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                The wicker sun exploded.<br /><code
+                  >cites barovia-2026-01-07</code
+                >
+              </blockquote>
+              <p>
+                The reranker put it fifth. Keeping 4 would still have dropped
+                it, so this took both changes. Now it's right all 3 times.
+              </p>
+              <p>
+                I only asked this one question again. Before you keep a change
+                like that, run the whole eval, because it can break a question
+                that used to work.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Fixed</h4>
+                <p>Rerank 20 and keep 5.</p>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button
+                ><button type="button" data-next>Next case</button>
+              </p>
+            </div>
+          </div>
+          <div class="desk" data-case="3" data-step="0" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                It said "I don't know" and cited nothing. Did it make anything
+                up?
+              </p>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did it stick to the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="It didn't claim anything, so there's nothing it could have made up."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="3" data-step="1" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>It takes two chunks to answer this one:</p>
+              <blockquote>They're helping try to find Arabelle.</blockquote>
+              <blockquote>
+                don't ever touch my daughter, no one touches my daughter
+              </blockquote>
+              <p>These are search's 20 results, with both lit.</p>
+              <div
+                class="ranks"
+                role="img"
+                aria-label="The answer is at number 1 and number 2 of 20. The first 20 are read."
+              >
+                <i class="hit">1</i><i class="hit">2</i><i class="read">3</i
+                ><i class="read">4</i><i class="read">5</i><i class="read">6</i
+                ><i class="read">7</i><i class="read">8</i><i class="read">9</i
+                ><i class="read">10</i><i class="read">11</i
+                ><i class="read">12</i><i class="read">13</i
+                ><i class="read">14</i><i class="read">15</i
+                ><i class="read">16</i><i class="read">17</i
+                ><i class="read">18</i><i class="read">19</i
+                ><i class="read">20</i>
+              </div>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did search find the right chunk?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="Both are right at the front."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="3" data-step="2" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                The reranker sorted the first 10 again, and the best 4 went in
+                the prompt. This is its order, with the same two lit.
+              </p>
+
+              <div
+                class="ranks"
+                role="img"
+                aria-label="The answer is at number 2 and number 3 of 10. The first 4 are read."
+              >
+                <i class="read">1</i><i class="hit">2</i><i class="hit">3</i
+                ><i class="read">4</i><i class="">5</i><i class="">6</i
+                ><i class="">7</i><i class="">8</i><i class="">9</i
+                ><i class="">10</i>
+              </div>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Did that chunk reach the prompt?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="Second and third are both in the best 4."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="3" data-step="3" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>So the prompt had both of these in it:</p>
+              <blockquote>They're helping try to find Arabelle.</blockquote>
+              <blockquote>
+                don't ever touch my daughter, no one touches my daughter
+              </blockquote>
+              <p>Could you work out her name from that?</p>
+            </div>
+            <div class="decide">
+              <h4 tabindex="-1">Is the whole answer in there?</h4>
+              <p class="pick">
+                <button type="button" data-right>Yes</button
+                ><button type="button" data-wrong>No</button>
+              </p>
+              <p
+                class="hint"
+                role="status"
+                data-hint="You have to put the two together, but her name is there."
+              ></p>
+            </div>
+          </div>
+          <div class="desk" data-case="3" data-step="4" hidden>
+            <div class="evidence">
+              <p class="from">My pipeline said</p>
+              <blockquote class="said">
+                I don't know.<br /><code>cites nothing</code>
+              </blockquote>
+              <p>
+                The model had what it needed. I asked 3 times, and it worked out
+                "Arabelle" twice and gave up once.
+              </p>
+              <p>
+                Everything before the model did its job, so now it's worth
+                changing the wording.
+              </p>
+            </div>
+            <div class="decide">
+              <div class="verdict">
+                <h4 tabindex="-1">Answer miss</h4>
+                <p>
+                  What to change: your refusal instruction or the answer model.
+                </p>
+              </div>
+              <p class="more">
+                <button type="button" data-again>Start again</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <p>
+        None of mine was a chunking miss. That's when the right chunk reaches
+        the prompt but the answer got cut in half, like the split fact on the
+        chunk viewer page. A bigger <code>CHUNK_SIZE</code> or more
+        <code>CHUNK_OVERLAP</code> fixes those.
+      </p>
+      <p>
+        You can do the same with your own misses.
+        <code>npm run search</code> lists what search found, and
+        <code>npm run ask</code> lists the chunks that went in the prompt.
+      </p>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Run the eval
       </h2>
