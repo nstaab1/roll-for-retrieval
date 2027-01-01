@@ -1282,6 +1282,233 @@ h2.flash {
   }
 }
 
+/* ---------- The case file ---------- */
+/* Wrong answers to pick from, the layers to check, and a panel of evidence
+   beside a question. guide.js marks the layers `yes`, `no` and `here`. */
+.casefile {
+  margin: 12px 0 16px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.casefile p {
+  margin: 0 0 8px;
+}
+.casefile button {
+  font: 700 1rem var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.casefile button:hover {
+  border-color: var(--accent);
+}
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.casefile .picks button {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: left;
+}
+.casefile .picks [aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.picks b {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+.casefile .layers {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.layers li {
+  margin: 0;
+  padding: 5px 4px 0 0;
+  border-top: 4px solid var(--line);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+.layers span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+}
+.layers .yes,
+.layers .here,
+.layers .no {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.layers .here {
+  border-top-style: dashed;
+  font-weight: 700;
+}
+.layers .no {
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.layers .no span {
+  color: var(--accent);
+}
+.layers .yes::before {
+  content: "✓ ";
+  color: var(--accent);
+}
+.layers .no::before {
+  content: "✗ ";
+}
+/* The panels share one cell, so the page keeps its height as they change. */
+.desks {
+  display: grid;
+}
+.desk {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.desk[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+.evidence {
+  padding: 14px 16px 8px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+.evidence .from {
+  color: var(--muted);
+}
+.evidence blockquote {
+  margin: 0 0 12px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--accent);
+  font-style: italic;
+}
+.evidence .said {
+  border-color: var(--ink);
+}
+.evidence .said code {
+  font-style: normal;
+}
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin: 10px 0;
+}
+.ranks i {
+  padding: 4px 0;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font: 0.8rem var(--font-code);
+  text-align: center;
+}
+.ranks .read {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.ranks .hit {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.casefile .decide h4 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font: 700 1.25rem var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.casefile .decide h4:focus {
+  outline: none;
+}
+.decide .pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.decide .pick button {
+  padding: 12px;
+  font-size: 1.05rem;
+}
+.decide .hint {
+  min-height: 3em;
+  color: var(--accent);
+}
+.verdict {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+}
+.casefile .verdict h4 {
+  color: var(--accent);
+  font: 700 1.35rem var(--font-head);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.casefile .verdict button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.decide .more {
+  display: flex;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .picks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .casefile .layers {
+    grid-template-columns: 1fr;
+  }
+  .layers li {
+    padding: 2px 0 2px 10px;
+    border-top: 0;
+    border-left: 4px solid var(--line);
+  }
+  .layers .here {
+    border-left-style: dashed;
+  }
+  .layers span {
+    display: inline;
+    margin-left: 6px;
+  }
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .desk[hidden] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desk:not([hidden]) .verdict {
+    animation: rag-appear 0.4s ease-out;
+  }
+}
+
 /* ---------- Defined words ---------- */
 /* A word the definitions page defines, linked at its first use in a step. A
    dotted underline says "defined elsewhere" without shouting like a button. */
