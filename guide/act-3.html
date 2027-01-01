@@ -52,6 +52,1195 @@
         open the <a href="similarity-grid.html">similarity grid</a> and see what
         an embedding catches and misses in eight short phrases.
       </div>
+      <h2 id="index-once">First, build the index</h2>
+      <p>
+        This act is three short functions and one number. Two of the functions
+        run once, before anyone asks anything. They take your
+        <a class="term" href="definitions.html#chunk">chunks</a> from Act 2 and
+        turn them into something you can search. Click any part of the chart, or
+        press <b>Play</b>.
+      </p>
+      <figure class="rag" id="index">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 592"
+            role="img"
+            aria-label="How the index gets built"
+          >
+            <desc>
+              1,021 chunks go to the embedding model in 4 requests, of 256, 256,
+              256, 253 chunks. A vector of 1,536 numbers comes back for each.
+              Each chunk and its vector become one row of a table called chunks,
+              with columns for night, start_ms, document, visibility, text,
+              embedding. The last row shown is a DM's document, so its night and
+              start time are empty.
+            </desc>
+
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="172" height="290" />
+              <text class="stepname" x="102" y="38">Your chunks</text>
+              <g class="strip" transform="translate(48 76)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 76)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 76)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 100)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 100)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 100)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 124)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 124)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 124)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 148)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 148)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 148)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 172)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 172)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 172)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 196)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 196)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 196)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 220)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 220)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 220)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(48 244)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(102 244)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g class="strip" transform="translate(156 244)">
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <text class="seconds" x="102" y="292">1,021 of them</text>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="176" y="10" width="330" height="290" />
+              <text class="stepname" x="346" y="38">In batches</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M182 160h22m-11-8 11 8-11 8"
+              />
+              <rect
+                class="paper"
+                x="216"
+                y="60"
+                width="124"
+                height="98"
+                rx="4"
+              />
+              <text class="seconds" x="278" y="148">256</text>
+              <rect
+                class="paper"
+                x="352"
+                y="60"
+                width="124"
+                height="98"
+                rx="4"
+              />
+              <text class="seconds" x="414" y="148">256</text>
+              <rect
+                class="paper"
+                x="216"
+                y="168"
+                width="124"
+                height="98"
+                rx="4"
+              />
+              <text class="seconds" x="278" y="256">256</text>
+              <rect
+                class="paper"
+                x="352"
+                y="168"
+                width="124"
+                height="98"
+                rx="4"
+              />
+              <text class="seconds" x="414" y="256">253</text>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 0;
+                  --x: 252px;
+                  --y: 78px;
+                  --from-x: 48px;
+                  --from-y: 76px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 1;
+                  --x: 304px;
+                  --y: 78px;
+                  --from-x: 102px;
+                  --from-y: 76px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 2;
+                  --x: 252px;
+                  --y: 96px;
+                  --from-x: 156px;
+                  --from-y: 76px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 3;
+                  --x: 304px;
+                  --y: 96px;
+                  --from-x: 48px;
+                  --from-y: 100px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 4;
+                  --x: 252px;
+                  --y: 114px;
+                  --from-x: 102px;
+                  --from-y: 100px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 5;
+                  --x: 304px;
+                  --y: 114px;
+                  --from-x: 156px;
+                  --from-y: 100px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 6;
+                  --x: 388px;
+                  --y: 78px;
+                  --from-x: 48px;
+                  --from-y: 124px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 7;
+                  --x: 440px;
+                  --y: 78px;
+                  --from-x: 102px;
+                  --from-y: 124px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 8;
+                  --x: 388px;
+                  --y: 96px;
+                  --from-x: 156px;
+                  --from-y: 124px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 9;
+                  --x: 440px;
+                  --y: 96px;
+                  --from-x: 48px;
+                  --from-y: 148px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 10;
+                  --x: 388px;
+                  --y: 114px;
+                  --from-x: 102px;
+                  --from-y: 148px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 11;
+                  --x: 440px;
+                  --y: 114px;
+                  --from-x: 156px;
+                  --from-y: 148px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 12;
+                  --x: 252px;
+                  --y: 186px;
+                  --from-x: 48px;
+                  --from-y: 172px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 13;
+                  --x: 304px;
+                  --y: 186px;
+                  --from-x: 102px;
+                  --from-y: 172px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 14;
+                  --x: 252px;
+                  --y: 204px;
+                  --from-x: 156px;
+                  --from-y: 172px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 15;
+                  --x: 304px;
+                  --y: 204px;
+                  --from-x: 48px;
+                  --from-y: 196px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 16;
+                  --x: 252px;
+                  --y: 222px;
+                  --from-x: 102px;
+                  --from-y: 196px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 17;
+                  --x: 304px;
+                  --y: 222px;
+                  --from-x: 156px;
+                  --from-y: 196px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 18;
+                  --x: 388px;
+                  --y: 186px;
+                  --from-x: 48px;
+                  --from-y: 220px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 19;
+                  --x: 440px;
+                  --y: 186px;
+                  --from-x: 102px;
+                  --from-y: 220px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 20;
+                  --x: 388px;
+                  --y: 204px;
+                  --from-x: 156px;
+                  --from-y: 220px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 21;
+                  --x: 440px;
+                  --y: 204px;
+                  --from-x: 48px;
+                  --from-y: 244px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 22;
+                  --x: 388px;
+                  --y: 222px;
+                  --from-x: 102px;
+                  --from-y: 244px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 23;
+                  --x: 440px;
+                  --y: 222px;
+                  --from-x: 156px;
+                  --from-y: 244px;
+                "
+              >
+                <rect x="-21" y="-7" width="42" height="14" rx="3" />
+                <path d="M-14 0h22" />
+              </g>
+              <text class="seconds" x="346" y="292">4 requests</text>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="510" y="10" width="626" height="290" />
+              <text class="stepname" x="925" y="38">A vector each</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M490 142h32m-11-8 11 8-11 8"
+              />
+              <g transform="translate(594 142) scale(0.78)">
+                <g class="die">
+                  <path
+                    class="paper"
+                    d="M0.0 -74.0L64.1 -37.0L64.1 37.0L0.0 74.0L-64.1 37.0L-64.1 -37.0Z"
+                  />
+                  <path
+                    class="arrow"
+                    d="M0.0 -44.4L0.0 -74.0M0.0 -44.4L64.1 -37.0M0.0 -44.4L-64.1 -37.0M38.5 22.2L64.1 -37.0M38.5 22.2L64.1 37.0M38.5 22.2L0.0 74.0M-38.5 22.2L0.0 74.0M-38.5 22.2L-64.1 37.0M-38.5 22.2L-64.1 -37.0"
+                  />
+                  <path class="arrow" d="M0.0 -44.4L38.5 22.2L-38.5 22.2Z" />
+                  <text class="pip" y="14">20</text>
+                </g>
+              </g>
+              <text class="seconds" x="594" y="232">text-embedding-</text>
+              <text class="seconds" x="594" y="258">3-small</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M666 142h32m-11-8 11 8-11 8"
+              />
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 716px;
+                  --y: 60px;
+                  --from-x: 716px;
+                  --from-y: 60px;
+                "
+              >
+                <rect class="paper" width="418" height="50" rx="4" />
+                <text class="quote" x="14" y="32">The basilisk looks…</text>
+                <path class="split" d="M204 0v50" />
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 0;
+                  --x: 716px;
+                  --y: 60px;
+                  --from-x: 376px;
+                  --from-y: 117px;
+                "
+              >
+                <text class="cell figure" x="218" y="31">0.047, 0.032, …</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 1;
+                  --x: 716px;
+                  --y: 122px;
+                  --from-x: 716px;
+                  --from-y: 122px;
+                "
+              >
+                <rect class="paper" width="418" height="50" rx="4" />
+                <text class="quote" x="14" y="32">You can look at…</text>
+                <path class="split" d="M204 0v50" />
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 1;
+                  --x: 716px;
+                  --y: 122px;
+                  --from-x: 376px;
+                  --from-y: 117px;
+                "
+              >
+                <text class="cell figure" x="218" y="31">0.014, 0.074, …</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 2;
+                  --x: 716px;
+                  --y: 184px;
+                  --from-x: 716px;
+                  --from-y: 184px;
+                "
+              >
+                <rect class="paper" width="418" height="50" rx="4" />
+                <text class="quote" x="14" y="32">glizzy dolls how…</text>
+                <path class="split" d="M204 0v50" />
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 2;
+                  --x: 716px;
+                  --y: 184px;
+                  --from-x: 376px;
+                  --from-y: 117px;
+                "
+              >
+                <text class="cell figure" x="218" y="31">0.057, −0.028, …</text>
+              </g>
+              <text class="seconds" x="925" y="268">1,536 numbers each</text>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="0" y="304" width="1136" height="292" />
+              <text class="stepname" x="568" y="336">A row each</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M925 284v46m-8-11 8 11 8-11"
+              />
+              <rect
+                class="paper"
+                x="2"
+                y="352"
+                width="1132"
+                height="202"
+                rx="6"
+              />
+              <text class="cell name" x="18" y="378">night</text>
+              <text class="cell name" x="274" y="378">start_ms</text>
+              <text class="cell name" x="376" y="378">document</text>
+              <text class="cell name" x="588" y="378">visibility</text>
+              <text class="cell name" x="776" y="378">text</text>
+              <text class="cell name" x="984" y="378">embedding</text>
+              <path class="split" d="M2 390h1132" />
+              <g class="appear" style="--i: 0">
+                <text class="cell" x="18" y="416">toe-wittine-session-4.1</text>
+                <text class="cell" x="274" y="416">7323990</text>
+                <text class="cell" x="376" y="416"></text>
+                <text class="cell" x="588" y="416">toe-wittine/party</text>
+                <text class="quote" x="776" y="416">The basilisk looks…</text>
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 0;
+                  --x: 984px;
+                  --y: 416px;
+                  --from-x: 934px;
+                  --from-y: 91px;
+                "
+              >
+                <text class="cell" x="0" y="0">1,536 numbers</text>
+              </g>
+              <path class="split" d="M2 430h1132" />
+              <g class="appear" style="--i: 2">
+                <text class="cell" x="18" y="456">toe-wittine-session-4.1</text>
+                <text class="cell" x="274" y="456">6342720</text>
+                <text class="cell" x="376" y="456"></text>
+                <text class="cell" x="588" y="456">toe-wittine/party</text>
+                <text class="quote" x="776" y="456">You can look at…</text>
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 1;
+                  --x: 984px;
+                  --y: 456px;
+                  --from-x: 934px;
+                  --from-y: 153px;
+                "
+              >
+                <text class="cell" x="0" y="0">1,536 numbers</text>
+              </g>
+              <path class="split" d="M2 470h1132" />
+              <g class="appear" style="--i: 4">
+                <text class="cell" x="18" y="496">barovia-2025-12-23</text>
+                <text class="cell" x="274" y="496">1841860</text>
+                <text class="cell" x="376" y="496"></text>
+                <text class="cell" x="588" y="496">barovia/party</text>
+                <text class="quote" x="776" y="496">glizzy dolls how…</text>
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 2;
+                  --x: 984px;
+                  --y: 496px;
+                  --from-x: 934px;
+                  --from-y: 215px;
+                "
+              >
+                <text class="cell" x="0" y="0">1,536 numbers</text>
+              </g>
+              <path class="split" d="M2 510h1132" />
+              <g class="appear" style="--i: 6">
+                <text class="cell" x="18" y="536"></text>
+                <text class="cell" x="274" y="536"></text>
+                <text class="cell" x="376" y="536">barovia-strahd-plan</text>
+                <text class="cell" x="588" y="536">barovia/dm</text>
+                <text class="quote" x="776" y="536"># Strahd's plan…</text>
+              </g>
+              <g
+                class="fly hatch"
+                style="
+                  --i: 3;
+                  --x: 984px;
+                  --y: 536px;
+                  --from-x: 934px;
+                  --from-y: 268px;
+                "
+              >
+                <text class="cell" x="0" y="0">1,536 numbers</text>
+              </g>
+              <text class="seconds" x="568" y="584">
+                the chunks table, 1,021 rows
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="index-chunks-tab"
+              data-part="0"
+              aria-controls="index-chunks"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Your chunks</button
+            ><button
+              type="button"
+              role="tab"
+              id="index-batches-tab"
+              data-part="1"
+              aria-controls="index-batches"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> In batches</button
+            ><button
+              type="button"
+              role="tab"
+              id="index-vectors-tab"
+              data-part="2"
+              aria-controls="index-vectors"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> A vector each</button
+            ><button
+              type="button"
+              role="tab"
+              id="index-rows-tab"
+              data-part="3"
+              aria-controls="index-rows"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> A row each
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="index-chunks"
+            aria-labelledby="index-chunks-tab"
+          >
+            <h4>Your chunks</h4>
+            <p>
+              Act 2 left you with chunks. Each is a few exchanges at the table,
+              with its <a class="term" href="definitions.html#night">night</a>,
+              its time and who may see it. At the presenter's
+              <a class="term" href="definitions.html#size">sizes</a> there are
+              1,021, counting the DM's documents. Right now you could only
+              search them by spelling.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="index-batches"
+            aria-labelledby="index-batches-tab"
+            hidden
+          >
+            <h4>In batches</h4>
+            <p>
+              The embedding model is a hosted call. One call per chunk would be
+              1,021 round trips, so you send up to 256 at a time and make 4.
+            </p>
+            <p><b>You write it in step 1,</b> in <code>embedChunks</code>.</p>
+          </div>
+          <div
+            role="tabpanel"
+            id="index-vectors"
+            aria-labelledby="index-vectors-tab"
+            hidden
+          >
+            <h4>A vector each</h4>
+            <p>
+              The model sends back one
+              <a class="term" href="definitions.html#vector">vector</a> per
+              chunk, in the order you sent them. Nothing in a vector says which
+              chunk it came from, so you pair them up by position. Slip by one
+              and the basilisk fight gets filed under the price of dolls.
+            </p>
+            <p><b>That's step 1 too.</b></p>
+          </div>
+          <div
+            role="tabpanel"
+            id="index-rows"
+            aria-labelledby="index-rows-tab"
+            hidden
+          >
+            <h4>A row each</h4>
+            <p>
+              Each pair becomes a row in Postgres, and everything the chunk knew
+              gets its own column. The DM's document has no night or time, so
+              those stay empty. Act 4 cites the night and the moment, or the
+              document. The real table also has <code>end_ms</code> and
+              <code>campaign</code>, which didn't fit. Look at the last row's
+              <a class="term" href="definitions.html#visibility">visibility</a>.
+              The last hour is about who gets to read it.
+            </p>
+            <p><b>You write it in step 2,</b> in <code>indexChunks</code>.</p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="search-often">Then search it</h2>
+      <p>
+        The third function runs every time somebody asks something. Here's the
+        basilisk question from the similarity grid page again.
+      </p>
+      <figure class="rag" id="search">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 584"
+            role="img"
+            aria-label="What one search does"
+          >
+            <desc>
+              The question &quot;How do you beat a basilisk?&quot; goes through
+              the model that embedded the chunks and becomes 1,536 numbers. All
+              1,021 rows are measured by their distance from it. The nearest 3
+              are kept, and one more sits just past the cut. They come back with
+              their sources: &quot;I'm holding the mirror up facing the
+              basilisk. I'm like, look at me, look at me!&quot; from
+              toe-wittine-session-4.1 at 2:01:31, &quot;The basilisk looks into
+              the mirror, sees it, thinks it is an enemy basilisk&quot; from
+              toe-wittine-session-4.1 at 2:02:03, &quot;the basilisk starts to
+              turn into stone. Good job. My mirror!&quot; from
+              toe-wittine-session-4.1 at 2:03:00.
+            </desc>
+
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="322" height="190" />
+              <text class="stepname" x="160" y="38">A question</text>
+              <path
+                class="paper"
+                d="M12 54h296q10 0 10 10v84q0 10-10 10H62l-26 22v-22H12q-10 0-10-10v-84q0-10 10-10Z"
+              />
+              <text class="ask" x="160" y="96">How do you beat</text>
+              <text class="ask" x="160" y="132">a basilisk?</text>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="326" y="10" width="560" height="200" />
+              <text class="stepname" x="452" y="38">Same model</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M334 106h46m-11-8 11 8-11 8"
+              />
+              <g transform="translate(452 106) scale(0.72)">
+                <g class="die">
+                  <path
+                    class="paper"
+                    d="M0.0 -74.0L64.1 -37.0L64.1 37.0L0.0 74.0L-64.1 37.0L-64.1 -37.0Z"
+                  />
+                  <path
+                    class="arrow"
+                    d="M0.0 -44.4L0.0 -74.0M0.0 -44.4L64.1 -37.0M0.0 -44.4L-64.1 -37.0M38.5 22.2L64.1 -37.0M38.5 22.2L64.1 37.0M38.5 22.2L0.0 74.0M-38.5 22.2L0.0 74.0M-38.5 22.2L-64.1 37.0M-38.5 22.2L-64.1 -37.0"
+                  />
+                  <path class="arrow" d="M0.0 -44.4L38.5 22.2L-38.5 22.2Z" />
+                  <text class="pip" y="14">20</text>
+                </g>
+              </g>
+              <text class="seconds" x="452" y="189">
+                text-embedding-3-small
+              </text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M522 106h46m-11-8 11 8-11 8"
+              />
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 586px;
+                  --y: 76px;
+                  --from-x: 452px;
+                  --from-y: 76px;
+                "
+              >
+                <rect class="paper" width="286" height="60" rx="4" />
+                <g transform="translate(34 30)">
+                  <path
+                    class="star"
+                    d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5Z"
+                  />
+                </g>
+                <text x="167" y="39">1,536 numbers</text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="0" y="214" width="1136" height="160" />
+              <text class="stepname" x="800" y="236">Measure every row</text>
+              <path
+                class="trace"
+                d="M620 144V196q0 10-10 10H56q-10 0-10 10V274"
+              />
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M46 300H1122m-13-9 13 9-13 9"
+              />
+              <path
+                class="stars"
+                style="--i: 0"
+                d="M500 258h0M567 310h0M594 278h0M615 330h0M633 298h0M649 266h0M663 317h0"
+              />
+              <path
+                class="stars"
+                style="--i: 1"
+                d="M676 285h0M688 337h0M700 305h0M710 273h0M721 325h0M730 293h0M740 261h0"
+              />
+              <path
+                class="stars"
+                style="--i: 2"
+                d="M749 313h0M758 281h0M766 333h0M774 301h0M782 268h0M790 320h0M797 288h0"
+              />
+              <path
+                class="stars"
+                style="--i: 3"
+                d="M805 340h0M812 308h0M819 276h0M826 328h0M833 296h0M839 264h0M846 316h0"
+              />
+              <path
+                class="stars"
+                style="--i: 4"
+                d="M852 284h0M858 335h0M864 303h0M870 271h0M876 323h0M882 291h0M888 259h0"
+              />
+              <path
+                class="stars"
+                style="--i: 5"
+                d="M894 311h0M899 279h0M905 331h0M910 299h0M915 267h0M921 318h0M926 286h0"
+              />
+              <path
+                class="stars"
+                style="--i: 6"
+                d="M931 338h0M936 306h0M941 274h0M946 326h0M951 294h0M956 262h0M961 314h0"
+              />
+              <path
+                class="stars"
+                style="--i: 7"
+                d="M966 282h0M970 334h0M975 302h0M980 269h0M984 321h0M989 289h0M993 341h0"
+              />
+              <path
+                class="stars"
+                style="--i: 8"
+                d="M998 309h0M1002 277h0M1007 329h0M1011 297h0M1015 265h0M1020 317h0M1024 285h0"
+              />
+              <path
+                class="stars"
+                style="--i: 9"
+                d="M1028 336h0M1032 304h0M1036 272h0M1040 324h0M1044 292h0M1049 260h0M1053 312h0"
+              />
+              <path
+                class="stars"
+                style="--i: 10"
+                d="M1057 280h0M1060 332h0M1064 300h0M1068 268h0M1072 319h0M1076 287h0M1080 339h0"
+              />
+              <path
+                class="stars"
+                style="--i: 11"
+                d="M1084 307h0M1087 275h0M1091 327h0M1095 295h0M1099 263h0M1102 315h0M1106 283h0"
+              />
+              <path
+                class="stars"
+                style="--i: 0"
+                d="M290 300h0M334 300h0M372 300h0M432 300h0"
+              />
+              <g transform="translate(46 300)">
+                <path class="star" d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5Z" />
+              </g>
+              <text class="lane" x="4" y="366">distance 0</text>
+              <text class="lane" x="432" y="366">
+                1,021 rows, and further right means less alike
+              </text>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="150" y="214" width="272" height="160" />
+              <text class="stepname" x="250" y="236">Keep the nearest k</text>
+              <g class="overlay">
+                <path
+                  class="stars named"
+                  style="--i: 0"
+                  d="M290 300h0M334 300h0M372 300h0"
+                />
+                <path class="arrow" pathLength="1" d="M402 250V378" />
+              </g>
+              <text class="cell name" x="316" y="366">LIMIT k</text>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="0" y="384" width="1136" height="200" />
+              <text class="stepname" x="568" y="412">What comes back</text>
+              <g
+                class="passage segment fly"
+                style="
+                  --i: 0;
+                  --x: 2px;
+                  --y: 426px;
+                  --from-x: 290px;
+                  --from-y: 300px;
+                "
+              >
+                <rect class="paper" width="364" height="150" rx="4" />
+                <text x="16" y="34">I'm holding the mirror up facing</text>
+                <text x="16" y="62">the basilisk. I'm like, look at me,</text>
+                <text x="16" y="90">look at me!</text>
+                <text class="time" x="16" y="132">
+                  toe-wittine-session-4.1 at 2:01:31
+                </text>
+              </g>
+              <g
+                class="passage segment fly"
+                style="
+                  --i: 1;
+                  --x: 386px;
+                  --y: 426px;
+                  --from-x: 334px;
+                  --from-y: 300px;
+                "
+              >
+                <rect class="paper" width="364" height="150" rx="4" />
+                <text x="16" y="34">The basilisk looks into the</text>
+                <text x="16" y="62">mirror, sees it, thinks it is an</text>
+                <text x="16" y="90">enemy basilisk</text>
+                <text class="time" x="16" y="132">
+                  toe-wittine-session-4.1 at 2:02:03
+                </text>
+              </g>
+              <g
+                class="passage segment fly"
+                style="
+                  --i: 2;
+                  --x: 770px;
+                  --y: 426px;
+                  --from-x: 372px;
+                  --from-y: 300px;
+                "
+              >
+                <rect class="paper" width="364" height="150" rx="4" />
+                <text x="16" y="34">the basilisk starts to turn into</text>
+                <text x="16" y="62">stone. Good job. My mirror!</text>
+                <text class="time" x="16" y="132">
+                  toe-wittine-session-4.1 at 2:03:00
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="search-question-tab"
+              data-part="0"
+              aria-controls="search-question"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> A question</button
+            ><button
+              type="button"
+              role="tab"
+              id="search-embed-tab"
+              data-part="1"
+              aria-controls="search-embed"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Same model</button
+            ><button
+              type="button"
+              role="tab"
+              id="search-measure-tab"
+              data-part="2"
+              aria-controls="search-measure"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Measure every row</button
+            ><button
+              type="button"
+              role="tab"
+              id="search-nearest-tab"
+              data-part="3"
+              aria-controls="search-nearest"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Keep the nearest k</button
+            ><button
+              type="button"
+              role="tab"
+              id="search-hits-tab"
+              data-part="4"
+              aria-controls="search-hits"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> What comes back
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="search-question"
+            aria-labelledby="search-question-tab"
+          >
+            <h4>A question</h4>
+            <p>
+              It arrives as plain text. Postgres can't compare text with
+              vectors, so the question has to become a vector first.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="search-embed"
+            aria-labelledby="search-embed-tab"
+            hidden
+          >
+            <h4>Same model</h4>
+            <p>
+              The same model that embedded the chunks embeds the question. It
+              has to be the same one. Another model would put the star on a
+              different map, and its distances would mean nothing.
+            </p>
+            <p><b>You write it in step 3,</b> in <code>search</code>.</p>
+          </div>
+          <div
+            role="tabpanel"
+            id="search-measure"
+            aria-labelledby="search-measure-tab"
+            hidden
+          >
+            <h4>Measure every row</h4>
+            <p>
+              Postgres measures how far every row's vector is from the
+              question's. pgvector writes that as <code>&lt;=&gt;</code>, cosine
+              <a class="term" href="definitions.html#distance">distance</a>.
+              It's 1 minus the
+              <a class="term" href="definitions.html#similarity">similarity</a>
+              you saw on the grid, so now a low number is the close one. The two
+              basilisk chunks from that page are 0.26 apart, and the dolls are
+              0.83 from the first.
+            </p>
+            <p>
+              I spaced these dots by hand. Your searches print the real
+              distances.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="search-nearest"
+            aria-labelledby="search-nearest-tab"
+            hidden
+          >
+            <h4>Keep the nearest k</h4>
+            <p>
+              Sort by distance, then stop after
+              <a class="term" href="definitions.html#k">k</a> rows. The chart
+              stops at 3. See the dot just past the line? If that one had the
+              answer, you'd never know.
+            </p>
+            <p><b>You pick k in step 4.</b></p>
+          </div>
+          <div
+            role="tabpanel"
+            id="search-hits"
+            aria-labelledby="search-hits-tab"
+            hidden
+          >
+            <h4>What comes back</h4>
+            <p>
+              What comes back is the rows: the text, where it came from and how
+              far away it was. Nobody has answered the question yet, and nothing
+              has checked that these do. That's Act 4.
+            </p>
+            <p><b>You read your own in step 7,</b> mistakes included.</p>
+          </div>
+        </div>
+      </figure>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Add <code>embedChunks</code>
       </h2>
