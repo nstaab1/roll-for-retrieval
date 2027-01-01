@@ -268,3 +268,52 @@ document.addEventListener("keydown", (e) => {
   showPart(chart, n);
   chart.querySelectorAll('[role="tab"]')[n].focus();
 });
+
+/* ---------- The case file ---------- */
+// Shows one panel of one case, and marks the layers behind it. Past the
+// questions comes what went wrong, then the fix. `focus` moves the keyboard to
+// the new panel's heading, since the button just pressed is gone.
+function showCase(file, place, step, focus) {
+  const pick = file.querySelector(`[data-pick="${place}"]`);
+  const end = Number(pick.dataset.end);
+  const over = step - Number(pick.dataset.asks);
+  file
+    .querySelectorAll("[data-pick]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b === pick)));
+  file.querySelectorAll(".layers li").forEach((li, i) => {
+    const here = over < 0 && i === step;
+    const no = over === 0 && i === end;
+    const yes = over < 0 ? i < step : i < end || (over > 0 && i === end);
+    li.className = here ? "here" : no ? "no" : yes ? "yes" : "";
+    if (here || no) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
+  file.querySelectorAll(".desk").forEach((desk) => {
+    desk.hidden =
+      desk.dataset.case !== String(place) || desk.dataset.step !== String(step);
+    const hint = desk.querySelector(".hint");
+    if (hint) hint.textContent = "";
+    if (!desk.hidden && focus) {
+      desk.querySelector("h4").focus({ preventScroll: true });
+    }
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const button = e.target.closest(".casefile button");
+  if (!button) return;
+  const file = button.closest(".casefile");
+  if (button.dataset.pick) {
+    showCase(file, Number(button.dataset.pick), 0, false);
+    return;
+  }
+  const desk = button.closest(".desk");
+  const place = Number(desk.dataset.case);
+  const step = Number(desk.dataset.step);
+  if ("wrong" in button.dataset) {
+    const hint = desk.querySelector(".hint");
+    hint.textContent = `Look again. ${hint.dataset.hint}`;
+  } else if ("again" in button.dataset) showCase(file, place, 0, true);
+  else if ("next" in button.dataset) showCase(file, place + 1, 0, true);
+  else showCase(file, place, step + 1, true);
+});
