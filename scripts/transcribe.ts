@@ -1,19 +1,17 @@
 // `npm run transcribe -- --campaign <name> [--model <whisper model>] <audio>`
 // runs whisper-cli on one audio file and writes its JSON segments and a meta
 // file beside it. Local, so the cost log gets wall seconds at $0.
-import { spawnSync } from "node:child_process";
 import { existsSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { elapsedSince, writeCostLine } from "../src/cost-log.ts";
 import { audioDuration } from "../src/hosted.ts";
 import {
-  whisperModelPath,
   whisperModels,
   whisperSecondsPerAudioMinute,
   type WhisperModel,
 } from "../src/local-models.ts";
+import { runWhisperCli } from "../src/transcribe-local.ts";
 import {
   formatDuration,
   readSegments,
@@ -109,43 +107,6 @@ function transcribeLocally({
     `Wrote ${paths.json} (${meta.segments} segments) and ${paths.meta} in ${formatDuration(wallSeconds)}.`,
   );
   return meta;
-}
-
-// whisper-cli prints each segment as it goes, which is the progress bar.
-function runWhisperCli(model: WhisperModel, audio: string, base: string): void {
-  // #region runWhisperCli
-  const result = spawnSync(
-    "whisper-cli",
-    [
-      // The model file, then the clip to transcribe.
-      "-m",
-      whisperModelPath(model),
-      "-f",
-      audio,
-      // One thread per core the codespace has.
-      "-t",
-      String(availableParallelism()),
-      // Write the segments as JSON, to <base>.json.
-      "-oj",
-      "-of",
-      base,
-      // Print only the segments, as the progress bar.
-      "-np",
-    ],
-    { stdio: ["ignore", "inherit", "pipe"], encoding: "utf8" },
-  );
-  if ((result.error as NodeJS.ErrnoException | undefined)?.code === "ENOENT") {
-    throw new Error(
-      "whisper-cli not found. Open the repo in its codespace or dev container, where the workshop image has it.",
-    );
-  }
-  if (result.status !== 0) {
-    const why = result.stderr.trim().split("\n").at(-1) ?? "no output";
-    throw new Error(
-      `whisper-cli failed on ${audio}: ${why}. Run npm run doctor to check the model files.`,
-    );
-  }
-  // #endregion
 }
 
 if (import.meta.main) {

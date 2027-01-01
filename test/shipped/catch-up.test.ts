@@ -14,6 +14,7 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, it, type TestContext } from "node:test";
+import "../no-caller-git.ts";
 
 const script = path.resolve(import.meta.dirname, "../../scripts/catch-up.ts");
 
