@@ -31,10 +31,10 @@
           <h1>Transcribe the Windmill</h1>
           <p class="lede">
             Everything later in the workshop searches text, so the first job is
-            turning a game night's audio into it. You run Whisper on a clip in
-            the codespace first, then write the hosted call yourself. Last, you
-            put the two side by side: what each one heard, how long it took and
-            what it cost.
+            turning a game night's audio into it. You write the call that runs
+            Whisper on a clip in the codespace, then the call that sends the
+            same clip to a hosted model. Last, you put the two side by side:
+            what each one heard, how long it took and what it cost.
           </p>
         </div>
         <div class="objectives">
@@ -46,17 +46,468 @@
             </li>
             <li><code>npm test -- 1</code> passes</li>
             <li><code>npm run compare</code> shows both transcripts</li>
+            <li>
+              a line under <b>Transcription</b> in <code>DECISIONS.md</code>
+            </li>
             <li>the wisdom checks, if there's time</li>
           </ul>
         </div>
       </header>
+      <h2 id="whisper-is">What Whisper is</h2>
+      <p>
+        Whisper is a speech-to-text model. Audio goes in, and text comes out
+        with the time each line was said. Click any part of the chart, or press
+        <b>Play</b>.
+      </p>
+      <figure class="rag" id="whisper">
+        <div class="ragwrap">
+          <svg viewBox="0 0 1136 290" role="img" aria-label="What Whisper does">
+            <desc>
+              A recording goes into Whisper in 30-second windows. Lines of text
+              come out, each with its start and end time: 2:16:01 to 2:16:03,
+              &quot;You smell Elderheart Hollow.&quot;; 2:16:03 to 2:16:05,
+              &quot;And there's a flash.&quot;; 2:16:06 to 2:16:08, &quot;And
+              you can see your parents.&quot;.
+            </desc>
+
+            <g class="part on now" data-part="0">
+              <rect class="area" x="20" y="14" width="344" height="260" />
+              <text class="stepname" x="189" y="44">Audio</text>
+              <g transform="translate(81 160)">
+                <g class="chunkbox" style="--i: 0">
+                  <rect x="-51" y="-60" width="102" height="120" rx="4" />
+                  <path
+                    class="wave"
+                    d="M-39 -7v14M-26 -17v34M-13 -29v58M0 -20v40M13 -35v70M26 -13v26M39 -23v46"
+                  />
+                  <text class="seconds" y="90">30 s</text>
+                </g>
+              </g>
+              <g transform="translate(189 160)">
+                <g class="chunkbox" style="--i: 5">
+                  <rect x="-51" y="-60" width="102" height="120" rx="4" />
+                  <path
+                    class="wave"
+                    d="M-39 -15v30M-26 -31v62M-13 -22v44M0 -38v76M13 -26v52M26 -10v20M39 -18v36"
+                  />
+                  <text class="seconds" y="90">30 s</text>
+                </g>
+              </g>
+              <g transform="translate(297 160)">
+                <g class="chunkbox" style="--i: 10">
+                  <rect x="-51" y="-60" width="102" height="120" rx="4" />
+                  <path
+                    class="wave"
+                    d="M-39 -24v48M-26 -12v24M-13 -33v66M0 -19v38M13 -28v56M26 -36v72M39 -9v18"
+                  />
+                  <text class="seconds" y="90">30 s</text>
+                </g>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="372" y="14" width="210" height="260" />
+              <text class="stepname" x="500" y="44">Whisper</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M370 160h48m-11-8 11 8-11 8"
+              />
+              <g transform="translate(500 160)">
+                <path class="paper" d="M0-67 58-34v68L0 67l-58-33v-68Z" />
+                <path
+                  class="mesh"
+                  d="M-29-24 0-36l29 36L0 36l-29-12ZM-29-24 0 0l-29 24L0-36v72L-29-24M0 0h29"
+                />
+                <circle class="dot" style="--i: 0" cx="-29" cy="-24" r="6" />
+                <circle class="dot" style="--i: 1" cx="-29" cy="24" r="6" />
+                <circle class="dot" style="--i: 2" cx="0" cy="-36" r="6" />
+                <circle class="dot" style="--i: 3" cx="0" cy="0" r="6" />
+                <circle class="dot" style="--i: 4" cx="0" cy="36" r="6" />
+                <circle class="dot" style="--i: 5" cx="29" cy="0" r="6" />
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="590" y="14" width="546" height="260" />
+              <text class="stepname" x="888" y="44">Segments</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M578 160h58m-11-8 11 8-11 8"
+              />
+              <g
+                class="segment fly"
+                style="
+                  --i: 0;
+                  --x: 660px;
+                  --y: 72px;
+                  --from-x: 564px;
+                  --from-y: 131px;
+                "
+              >
+                <rect class="paper" width="456" height="58" rx="4" />
+                <text class="time" x="14" y="23">2:16:01 to 2:16:03</text>
+                <text class="said" x="14" y="48">
+                  You smell Elderheart Hollow.
+                </text>
+              </g>
+              <g
+                class="segment fly"
+                style="
+                  --i: 1;
+                  --x: 660px;
+                  --y: 140px;
+                  --from-x: 564px;
+                  --from-y: 131px;
+                "
+              >
+                <rect class="paper" width="456" height="58" rx="4" />
+                <text class="time" x="14" y="23">2:16:03 to 2:16:05</text>
+                <text class="said" x="14" y="48">And there's a flash.</text>
+              </g>
+              <g
+                class="segment fly"
+                style="
+                  --i: 2;
+                  --x: 660px;
+                  --y: 208px;
+                  --from-x: 564px;
+                  --from-y: 131px;
+                "
+              >
+                <rect class="paper" width="456" height="58" rx="4" />
+                <text class="time" x="14" y="23">2:16:06 to 2:16:08</text>
+                <text class="said" x="14" y="48">
+                  And you can see your parents.
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="whisper-audio-tab"
+              data-part="0"
+              aria-controls="whisper-audio"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Audio</button
+            ><button
+              type="button"
+              role="tab"
+              id="whisper-whisper-tab"
+              data-part="1"
+              aria-controls="whisper-whisper"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Whisper</button
+            ><button
+              type="button"
+              role="tab"
+              id="whisper-segments-tab"
+              data-part="2"
+              aria-controls="whisper-segments"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Segments
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="whisper-audio"
+            aria-labelledby="whisper-audio-tab"
+          >
+            <h4>Audio</h4>
+            <p>
+              Whisper reads a recording 30 seconds at a time, in windows. Your
+              clip is 10 minutes, so that's about 20 of them. A whole game
+              <a class="term" href="definitions.html#night">night</a> works the
+              same way and just takes longer. There's no upload, so there's no
+              cap on the file.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="whisper-whisper"
+            aria-labelledby="whisper-whisper-tab"
+            hidden
+          >
+            <h4>Whisper</h4>
+            <p>
+              OpenAI released Whisper in September 2022 under the MIT licence,
+              so anyone can download it and run it. It learned from 680,000
+              hours of audio and transcripts collected from the internet.
+            </p>
+            <p>
+              Your codespace runs it through <b>whisper.cpp</b>, a C and C++
+              port that needs only a CPU. So this transcript is made without the
+              audio leaving the codespace. The hosted call in step 3 sends the
+              clip out, to a different model, <code>gpt-transcribe</code>.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="whisper-segments"
+            aria-labelledby="whisper-segments-tab"
+            hidden
+          >
+            <h4>Segments</h4>
+            <p>
+              Whisper writes
+              <a class="term" href="definitions.html#segment">segments</a>: a
+              line of text with a start and an end time. These three are from
+              the prepared transcript of the 2025-12-29 night, timed from the
+              start of the recording. Act 4 uses those times to cite the moment
+              an answer came from.
+            </p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="whisper-models">The two models you have</h2>
+      <p>
+        There are six Whisper models, from tiny to large. Two of the smaller
+        ones are already in your codespace. The <code>.en</code> means English
+        only.
+      </p>
+      <figure class="compare">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Parameters</th>
+              <th scope="col">Time on your clip</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>base.en</code></td>
+              <td>74 million</td>
+              <td>about 2 min</td>
+            </tr>
+            <tr>
+              <td><code>small.en</code></td>
+              <td>244 million</td>
+              <td>about 5 min 10 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <ul>
+        <li>
+          <b><code>base.en</code></b> is the default, and what you run in step
+          2. Use it when you want a transcript soon.
+        </li>
+        <li>
+          <b><code>small.en</code></b> is yours to try in step 7. Use it when
+          getting the names right matters more than the wait.
+        </li>
+      </ul>
+      <p>
+        Parameters are the numbers a model learned in training. With more of
+        them, Whisper hears more words right and takes longer to do it. The
+        times are for a 4-core codespace. With 2 cores, expect about twice as
+        long.
+      </p>
+      <h2 id="knobs">Knobs on the transcriber</h2>
+      <p>
+        The model is the only setting you change today. These are the others
+        that change what a transcript says. Keep the table for your own audio.
+      </p>
+      <figure class="compare knobs">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Setting</th>
+              <th scope="col">Local flag</th>
+              <th scope="col">Hosted param</th>
+              <th scope="col">Values</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="today">
+              <td><b>Model</b></td>
+              <td><code>-m</code></td>
+              <td><code>model</code></td>
+              <td>
+                <code>base.en</code>, <code>small.en</code>,
+                <code>gpt-transcribe</code>
+              </td>
+              <td>
+                Picks which model listens. This is the one you turn today.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Prompt</b></td>
+              <td><code>--prompt</code></td>
+              <td><code>prompt</code></td>
+              <td>text</td>
+              <td>
+                Gives the model text to read before the audio. It steers
+                spelling.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Keywords</b></td>
+              <td>none</td>
+              <td><code>keywords</code></td>
+              <td>list of terms</td>
+              <td>Names the words you expect to hear.</td>
+            </tr>
+            <tr>
+              <td><b>Temperature</b></td>
+              <td><code>-tp</code></td>
+              <td><code>temperature</code></td>
+              <td>0 to 1, default 0</td>
+              <td>
+                Above 0, the model samples instead of taking its top guess.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Beam search</b></td>
+              <td><code>-bs</code></td>
+              <td>none</td>
+              <td>1 to 8, default 5</td>
+              <td>Sets how many candidates it keeps at temperature 0.</td>
+            </tr>
+            <tr>
+              <td><b>VAD</b></td>
+              <td><code>--vad</code></td>
+              <td>none</td>
+              <td>on or off</td>
+              <td>
+                Skips silence and sends only speech. It needs a model file your
+                codespace doesn't have.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Suppress non-speech</b></td>
+              <td><code>-sns</code></td>
+              <td>none</td>
+              <td>on or off</td>
+              <td>
+                Bans
+                <a class="term" href="definitions.html#token">tokens</a> like
+                <code>(</code>, <code>[</code> and <code>♪</code>.
+              </td>
+            </tr>
+            <tr>
+              <td><b>Language</b></td>
+              <td><code>-l</code></td>
+              <td><code>languages</code></td>
+              <td><code>en</code>, <code>es</code> and so on</td>
+              <td>
+                Says which language to expect. Your two local models only know
+                English, so they ignore it.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        Reach for the prompt first, since it's meant for names and spellings. On
+        <code>gpt-transcribe</code>, put exact names in <code>keywords</code>.
+        Both only help with names you can spell ahead of time. The hosted names
+        here are OpenAI's. OpenRouter calls two of them
+        <code>keyterms</code> and <code>language</code>.
+      </p>
+      <h2 id="hard-audio">Why game-night audio is hard</h2>
+      <ul>
+        <li><b>Crosstalk.</b> Everyone at the table talks at once.</li>
+        <li><b>Dice.</b> A roll clatters across the middle of a sentence.</li>
+        <li>
+          <b>In-character voices.</b> My players and I speak as our characters,
+          accents and all.
+        </li>
+      </ul>
+      <p>
+        Then there are the made-up names. <code>base.en</code> hears Elderheart
+        Hollow as <i>other hard hollow</i>. Watch for more like it as your
+        transcript scrolls past.
+      </p>
       <div class="card">
-        <b>Start Whisper first, and let it finish.</b> The clip is
-        <b>The windmill finale</b>, 10 minutes of the 2025-12-29 Barovia game
-        <a class="term" href="definitions.html#night">night</a>.
-        <code>base.en</code> takes about 2 min on the 4-core codespace. Start
-        step 1 once it prints a line starting <i>Wrote</i>.
+        <b>The clip</b> is <b>The windmill finale</b>, 10 minutes of the
+        2025-12-29 Barovia game night. You transcribe it twice: locally with
+        Whisper in step 2, and with a hosted model in step 4.
       </div>
+      <h2 id="step-1">
+        <span class="n"><span>1</span></span> Add <code>runWhisperCli</code>
+      </h2>
+      <p>
+        Open <code>src/transcribe-local.ts</code>. The function runs
+        <code>whisper-cli</code>, the Whisper build in the codespace, on one
+        clip. <code>npm run transcribe</code> does the rest: it checks the clip,
+        times the run and writes the meta file beside the transcript.
+      </p>
+      <p class="replace">
+        In <code>src/transcribe-local.ts</code>, replace these lines with the
+        code below it:
+      </p>
+      <pre class="code stub">
+throw new Error(
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-1, step 1.&quot;,
+);</pre>
+      <div class="linked">
+        <div class="codewrap">
+          <div class="filebar">
+            <span>src/transcribe-local.ts · runWhisperCli</span
+            ><button
+              class="copy"
+              data-copy="%20%20const%20result%20%3D%20spawnSync(%0A%20%20%20%20%22whisper-cli%22%2C%0A%20%20%20%20%5B%0A%20%20%20%20%20%20%2F%2F%20(1)%20The%20model%20file%2C%20then%20the%20clip%20to%20transcribe.%20Without%20-m%2C%0A%20%20%20%20%20%20%2F%2F%20whisper-cli%20looks%20for%20a%20model%20the%20image%20doesn't%20have.%0A%20%20%20%20%20%20%22-m%22%2C%0A%20%20%20%20%20%20whisperModelPath(model)%2C%0A%20%20%20%20%20%20%22-f%22%2C%0A%20%20%20%20%20%20audio%2C%0A%20%20%20%20%20%20%2F%2F%20(2)%20One%20thread%20per%20core%20the%20codespace%20has.%20Fewer%20threads%2C%20slower%20run.%0A%20%20%20%20%20%20%22-t%22%2C%0A%20%20%20%20%20%20String(availableParallelism())%2C%0A%20%20%20%20%20%20%2F%2F%20(3)%20Write%20the%20segments%2C%20each%20with%20its%20start%20and%20end%20time%2C%20as%20JSON%20to%0A%20%20%20%20%20%20%2F%2F%20%3Cbase%3E.json%20beside%20the%20clip.%20compare%20reads%20it%20there%2C%20and%20Act%202%20cleans%0A%20%20%20%20%20%20%2F%2F%20files%20of%20the%20same%20shape.%0A%20%20%20%20%20%20%22-oj%22%2C%0A%20%20%20%20%20%20%22-of%22%2C%0A%20%20%20%20%20%20base%2C%0A%20%20%20%20%20%20%2F%2F%20Print%20only%20the%20segments%2C%20as%20the%20progress%20bar.%0A%20%20%20%20%20%20%22-np%22%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20%7B%20stdio%3A%20%5B%22ignore%22%2C%20%22inherit%22%2C%20%22pipe%22%5D%2C%20encoding%3A%20%22utf8%22%20%7D%2C%0A%20%20)%3B%0A%20%20if%20((result.error%20as%20NodeJS.ErrnoException%20%7C%20undefined)%3F.code%20%3D%3D%3D%20%22ENOENT%22)%20%7B%0A%20%20%20%20throw%20new%20Error(%0A%20%20%20%20%20%20%22whisper-cli%20not%20found.%20Open%20the%20repo%20in%20its%20codespace%20or%20dev%20container%2C%20where%20the%20workshop%20image%20has%20it.%22%2C%0A%20%20%20%20)%3B%0A%20%20%7D%0A%20%20if%20(result.status%20!%3D%3D%200)%20%7B%0A%20%20%20%20const%20why%20%3D%20result.stderr.trim().split(%22%5Cn%22).at(-1)%20%7C%7C%20%22no%20output%22%3B%0A%20%20%20%20throw%20new%20Error(%0A%20%20%20%20%20%20%60whisper-cli%20failed%20on%20%24%7Baudio%7D%3A%20%24%7Bwhy%7D.%20Run%20npm%20run%20doctor%20to%20check%20the%20model%20files.%60%2C%0A%20%20%20%20)%3B%0A%20%20%7D"
+            >
+              Copy
+            </button>
+          </div>
+          <pre
+            class="code"
+          ><span class="ln" data-owners=""><span class="num">1</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> result = spawnSync(</span></span><span class="ln" data-owners=""><span class="num">2</span><span class="src" style="--ind: 6ch">    <span class="t-str">&quot;whisper-cli&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">3</span><span class="src" style="--ind: 6ch">    [</span></span><span class="ln" data-owners="1"><span class="num">4</span><span class="src" style="--ind: 8ch">      <span class="t-com">// <span class="t-mark">(1)</span> The model file, then the clip to transcribe. Without -m,</span></span></span><span class="ln" data-owners="1"><span class="num">5</span><span class="src" style="--ind: 8ch">      <span class="t-com">// whisper-cli looks for a model the image doesn't have.</span></span></span><span class="ln" data-owners="1"><span class="num">6</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-m&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">7</span><span class="src" style="--ind: 8ch">      whisperModelPath(model),</span></span><span class="ln" data-owners=""><span class="num">8</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-f&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">9</span><span class="src" style="--ind: 8ch">      audio,</span></span><span class="ln" data-owners="2"><span class="num">10</span><span class="src" style="--ind: 8ch">      <span class="t-com">// <span class="t-mark">(2)</span> One thread per core the codespace has. Fewer threads, slower run.</span></span></span><span class="ln" data-owners="2"><span class="num">11</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-t&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">12</span><span class="src" style="--ind: 8ch">      String(availableParallelism()),</span></span><span class="ln" data-owners="3"><span class="num">13</span><span class="src" style="--ind: 8ch">      <span class="t-com">// <span class="t-mark">(3)</span> Write the segments, each with its start and end time, as JSON to</span></span></span><span class="ln" data-owners="3"><span class="num">14</span><span class="src" style="--ind: 8ch">      <span class="t-com">// &lt;base&gt;.json beside the clip. compare reads it there, and Act 2 cleans</span></span></span><span class="ln" data-owners="3"><span class="num">15</span><span class="src" style="--ind: 8ch">      <span class="t-com">// files of the same shape.</span></span></span><span class="ln" data-owners="3"><span class="num">16</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-oj&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">17</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-of&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">18</span><span class="src" style="--ind: 8ch">      base,</span></span><span class="ln" data-owners=""><span class="num">19</span><span class="src" style="--ind: 8ch">      <span class="t-com">// Print only the segments, as the progress bar.</span></span></span><span class="ln" data-owners=""><span class="num">20</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;-np&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">21</span><span class="src" style="--ind: 6ch">    ],</span></span><span class="ln" data-owners=""><span class="num">22</span><span class="src" style="--ind: 6ch">    { stdio: [<span class="t-str">&quot;ignore&quot;</span>, <span class="t-str">&quot;inherit&quot;</span>, <span class="t-str">&quot;pipe&quot;</span>], encoding: <span class="t-str">&quot;utf8&quot;</span> },</span></span><span class="ln" data-owners=""><span class="num">23</span><span class="src" style="--ind: 4ch">  );</span></span><span class="ln" data-owners=""><span class="num">24</span><span class="src" style="--ind: 4ch">  <span class="t-key">if</span> ((result.error <span class="t-key">as</span> NodeJS.ErrnoException | undefined)?.code === <span class="t-str">&quot;ENOENT&quot;</span>) {</span></span><span class="ln" data-owners=""><span class="num">25</span><span class="src" style="--ind: 6ch">    <span class="t-key">throw</span> <span class="t-key">new</span> Error(</span></span><span class="ln" data-owners=""><span class="num">26</span><span class="src" style="--ind: 8ch">      <span class="t-str">&quot;whisper-cli not found. Open the repo in its codespace or dev container, where the workshop image has it.&quot;</span>,</span></span><span class="ln" data-owners=""><span class="num">27</span><span class="src" style="--ind: 6ch">    );</span></span><span class="ln" data-owners=""><span class="num">28</span><span class="src" style="--ind: 4ch">  }</span></span><span class="ln" data-owners=""><span class="num">29</span><span class="src" style="--ind: 4ch">  <span class="t-key">if</span> (result.status !== 0) {</span></span><span class="ln" data-owners=""><span class="num">30</span><span class="src" style="--ind: 6ch">    <span class="t-key">const</span> why = result.stderr.trim().split(<span class="t-str">&quot;\n&quot;</span>).at(-1) || <span class="t-str">&quot;no output&quot;</span>;</span></span><span class="ln" data-owners=""><span class="num">31</span><span class="src" style="--ind: 6ch">    <span class="t-key">throw</span> <span class="t-key">new</span> Error(</span></span><span class="ln" data-owners=""><span class="num">32</span><span class="src" style="--ind: 8ch">      <span class="t-str">`whisper-cli failed on ${audio}: ${why}. Run npm run doctor to check the model files.`</span>,</span></span><span class="ln" data-owners=""><span class="num">33</span><span class="src" style="--ind: 6ch">    );</span></span><span class="ln" data-owners=""><span class="num">34</span><span class="src" style="--ind: 4ch">  }</span></span></pre>
+        </div>
+        <div class="cardcap">
+          Why each numbered part is there. Point at one to see its lines.
+        </div>
+        <div class="cards" style="--cols: 3">
+          <div class="ncard" data-note="1">
+            <b><span class="badge">(1)</span> The model file and the clip.</b>
+            Without <code>-m</code>, whisper-cli looks for a model file the
+            image doesn't have, and stops. It hands over the model you picked
+            with <code>--model</code>, <code>base.en</code> when you leave it
+            out. <code>-f</code> is the clip it transcribes.
+          </div>
+          <div class="ncard" data-note="2">
+            <b><span class="badge">(2)</span> One thread per core.</b>
+            whisper.cpp splits the work across threads. The estimate of 2 min
+            assumes all four of the codespace's cores, and fewer threads make it
+            slower.
+          </div>
+          <div class="ncard" data-note="3">
+            <b
+              ><span class="badge">(3)</span>
+              <a class="term" href="definitions.html#segment">Segments</a> as
+              JSON, beside the clip.</b
+            >
+            Each segment carries the words with a start and an end time.
+            <code>compare</code> reads the file from beside the clip, and the
+            prepared transcripts Act 2 cleans have the same shape.
+          </div>
+        </div>
+      </div>
+      <h2 id="step-2">
+        <span class="n"><span>2</span></span> Run it, and let it finish
+      </h2>
+      <p>
+        Run it on the clip. <code>base.en</code> takes about 2 min on the 4-core
+        codespace, and it prints each
+        <a class="term" href="definitions.html#segment">segment</a> as it hears
+        it.
+      </p>
       <div class="codewrap">
         <pre class="code shell">
 npm run transcribe -- --campaign barovia audio/barovia-2025-12-29-windmill-finale.mp3</pre>
@@ -67,8 +518,9 @@ npm run transcribe -- --campaign barovia audio/barovia-2025-12-29-windmill-final
           Copy
         </button>
       </div>
-      <h2 id="step-1">
-        <span class="n"><span>1</span></span> Add <code>transcribeHosted</code>
+      <p>Wait for the line starting <i>Wrote</i> before step 3.</p>
+      <h2 id="step-3">
+        <span class="n"><span>3</span></span> Add <code>transcribeHosted</code>
       </h2>
       <p>
         Now the hosted side. Open <code>src/transcribe-hosted.ts</code>. The
@@ -82,7 +534,7 @@ npm run transcribe -- --campaign barovia audio/barovia-2025-12-29-windmill-final
       </p>
       <pre class="code stub">
 throw new Error(
-  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-1, step 1.&quot;,
+  &quot;Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-3, step 3.&quot;,
 );</pre>
       <div class="linked">
         <div class="codewrap">
@@ -90,45 +542,45 @@ throw new Error(
             <span>src/transcribe-hosted.ts · transcribeHosted</span
             ><button
               class="copy"
-              data-copy="%20%20const%20started%20%3D%20performance.now()%3B%0A%20%20%2F%2F%20(1)%20The%20shipped%20client%20refuses%20a%20file%20over%2025%20MB%2C%20sends%20the%20rest%20to%0A%20%20%2F%2F%20gpt-transcribe%20and%20writes%20the%20cost%20log%20line.%0A%20%20const%20text%20%3D%20await%20transcribe(audio)%3B%0A%20%20const%20wallSeconds%20%3D%20elapsedSince(started)%3B%0A%20%20%2F%2F%20(2)%20ffprobe%20reads%20the%20clip's%20length.%20Hosted%20transcription%20is%20priced%20by%20it.%0A%20%20const%20audioSeconds%20%3D%20audioDuration(audio)%3B%0A%20%20const%20result%3A%20HostedTranscript%20%3D%20%7B%0A%20%20%20%20source%3A%20path.basename(audio)%2C%0A%20%20%20%20model%3A%20models.hostedTranscription%2C%0A%20%20%20%20audioSeconds%2C%0A%20%20%20%20wallSeconds%2C%0A%20%20%20%20%2F%2F%20(3)%20Priced%20from%20the%20table%20in%20src%2Fconfig.ts%2C%20the%20same%20way%20the%20cost%20log%20is.%0A%20%20%20%20dollars%3A%20dollarsFor(models.hostedTranscription%2C%20%7B%20audioSeconds%20%7D)%2C%0A%20%20%20%20%2F%2F%20(4)%20Plain%20text.%20No%20timestamps%2C%20so%20nothing%20here%20can%20be%20cited.%0A%20%20%20%20text%2C%0A%20%20%7D%3B%0A%20%20%2F%2F%20(5)%20Beside%20the%20clip%2C%20next%20to%20the%20local%20transcript%2C%20where%20compare%20looks.%0A%20%20writeFileSync(%0A%20%20%20%20transcriptPaths(audio).hosted%2C%0A%20%20%20%20%60%24%7BJSON.stringify(result%2C%20null%2C%202)%7D%5Cn%60%2C%0A%20%20)%3B%0A%20%20return%20result%3B"
+              data-copy="%20%20const%20started%20%3D%20performance.now()%3B%0A%20%20%2F%2F%20(4)%20The%20shipped%20client%20refuses%20a%20file%20over%2025%20MB%2C%20sends%20the%20rest%20to%0A%20%20%2F%2F%20gpt-transcribe%20and%20writes%20the%20cost%20log%20line.%0A%20%20const%20text%20%3D%20await%20transcribe(audio)%3B%0A%20%20const%20wallSeconds%20%3D%20elapsedSince(started)%3B%0A%20%20%2F%2F%20(5)%20ffprobe%20reads%20the%20clip's%20length.%20Hosted%20transcription%20is%20priced%20by%20it.%0A%20%20const%20audioSeconds%20%3D%20audioDuration(audio)%3B%0A%20%20const%20result%3A%20HostedTranscript%20%3D%20%7B%0A%20%20%20%20source%3A%20path.basename(audio)%2C%0A%20%20%20%20model%3A%20models.hostedTranscription%2C%0A%20%20%20%20audioSeconds%2C%0A%20%20%20%20wallSeconds%2C%0A%20%20%20%20%2F%2F%20(6)%20Priced%20from%20the%20table%20in%20src%2Fconfig.ts%2C%20the%20same%20way%20the%20cost%20log%20is.%0A%20%20%20%20dollars%3A%20dollarsFor(models.hostedTranscription%2C%20%7B%20audioSeconds%20%7D)%2C%0A%20%20%20%20%2F%2F%20(7)%20Plain%20text.%20No%20timestamps%2C%20so%20nothing%20here%20can%20be%20cited.%0A%20%20%20%20text%2C%0A%20%20%7D%3B%0A%20%20%2F%2F%20(8)%20Beside%20the%20clip%2C%20next%20to%20the%20local%20transcript%2C%20where%20compare%20looks.%0A%20%20writeFileSync(%0A%20%20%20%20transcriptPaths(audio).hosted%2C%0A%20%20%20%20%60%24%7BJSON.stringify(result%2C%20null%2C%202)%7D%5Cn%60%2C%0A%20%20)%3B%0A%20%20return%20result%3B"
             >
               Copy
             </button>
           </div>
           <pre
             class="code"
-          ><span class="ln" data-owners=""><span class="num">1</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> started = performance.now();</span></span><span class="ln" data-owners="1"><span class="num">2</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(1)</span> The shipped client refuses a file over 25 MB, sends the rest to</span></span></span><span class="ln" data-owners="1"><span class="num">3</span><span class="src" style="--ind: 4ch">  <span class="t-com">// gpt-transcribe and writes the cost log line.</span></span></span><span class="ln" data-owners="1"><span class="num">4</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> text = <span class="t-key">await</span> transcribe(audio);</span></span><span class="ln" data-owners=""><span class="num">5</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> wallSeconds = elapsedSince(started);</span></span><span class="ln" data-owners="2"><span class="num">6</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(2)</span> ffprobe reads the clip's length. Hosted transcription is priced by it.</span></span></span><span class="ln" data-owners="2"><span class="num">7</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> audioSeconds = audioDuration(audio);</span></span><span class="ln" data-owners=""><span class="num">8</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> result: HostedTranscript = {</span></span><span class="ln" data-owners=""><span class="num">9</span><span class="src" style="--ind: 6ch">    source: path.basename(audio),</span></span><span class="ln" data-owners=""><span class="num">10</span><span class="src" style="--ind: 6ch">    model: models.hostedTranscription,</span></span><span class="ln" data-owners=""><span class="num">11</span><span class="src" style="--ind: 6ch">    audioSeconds,</span></span><span class="ln" data-owners=""><span class="num">12</span><span class="src" style="--ind: 6ch">    wallSeconds,</span></span><span class="ln" data-owners="3"><span class="num">13</span><span class="src" style="--ind: 6ch">    <span class="t-com">// <span class="t-mark">(3)</span> Priced from the table in src/config.ts, the same way the cost log is.</span></span></span><span class="ln" data-owners="3"><span class="num">14</span><span class="src" style="--ind: 6ch">    dollars: dollarsFor(models.hostedTranscription, { audioSeconds }),</span></span><span class="ln" data-owners="4"><span class="num">15</span><span class="src" style="--ind: 6ch">    <span class="t-com">// <span class="t-mark">(4)</span> Plain text. No timestamps, so nothing here can be cited.</span></span></span><span class="ln" data-owners="4"><span class="num">16</span><span class="src" style="--ind: 6ch">    text,</span></span><span class="ln" data-owners=""><span class="num">17</span><span class="src" style="--ind: 4ch">  };</span></span><span class="ln" data-owners="5"><span class="num">18</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(5)</span> Beside the clip, next to the local transcript, where compare looks.</span></span></span><span class="ln" data-owners="5"><span class="num">19</span><span class="src" style="--ind: 4ch">  writeFileSync(</span></span><span class="ln" data-owners="5"><span class="num">20</span><span class="src" style="--ind: 6ch">    transcriptPaths(audio).hosted,</span></span><span class="ln" data-owners="5"><span class="num">21</span><span class="src" style="--ind: 6ch">    <span class="t-str">`${JSON.stringify(result, null, 2)}\n`</span>,</span></span><span class="ln" data-owners="5"><span class="num">22</span><span class="src" style="--ind: 4ch">  );</span></span><span class="ln" data-owners=""><span class="num">23</span><span class="src" style="--ind: 4ch">  <span class="t-key">return</span> result;</span></span></pre>
+          ><span class="ln" data-owners=""><span class="num">1</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> started = performance.now();</span></span><span class="ln" data-owners="4"><span class="num">2</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(4)</span> The shipped client refuses a file over 25 MB, sends the rest to</span></span></span><span class="ln" data-owners="4"><span class="num">3</span><span class="src" style="--ind: 4ch">  <span class="t-com">// gpt-transcribe and writes the cost log line.</span></span></span><span class="ln" data-owners="4"><span class="num">4</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> text = <span class="t-key">await</span> transcribe(audio);</span></span><span class="ln" data-owners=""><span class="num">5</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> wallSeconds = elapsedSince(started);</span></span><span class="ln" data-owners="5"><span class="num">6</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(5)</span> ffprobe reads the clip's length. Hosted transcription is priced by it.</span></span></span><span class="ln" data-owners="5"><span class="num">7</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> audioSeconds = audioDuration(audio);</span></span><span class="ln" data-owners=""><span class="num">8</span><span class="src" style="--ind: 4ch">  <span class="t-key">const</span> result: HostedTranscript = {</span></span><span class="ln" data-owners=""><span class="num">9</span><span class="src" style="--ind: 6ch">    source: path.basename(audio),</span></span><span class="ln" data-owners=""><span class="num">10</span><span class="src" style="--ind: 6ch">    model: models.hostedTranscription,</span></span><span class="ln" data-owners=""><span class="num">11</span><span class="src" style="--ind: 6ch">    audioSeconds,</span></span><span class="ln" data-owners=""><span class="num">12</span><span class="src" style="--ind: 6ch">    wallSeconds,</span></span><span class="ln" data-owners="6"><span class="num">13</span><span class="src" style="--ind: 6ch">    <span class="t-com">// <span class="t-mark">(6)</span> Priced from the table in src/config.ts, the same way the cost log is.</span></span></span><span class="ln" data-owners="6"><span class="num">14</span><span class="src" style="--ind: 6ch">    dollars: dollarsFor(models.hostedTranscription, { audioSeconds }),</span></span><span class="ln" data-owners="7"><span class="num">15</span><span class="src" style="--ind: 6ch">    <span class="t-com">// <span class="t-mark">(7)</span> Plain text. No timestamps, so nothing here can be cited.</span></span></span><span class="ln" data-owners="7"><span class="num">16</span><span class="src" style="--ind: 6ch">    text,</span></span><span class="ln" data-owners=""><span class="num">17</span><span class="src" style="--ind: 4ch">  };</span></span><span class="ln" data-owners="8"><span class="num">18</span><span class="src" style="--ind: 4ch">  <span class="t-com">// <span class="t-mark">(8)</span> Beside the clip, next to the local transcript, where compare looks.</span></span></span><span class="ln" data-owners="8"><span class="num">19</span><span class="src" style="--ind: 4ch">  writeFileSync(</span></span><span class="ln" data-owners="8"><span class="num">20</span><span class="src" style="--ind: 6ch">    transcriptPaths(audio).hosted,</span></span><span class="ln" data-owners="8"><span class="num">21</span><span class="src" style="--ind: 6ch">    <span class="t-str">`${JSON.stringify(result, null, 2)}\n`</span>,</span></span><span class="ln" data-owners="8"><span class="num">22</span><span class="src" style="--ind: 4ch">  );</span></span><span class="ln" data-owners=""><span class="num">23</span><span class="src" style="--ind: 4ch">  <span class="t-key">return</span> result;</span></span></pre>
         </div>
         <div class="cardcap">
           Why each numbered part is there. Point at one to see its lines.
         </div>
         <div class="cards" style="--cols: 3">
-          <div class="ncard" data-note="1">
-            <b><span class="badge">(1)</span> The client does the call.</b> It
+          <div class="ncard" data-note="4">
+            <b><span class="badge">(4)</span> The client does the call.</b> It
             refuses a file over 25 MB, which is <code>gpt-transcribe</code>'s
             upload cap, before anything is sent. Under the cap it sends the file
             and writes one line to the cost log.
           </div>
-          <div class="ncard" data-note="2">
-            <b><span class="badge">(2)</span> The clip's length.</b> Hosted
+          <div class="ncard" data-note="5">
+            <b><span class="badge">(5)</span> The clip's length.</b> Hosted
             transcription is priced by the minute of audio, so the length is
             what the price is worked out from. <code>ffprobe</code> reads it
             from the file.
           </div>
-          <div class="ncard" data-note="3">
-            <b><span class="badge">(3)</span> Dollars from the price table.</b>
+          <div class="ncard" data-note="6">
+            <b><span class="badge">(6)</span> Dollars from the price table.</b>
             The same table in <code>src/config.ts</code> prices every call in
             the cost log, never the provider's response, so an OpenRouter key
             and an OpenAI key log alike.
           </div>
-          <div class="ncard" data-note="4">
-            <b><span class="badge">(4)</span> Plain text, no timestamps.</b>
+          <div class="ncard" data-note="7">
+            <b><span class="badge">(7)</span> Plain text, no timestamps.</b>
             <code>gpt-transcribe</code> returns the words and nothing about when
             they were said, so nothing in it can be cited. It's for this
             comparison only.
           </div>
-          <div class="ncard" data-note="5">
-            <b><span class="badge">(5)</span> Written beside the clip.</b>
+          <div class="ncard" data-note="8">
+            <b><span class="badge">(8)</span> Written beside the clip.</b>
             <code>compare</code> looks for
             <code>&lt;clip&gt;.hosted.json</code> next to the local transcript.
             The vector store reads <code>transcripts/</code>, so it never sees
@@ -140,13 +592,14 @@ throw new Error(
         Before you move on. One question about what you just pasted.
       </p>
       <div class="q" data-check="cap"></div>
-      <h2 id="step-2">
-        <span class="n"><span>2</span></span> Run it
+      <h2 id="step-4">
+        <span class="n"><span>4</span></span> Run it
       </h2>
       <p>
-        The tests send fifteen seconds of the clip to
-        <code>gpt-transcribe</code>, twice, for well under a cent. Then run the
-        call on the whole clip, which costs $0.045 at $0.0045 a minute.
+        The tests run Whisper on fifteen seconds of the clip and send the same
+        fifteen seconds to <code>gpt-transcribe</code>, twice, for well under a
+        cent. Then run the call on the whole clip, which costs $0.045 at $0.0045
+        a minute.
       </p>
       <div class="codewrap">
         <pre class="code shell">
@@ -164,8 +617,8 @@ npm run transcribe:hosted -- audio/barovia-2025-12-29-windmill-finale.mp3</pre>
         sits beside the clip as
         <code>barovia-2025-12-29-windmill-finale.hosted.json</code>.
       </p>
-      <h2 id="step-3">
-        <span class="n"><span>3</span></span> Compare them
+      <h2 id="step-5">
+        <span class="n"><span>5</span></span> Compare them
       </h2>
       <p>Put the two side by side.</p>
       <div class="codewrap">
@@ -230,8 +683,70 @@ npm run compare -- audio/barovia-2025-12-29-windmill-finale.mp3 --view</pre>
         </li>
       </ul>
       <p>Press Ctrl+C in the terminal when you're done.</p>
-      <h2 id="step-4">
-        <span class="n"><span>4</span></span> A slower, better model
+      <h2 id="step-6">
+        <span class="n"><span>6</span></span> Local or hosted?
+      </h2>
+      <p>
+        You've now run both. Here's what each one gives you, and what it costs
+        you.
+      </p>
+      <div class="trade">
+        <div class="card">
+          <h3>Local: <code>base.en</code></h3>
+          <h4>Pros</h4>
+          <ul>
+            <li><b>The audio stays put.</b> It never leaves the codespace.</li>
+            <li>
+              <b>Timestamps</b> on every
+              <a class="term" href="definitions.html#segment">segment</a>, so an
+              answer can cite the moment.
+            </li>
+            <li><b>Any length.</b> There's no upload, so there's no cap.</li>
+            <li><b>No bill per minute.</b> You pay only for the machine.</li>
+          </ul>
+          <h4>Cons</h4>
+          <ul>
+            <li>
+              <b>It's slow.</b> This clip takes minutes, and the CPU is busy the
+              whole time.
+            </li>
+            <li><b>A small model mishears.</b> Names come out wrong.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hosted: <code>gpt-transcribe</code></h3>
+          <h4>Pros</h4>
+          <ul>
+            <li><b>It's fast.</b> Seconds, not minutes.</li>
+            <li><b>Your CPU stays free</b> for the next thing.</li>
+          </ul>
+          <h4>Cons</h4>
+          <ul>
+            <li>
+              <b>The audio leaves.</b> For a company's meetings, that alone can
+              rule it out.
+            </li>
+            <li><b>No timestamps</b> from this model. Step 9 says why.</li>
+            <li>
+              <b>A 25 MB cap.</b> A whole game
+              <a class="term" href="definitions.html#night">night</a> doesn't
+              fit in one file.
+            </li>
+            <li>
+              <b>You pay by the minute.</b> $0.045 for this clip, and about
+              $4.91 for all seven nights.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p>
+        Go local when the audio can't leave, or when you need to cite the
+        moment. Go hosted when you want the text fast and the text is all you
+        need. This workshop cites moments, so the transcripts you search from
+        Act 2 on came from Whisper.
+      </p>
+      <h2 id="step-7">
+        <span class="n"><span>7</span></span> A slower, better model
       </h2>
       <p>
         The codespace has a second Whisper model, <code>small.en</code>. It
@@ -337,8 +852,8 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         </table>
       </figure>
       <div class="q" data-check="names"></div>
-      <h2 id="step-5">
-        <span class="n"><span>5</span></span> Who said it?
+      <h2 id="step-8">
+        <span class="n"><span>8</span></span> Who said it?
       </h2>
       <p>
         None of these transcripts say who is speaking. Splitting a transcript by
@@ -356,8 +871,8 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         the table, the players heard. The secrets live in DM documents, and each
         document says who may see it.
       </p>
-      <h2 id="step-6">
-        <span class="n"><span>6</span></span> Why no timestamps?
+      <h2 id="step-9">
+        <span class="n"><span>9</span></span> Why no timestamps?
       </h2>
       <p>
         The hosted model never sends them. Ask <code>gpt-transcribe</code> for
@@ -365,17 +880,6 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         <a class="term" href="definitions.html#segment">segments</a>, and OpenAI
         and OpenRouter both refuse the request. It returns the words and nothing
         else.
-      </p>
-      <p>
-        Hosted models that return timestamps exist, and none of them fits this
-        workshop. OpenAI's <code>whisper-1</code> returns them, and so does
-        <code>gpt-4o-transcribe-diarize</code>. OpenAI removes both on February
-        26, 2027, about six weeks after this workshop, and your copy of the repo
-        has to keep working after that.
-        <code>whisper-large-v3-turbo</code> returns them too. An OpenAI key has
-        no such model, though, and everything here works on either key. So we
-        kept <code>gpt-transcribe</code>, the model OpenAI tells you to start
-        with.
       </p>
       <p>
         Whisper's segments each carry a start and an end time, and the
@@ -386,34 +890,85 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         the moment. So the hosted file stays beside the clip for this
         comparison, and the vector store never loads it.
       </p>
+      <h2 id="step-10">
+        <span class="n"><span>10</span></span> Picking a model is a moving
+        target
+      </h2>
       <p>
-        When you pick a model for your own pipeline, check what it returns as
-        well as how well it hears and what it costs. Then read the provider's
-        deprecations page.
+        So why not use a hosted model that does send timestamps? They exist, and
+        none of them fits this workshop:
       </p>
-      <h2 id="step-7">
-        <span class="n"><span>7</span></span> Wisdom check
+      <ul>
+        <li>
+          <b><code>whisper-1</code></b> returns them, and so does
+          <code>gpt-4o-transcribe-diarize</code>. On August 26, 2026, OpenAI
+          said it will remove both on February 26, 2027. That's six months'
+          notice, and the date is about six weeks after this workshop. Your copy
+          of the repo has to keep working after that.
+        </li>
+        <li>
+          <b><code>whisper-large-v3-turbo</code></b> returns them too. An OpenAI
+          key has no such model, though, and everything here works on either
+          key.
+        </li>
+      </ul>
+      <p>
+        So we kept <code>gpt-transcribe</code>, the model OpenAI tells you to
+        start with, and gave up citing what it writes. That pick will go out of
+        date too. When you choose a model for your own pipeline:
+      </p>
+      <ul>
+        <li>
+          <b>Check what it returns,</b> as well as how well it hears and what it
+          costs.
+        </li>
+        <li>
+          <b>Read the provider's deprecations page</b> before you build on it.
+        </li>
+        <li>
+          <b>Expect to choose again.</b> Plan to take a second look within a
+          year.
+        </li>
+      </ul>
+      <h2 id="step-11">
+        <span class="n"><span>11</span></span> Wisdom check
       </h2>
       <p class="checkcap">
         One more, a minute at most. Skip it if the room is moving on.
       </p>
       <div class="q" data-check="store"></div>
       <p class="passed" hidden>✦ Wisdom check passed. On to act 2.</p>
-      <div class="card">
-        <b>From Act 2 on,</b> you use the prepared transcripts in
-        <code>transcripts/</code> instead of your clip. They cover seven whole
-        game <a class="term" href="definitions.html#night">nights</a> across
-        both campaigns. The files have the same shape as the transcript your
-        local run just wrote.
+      <h2 id="prepared">From here on, prepared transcripts</h2>
+      <p>
+        One clip is enough to compare two models. It isn't enough to search.
+        From Act 2 on, you use the prepared transcripts in
+        <code>transcripts/</code> instead of your clip. They're whole game
+        <a class="term" href="definitions.html#night">nights</a> from both
+        campaigns, in the same shape your local run just wrote.
+      </p>
+      <div class="stats">
+        <div><b>7</b> game nights</div>
+        <div><b>18.2</b> hours of audio</div>
+        <div><b>$4.91</b> to have it all transcribed by the hosted model</div>
       </div>
+      <p>
+        I made them with whisper.cpp too, on my own machine, with the bigger
+        <code>large-v3-turbo</code> model.
+      </p>
+      <p>
+        Before you move on, open <code>DECISIONS.md</code> and write a line
+        under <b>Transcription</b>: local or hosted, and what you saw on your
+        own screen that decided it.
+      </p>
+      <p class="shape">I'd transcribe ___, because ___.</p>
       <div class="card">
         <b>Out of time, or the tests won't pass?</b> Run
         <code>npm run catch-up -- 1</code>. It brings this act's code onto your
         branch, so you can keep going.
       </div>
       <nav class="pager" aria-label="Pages">
-        <a rel="prev" href="act-0.html"
-          ><span>Previous</span> Act 0: Set Up the Table</a
+        <a rel="prev" href="opening.html"
+          ><span>Previous</span> Before Act 1: The Story and the System</a
         ><a rel="next" href="chunk-viewer.html"
           ><span>Next</span> Before Act 2: The Chunk Viewer</a
         >
@@ -423,7 +978,7 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
       {
         "cap": {
           "kind": "predict",
-          "reread": "1",
+          "reread": "4",
           "q": "You point \u003ccode>npm run transcribe:hosted\u003c/code> at a whole game night: three hours of 64 kbit/s MP3, about 86 MB. What happens?",
           "opts": [
             {
@@ -447,7 +1002,7 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         },
         "names": {
           "kind": "choice",
-          "reread": "step-4",
+          "reread": "step-7",
           "q": "A player searches for Elderheart Hollow, and your transcript says \u003ci>other hard hollow\u003c/i>. You have ten spare minutes in the codespace. What do you change?",
           "opts": [
             {
@@ -471,7 +1026,7 @@ npm run transcribe -- --campaign barovia --model small.en audio/barovia-2025-12-
         },
         "store": {
           "kind": "concept",
-          "reread": "4",
+          "reread": "7",
           "q": "The hosted transcript is never loaded into the vector store. Why?",
           "opts": [
             {
