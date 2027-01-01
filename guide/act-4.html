@@ -50,7 +50,802 @@
           </ul>
         </div>
       </header>
+      <h2 id="sort-again">First, sort them again</h2>
+      <p>
+        Search hands you the nearest
+        <a class="term" href="definitions.html#chunk">chunks</a>. This act turns
+        them into an answer you can check, with three short functions and three
+        choices. The first function puts the chunks in a better order. Click any
+        part of the chart, or press <b>Play</b>.
+      </p>
+      <figure class="rag" id="rerank">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 540"
+            role="img"
+            aria-label="What the reranker does"
+          >
+            <desc>
+              Search returns 8 chunks for &quot;How do you beat a
+              basilisk?&quot;. The reranker reads the question with each of the
+              first 6 and scores them. Best first, they are &quot;launching an
+              arrow, hitting&quot; at 0.93, &quot;launch two of your
+              javelins&quot; at 0.80, &quot;look at it through your mirror&quot;
+              at 0.60, &quot;thinks it is an enemy basilisk&quot; at 0.32,
+              &quot;starts to turn into stone&quot; at 0.12, &quot;I'm holding
+              the mirror up&quot; at 0.11. The best 4 are kept.
+            </desc>
 
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="380" height="530" />
+              <text class="stepname" x="188" y="38">What search found</text>
+              <g class="appear" style="--i: 0" transform="translate(2 56)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">1</text>
+                <text class="quote" x="38" y="27">
+                  I'm holding the mirror up
+                </text>
+              </g>
+              <g class="appear" style="--i: 1" transform="translate(2 108)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">2</text>
+                <text class="quote" x="38" y="27">
+                  thinks it is an enemy basilisk
+                </text>
+              </g>
+              <g class="appear" style="--i: 2" transform="translate(2 160)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">3</text>
+                <text class="quote" x="38" y="27">
+                  starts to turn into stone
+                </text>
+              </g>
+              <g class="appear" style="--i: 3" transform="translate(2 212)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">4</text>
+                <text class="quote" x="38" y="27">
+                  look at it through your mirror
+                </text>
+              </g>
+              <g class="appear" style="--i: 4" transform="translate(2 264)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">5</text>
+                <text class="quote" x="38" y="27">
+                  launch two of your javelins
+                </text>
+              </g>
+              <g class="appear" style="--i: 5" transform="translate(2 316)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">6</text>
+                <text class="quote" x="38" y="27">
+                  launching an arrow, hitting
+                </text>
+              </g>
+              <g class="appear" style="--i: 6" transform="translate(2 402)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">7</text>
+                <text class="quote" x="38" y="27">
+                  acid arrow splashes on this
+                </text>
+              </g>
+              <g class="appear" style="--i: 7" transform="translate(2 454)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">8</text>
+                <text class="quote" x="38" y="27">another dead basilisk</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="0" y="368" width="380" height="172" />
+
+              <g class="overlay">
+                <rect class="veil" x="0" y="398" width="376" height="104" />
+                <text class="cell name" x="2" y="386">RERANK_DEPTH</text>
+                <path class="arrow" pathLength="1" d="M146 380H374" />
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="384" y="10" width="370" height="530" />
+              <text class="stepname" x="568" y="38">Read together</text>
+              <rect
+                class="paper"
+                x="404"
+                y="56"
+                width="328"
+                height="172"
+                rx="4"
+              />
+              <path class="split" d="M404 106h328" />
+              <g class="passage">
+                <text class="lit middle" x="568" y="89">
+                  How do you beat a basilisk?
+                </text>
+                <g
+                  class="fly"
+                  style="
+                    --i: 0;
+                    --x: 422px;
+                    --y: 106px;
+                    --from-x: 2px;
+                    --from-y: 316px;
+                  "
+                >
+                  <text y="34">looking into a mirror,</text>
+                  <text y="66">launching an arrow,</text>
+                  <text y="98">hitting this basilisk</text>
+                </g>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M568 236v26m-8-10 8 10 8-10"
+              />
+              <g transform="translate(568 358)">
+                <path d="M-37.199999999999996 -18Q-43.4 -30 -62 -30" />
+                <circle class="paper" cx="-62" cy="-30" r="8" />
+                <path d="M-24 -37.199999999999996Q-28 -62 -40 -62" />
+                <circle class="paper" cx="-40" cy="-62" r="8" />
+                <path d="M0 -45.6Q0 -76 0 -76" />
+                <circle class="paper" cx="0" cy="-76" r="8" />
+                <path d="M24 -37.199999999999996Q28 -62 40 -62" />
+                <circle class="paper" cx="40" cy="-62" r="8" />
+                <path d="M37.199999999999996 -18Q43.4 -30 62 -30" />
+                <circle class="paper" cx="62" cy="-30" r="8" />
+                <circle class="paper" r="48" />
+                <path class="arrow" d="M-33-8Q0-40 33-8 0 22-33-8Z" />
+                <circle class="dot" style="--i: 0" cy="-8" r="11" />
+                <circle class="dot" style="--i: 1" cy="-8" r="8" />
+                <circle class="dot" style="--i: 2" cy="-8" r="5" />
+                <path d="M-25 24Q0 38 25 24M-14 29l4 8 5-6M5 31l5 6 4-8" />
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M568 418v26m-8-10 8 10 8-10"
+              />
+              <text class="verb" x="568" y="484">0.93</text>
+              <text class="seconds" x="568" y="516">
+                one score, from 0 to 1
+              </text>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="758" y="10" width="378" height="530" />
+              <text class="stepname" x="948" y="38">Sort by score</text>
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 762px;
+                  --y: 56px;
+                  --from-x: 2px;
+                  --from-y: 316px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">6</text>
+                <text class="quote" x="38" y="27">
+                  launching an arrow, hitting
+                </text>
+                <text class="cell figure" x="314" y="27">0.93</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 1;
+                  --x: 762px;
+                  --y: 108px;
+                  --from-x: 2px;
+                  --from-y: 264px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">5</text>
+                <text class="quote" x="38" y="27">
+                  launch two of your javelins
+                </text>
+                <text class="cell figure" x="314" y="27">0.80</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 2;
+                  --x: 762px;
+                  --y: 160px;
+                  --from-x: 2px;
+                  --from-y: 212px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">4</text>
+                <text class="quote" x="38" y="27">
+                  look at it through your mirror
+                </text>
+                <text class="cell figure" x="314" y="27">0.60</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 3;
+                  --x: 762px;
+                  --y: 212px;
+                  --from-x: 2px;
+                  --from-y: 108px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">2</text>
+                <text class="quote" x="38" y="27">
+                  thinks it is an enemy basilisk
+                </text>
+                <text class="cell figure" x="314" y="27">0.32</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 4;
+                  --x: 762px;
+                  --y: 298px;
+                  --from-x: 2px;
+                  --from-y: 160px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">3</text>
+                <text class="quote" x="38" y="27">
+                  starts to turn into stone
+                </text>
+                <text class="cell figure" x="314" y="27">0.12</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 5;
+                  --x: 762px;
+                  --y: 350px;
+                  --from-x: 2px;
+                  --from-y: 56px;
+                "
+              >
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="14" y="27">1</text>
+                <text class="quote" x="38" y="27">
+                  I'm holding the mirror up
+                </text>
+                <text class="cell figure" x="314" y="27">0.11</text>
+              </g>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="758" y="264" width="378" height="276" />
+
+              <g class="overlay">
+                <rect class="veil" x="760" y="294" width="376" height="104" />
+                <text class="cell name" x="762" y="282">CHUNKS_KEPT</text>
+                <path class="arrow" pathLength="1" d="M906 276H1134" />
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="rerank-hits-tab"
+              data-part="0"
+              aria-controls="rerank-hits"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> What search found</button
+            ><button
+              type="button"
+              role="tab"
+              id="rerank-depth-tab"
+              data-part="1"
+              aria-controls="rerank-depth"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Cut at your depth</button
+            ><button
+              type="button"
+              role="tab"
+              id="rerank-read-tab"
+              data-part="2"
+              aria-controls="rerank-read"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Read together</button
+            ><button
+              type="button"
+              role="tab"
+              id="rerank-sort-tab"
+              data-part="3"
+              aria-controls="rerank-sort"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Sort by score</button
+            ><button
+              type="button"
+              role="tab"
+              id="rerank-keep-tab"
+              data-part="4"
+              aria-controls="rerank-keep"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> Keep the best
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="rerank-hits"
+            aria-labelledby="rerank-hits-tab"
+          >
+            <h4>What search found</h4>
+            <p>
+              This is Act 3's basilisk question, with that chart's three chunks
+              on top. Search returns as many as your <code>RETRIEVAL_K</code>.
+              The chart has room for 8, and I use 20. They're all from the same
+              fight. Which one tells you how to win it? Search can't say. It
+              only knows they're about similar things.
+            </p>
+            <p>
+              I put this order in by hand. The scores on the rest of the chart
+              are real.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="rerank-depth"
+            aria-labelledby="rerank-depth-tab"
+            hidden
+          >
+            <h4>Cut at your depth</h4>
+            <p>
+              The reranker is slower than search, so it reads a few
+              <a class="term" href="definitions.html#hit">hits</a> and never the
+              whole store. Anything past the line doesn't get a score. I ran it
+              on number 7 anyway, the acid arrow, and it scored 0.78. That's
+              good enough for the top three.
+            </p>
+            <p>
+              <b
+                >You pick the
+                <a class="term" href="definitions.html#depth">depth</a> in step
+                4.</b
+              >
+              The chart cuts at 6, and I use 10.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="rerank-read"
+            aria-labelledby="rerank-read-tab"
+            hidden
+          >
+            <h4>Read together</h4>
+            <p>
+              Search compared two
+              <a class="term" href="definitions.html#vector">vectors</a> that
+              were made separately. The reranker reads the question and one
+              chunk as a single input and gives back one number, for how well
+              this chunk answers this question. I drew it as a beholder. The
+              real one is <code>ms-marco-MiniLM-L-6-v2</code>, a small model
+              that's already in your codespace and needs no key.
+            </p>
+            <p><b>You write it in step 1,</b> in <code>rerank</code>.</p>
+          </div>
+          <div
+            role="tabpanel"
+            id="rerank-sort"
+            aria-labelledby="rerank-sort-tab"
+            hidden
+          >
+            <h4>Sort by score</h4>
+            <p>
+              Each card keeps the number search gave it, so you can see who
+              moved. Number 6 is first now. Somebody watches the basilisk in a
+              mirror and shoots it. Number 1 only holds a mirror up, and it fell
+              to last with 0.11.
+            </p>
+            <p><b>That's step 1 too.</b></p>
+          </div>
+          <div
+            role="tabpanel"
+            id="rerank-keep"
+            aria-labelledby="rerank-keep-tab"
+            hidden
+          >
+            <h4>Keep the best</h4>
+            <p>
+              The best 4 go in the prompt, and you pay for each one on every
+              question. Look at the last one kept, where the basilisk takes its
+              reflection for an enemy. I'd have put it first. The reranker gave
+              it 0.32. Keep 3 and it's gone.
+            </p>
+            <p><b>You pick how many to keep in step 4.</b></p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="prompt-and-answer">Then build the prompt and answer</h2>
+      <p>
+        The other two functions take those 4 chunks the rest of the way. One
+        writes the prompt, and the other sends it and works out what the answer
+        cites.
+      </p>
+      <figure class="rag" id="answer">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 542"
+            role="img"
+            aria-label="How the prompt becomes a cited answer"
+          >
+            <desc>
+              The system message holds the rules, then your refusal instruction.
+              The user message holds 4 numbered sources, [1]
+              toe-wittine-session-4.1 at 2:09:35, [2] toe-wittine-session-4.1 at
+              2:06:29, [3] toe-wittine-session-4.1 at 1:45:42, [4]
+              toe-wittine-session-4.1 at 2:02:03, then the question, &quot;How
+              do you beat a basilisk?&quot; The model replies with an answer,
+              &quot;Show it a mirror. It takes its reflection for an
+              enemy.&quot;, and source number 4. The code turns that number into
+              the citation toe-wittine-session-4.1 at 2:02:03.
+            </desc>
+
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="612" height="130" />
+              <text class="stepname" x="305" y="38">System message</text>
+              <rect
+                class="paper"
+                x="2"
+                y="50"
+                width="606"
+                height="142"
+                rx="4"
+              />
+              <g class="appear" style="--i: 0">
+                <text class="quote" x="20" y="78">
+                  You answer questions about two tabletop campaigns from …
+                </text>
+              </g>
+              <g class="appear" style="--i: 2">
+                <text class="quote" x="20" y="105">
+                  Use only those sources.
+                </text>
+              </g>
+              <g class="appear" style="--i: 4">
+                <text class="quote" x="20" y="132">
+                  List the number of every source your answer uses.
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect
+                class="slot"
+                x="14"
+                y="144"
+                width="582"
+                height="38"
+                rx="4"
+              />
+              <text class="cell name" x="20" y="169">
+                + your REFUSAL_INSTRUCTION
+              </text>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="0" y="198" width="612" height="290" />
+              <text class="stepname" x="305" y="226">User message</text>
+              <rect
+                class="paper"
+                x="2"
+                y="238"
+                width="606"
+                height="298"
+                rx="4"
+              />
+              <g class="appear" style="--i: 0">
+                <text class="cell name" x="20" y="266">
+                  [1] toe-wittine-session-4.1 at 2:09:35
+                </text>
+                <text class="quote" x="20" y="291">
+                  looking into a mirror, launching an arrow, hitting this
+                  basilisk …
+                </text>
+              </g>
+              <g class="appear" style="--i: 3">
+                <text class="cell name" x="20" y="326">
+                  [2] toe-wittine-session-4.1 at 2:06:29
+                </text>
+                <text class="quote" x="20" y="351">
+                  So you launch two of your javelins into this basilisk. …
+                </text>
+              </g>
+              <g class="appear" style="--i: 6">
+                <text class="cell name" x="20" y="386">
+                  [3] toe-wittine-session-4.1 at 1:45:42
+                </text>
+                <text class="quote" x="20" y="411">
+                  You can look at it through your mirror, if you'd like. …
+                </text>
+              </g>
+              <g class="appear" style="--i: 9">
+                <text class="cell name" x="20" y="446">
+                  [4] toe-wittine-session-4.1 at 2:02:03
+                </text>
+                <text class="quote" x="20" y="471">
+                  looks into the mirror, sees it, thinks it is an enemy basilisk
+                  …
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="0" y="488" width="612" height="52" />
+              <path class="split" d="M2 488h606" />
+              <g class="appear" style="--i: 1">
+                <text class="cell name" x="20" y="520">Question:</text>
+                <text class="quote" x="124" y="520">
+                  How do you beat a basilisk?
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="614" y="10" width="522" height="334" />
+              <text class="stepname" x="893" y="38">Ask the model</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M620 122H817m-11-8 11 8-11 8"
+              />
+              <g transform="translate(893 122)">
+                <path class="paper" d="M0-67 58-34v68L0 67l-58-33v-68Z" />
+                <path
+                  class="mesh"
+                  d="M-29-24 0-36l29 36L0 36l-29-12ZM-29-24 0 0l-29 24L0-36v72L-29-24M0 0h29"
+                />
+                <circle class="dot" style="--i: 0" cx="-29" cy="-24" r="6" />
+                <circle class="dot" style="--i: 1" cx="-29" cy="24" r="6" />
+                <circle class="dot" style="--i: 2" cx="0" cy="-36" r="6" />
+                <circle class="dot" style="--i: 3" cx="0" cy="0" r="6" />
+                <circle class="dot" style="--i: 4" cx="0" cy="36" r="6" />
+                <circle class="dot" style="--i: 5" cx="29" cy="0" r="6" />
+              </g>
+              <text class="lane" x="969" y="129">gpt-6-sol</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M893 196v26m-8-10 8 10 8-10"
+              />
+              <g class="appear" style="--i: 5">
+                <rect
+                  class="paper"
+                  x="652"
+                  y="232"
+                  width="482"
+                  height="104"
+                  rx="4"
+                />
+                <text class="cell" x="668" y="264">
+                  { &quot;answer&quot;: &quot;Show it a mirror. It takes its
+                </text>
+                <text class="cell" x="699" y="290">
+                  reflection for an enemy.&quot;,
+                </text>
+                <text class="cell" x="688" y="316">
+                  &quot;sources&quot;: [4] }
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="5">
+              <rect class="area" x="614" y="348" width="522" height="192" />
+              <text class="stepname" x="893" y="384">The cited answer</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M703 344v44m-8-10 8 10 8-10"
+              />
+              <g class="overlay">
+                <rect
+                  class="ring"
+                  x="10"
+                  y="424"
+                  width="590"
+                  height="56"
+                  rx="4"
+                />
+                <path
+                  class="trace"
+                  d="M600 452H620q10 0 10 10V486q0 10 10 10h22"
+                />
+                <path class="tracehead" d="M650 488l12 8-12 8" />
+              </g>
+              <g class="passage">
+                <rect
+                  class="paper"
+                  x="666"
+                  y="400"
+                  width="468"
+                  height="130"
+                  rx="4"
+                />
+                <text x="686" y="436">Show it a mirror. It takes its</text>
+                <text x="686" y="464">reflection for an enemy.</text>
+              </g>
+              <text class="cell name" x="686" y="502">
+                toe-wittine-session-4.1 at 2:02:03
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="answer-rules-tab"
+              data-part="0"
+              aria-controls="answer-rules"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> The rules</button
+            ><button
+              type="button"
+              role="tab"
+              id="answer-refusal-tab"
+              data-part="1"
+              aria-controls="answer-refusal"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Your refusal</button
+            ><button
+              type="button"
+              role="tab"
+              id="answer-sources-tab"
+              data-part="2"
+              aria-controls="answer-sources"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Numbered sources</button
+            ><button
+              type="button"
+              role="tab"
+              id="answer-asked-tab"
+              data-part="3"
+              aria-controls="answer-asked"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> The question, last</button
+            ><button
+              type="button"
+              role="tab"
+              id="answer-reply-tab"
+              data-part="4"
+              aria-controls="answer-reply"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> Ask the model</button
+            ><button
+              type="button"
+              role="tab"
+              id="answer-cite-tab"
+              data-part="5"
+              aria-controls="answer-cite"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>6</span> Back to the chunk
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="answer-rules"
+            aria-labelledby="answer-rules-tab"
+          >
+            <h4>The rules</h4>
+            <p>
+              The system message starts with the job and what to work from.
+              Leave that out and the model falls back on what it already knows,
+              and it knows a lot about D&amp;D. These words ship with the
+              workshop, and they're the same for every question.
+            </p>
+            <p>
+              <b>You put them in the prompt in step 2,</b> in
+              <code>buildPrompt</code>.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="answer-refusal"
+            aria-labelledby="answer-refusal-tab"
+            hidden
+          >
+            <h4>Your refusal</h4>
+            <p>
+              Some questions have no answer in your sources. Tell the model what
+              to do then, or it decides for itself. This gap is yours, in your
+              own words.
+            </p>
+            <p><b>You write it in step 4,</b> and the last hour tests it.</p>
+          </div>
+          <div
+            role="tabpanel"
+            id="answer-sources"
+            aria-labelledby="answer-sources-tab"
+            hidden
+          >
+            <h4>Numbered sources</h4>
+            <p>
+              Every chunk you kept gets a number, its source and its text. The
+              model can only cite something it can name, so you give it a number
+              to point at. The source is there so you can check a citation by
+              eye. I cut each chunk to a few words here. The prompt holds all of
+              it.
+            </p>
+            <p><b>That's step 2 too.</b></p>
+          </div>
+          <div
+            role="tabpanel"
+            id="answer-asked"
+            aria-labelledby="answer-asked-tab"
+            hidden
+          >
+            <h4>The question, last</h4>
+            <p>
+              The question goes at the bottom, under everything else. The
+              sources can run long, and this way the question is the last thing
+              the model reads before it answers.
+            </p>
+            <p><b>Still step 2.</b></p>
+          </div>
+          <div
+            role="tabpanel"
+            id="answer-reply"
+            aria-labelledby="answer-reply-tab"
+            hidden
+          >
+            <h4>Ask the model</h4>
+            <p>
+              The prompt goes to <code>openai/gpt-6-sol</code>. Your code has to
+              read what comes back, so you send <code>answerFormat</code> beside
+              the prompt, and the reply has to fit it. You get the answer and
+              the numbers of the sources it used. I wrote this reply by hand.
+            </p>
+            <p>
+              <b>You write it in step 3,</b> in <code>generateAnswer</code>.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="answer-cite"
+            aria-labelledby="answer-cite-tab"
+            hidden
+          >
+            <h4>Back to the chunk</h4>
+            <p>
+              The model said 4. Your code finds that chunk and copies the
+              <a class="term" href="definitions.html#night">night</a> and the
+              moment from its row. The model never types a time, so it can't
+              make one up. If it gives a number no chunk has, your code drops
+              it.
+            </p>
+            <p>
+              <b>That's step 3 too.</b> You ask your own pipeline in step 6.
+            </p>
+          </div>
+        </div>
+      </figure>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Add <code>rerank</code>
       </h2>

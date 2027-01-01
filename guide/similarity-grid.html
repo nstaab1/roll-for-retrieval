@@ -31,9 +31,9 @@
           <h1>The Similarity Grid</h1>
           <p class="lede">
             In Act 3 you turn every chunk into a vector and search by how close
-            the vectors are. Before you do, see what "close" means. Here are 8
-            short phrases from the campaigns, each compared with every other by
-            meaning.
+            the vectors are. This page covers what a vector is and why you'd
+            want one for every chunk. Then it shows what "close" means, on 8
+            short phrases from the campaigns, each compared with every other.
           </p>
         </div>
         <div class="objectives">
@@ -47,7 +47,618 @@
           </ul>
         </div>
       </header>
+      <h2 id="vector-is">What a vector is</h2>
+      <p>
+        A <a class="term" href="definitions.html#vector">vector</a> is a list of
+        numbers that stands for what a text means. Think of a character sheet.
+        Six ability scores are enough to tell a wizard from a barbarian, and two
+        barbarians have sheets that look alike. A vector does that for a piece
+        of text, with 1,536 scores in place of six. Click any part of the chart,
+        or press <b>Play</b>.
+      </p>
+      <figure class="rag" id="vector">
+        <div class="ragwrap">
+          <svg viewBox="0 0 1136 436" role="img" aria-label="What a vector is">
+            <desc>
+              Three pieces of text go into an embedding model, drawn as a
+              twenty-sided die. Text 1 is &quot;The basilisk looks into the
+              mirror, sees it, thinks it is an enemy basilisk&quot;, text 2 is
+              &quot;You can look at it through your mirror, if you'd like.&quot;
+              and text 3 is &quot;glizzy dolls how much would that cost same
+              ones you made a bulk order&quot;. A list of 1,536 numbers comes
+              out for each. Drawn as arrows, 1 and 2 point in similar directions
+              and score 0.74. Arrow 3 points away from 1 and scores 0.17.
+            </desc>
 
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="324" height="420" />
+              <text class="stepname" x="161" y="38">Some text</text>
+              <g class="passage" transform="translate(2 62)">
+                <rect class="paper" width="318" height="98" rx="4" />
+                <text class="source" x="14" y="58">1</text>
+                <text x="42" y="31">The basilisk looks into</text>
+                <text x="42" y="57">the mirror, sees it, thinks</text>
+                <text x="42" y="83">it is an enemy basilisk</text>
+              </g>
+              <g class="passage" transform="translate(2 174)">
+                <rect class="paper" width="318" height="98" rx="4" />
+                <text class="source" x="14" y="58">2</text>
+                <text x="42" y="31">You can look at it</text>
+                <text x="42" y="57">through your mirror,</text>
+                <text x="42" y="83">if you'd like.</text>
+              </g>
+              <g class="passage" transform="translate(2 286)">
+                <rect class="paper" width="318" height="98" rx="4" />
+                <text class="source" x="14" y="58">3</text>
+                <text x="42" y="31">glizzy dolls how much</text>
+                <text x="42" y="57">would that cost same ones</text>
+                <text x="42" y="83">you made a bulk order</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="326" y="10" width="230" height="420" />
+              <text class="stepname" x="440" y="38">The model</text>
+              <path class="arrow" pathLength="1" d="M330 111L364 199" />
+              <path class="arrow" pathLength="1" d="M330 223L364 223" />
+              <path class="arrow" pathLength="1" d="M330 335L364 247" />
+              <g transform="translate(440 223)">
+                <g class="die">
+                  <path
+                    class="paper"
+                    d="M0.0 -74.0L64.1 -37.0L64.1 37.0L0.0 74.0L-64.1 37.0L-64.1 -37.0Z"
+                  />
+                  <path
+                    class="arrow"
+                    d="M0.0 -44.4L0.0 -74.0M0.0 -44.4L64.1 -37.0M0.0 -44.4L-64.1 -37.0M38.5 22.2L64.1 -37.0M38.5 22.2L64.1 37.0M38.5 22.2L0.0 74.0M-38.5 22.2L0.0 74.0M-38.5 22.2L-64.1 37.0M-38.5 22.2L-64.1 -37.0"
+                  />
+                  <path class="arrow" d="M0.0 -44.4L38.5 22.2L-38.5 22.2Z" />
+                  <text class="pip" y="14">20</text>
+                </g>
+              </g>
+              <text class="seconds" x="440" y="339">text-embedding-</text>
+              <text class="seconds" x="440" y="367">3-small</text>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="558" y="10" width="258" height="420" />
+              <text class="stepname" x="687" y="38">A vector</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M518 223h36m-11-8 11 8-11 8"
+              />
+              <g
+                class="numbers fly"
+                style="
+                  --i: 0;
+                  --x: 562px;
+                  --y: 62px;
+                  --from-x: 380px;
+                  --from-y: 183px;
+                "
+              >
+                <rect class="paper" width="250" height="98" rx="4" />
+                <text class="source" x="14" y="58">1</text>
+                <text x="44" y="42">0.047, 0.032,</text>
+                <text x="44" y="74">−0.003, 0.028, …</text>
+              </g>
+              <g
+                class="numbers fly"
+                style="
+                  --i: 1;
+                  --x: 562px;
+                  --y: 174px;
+                  --from-x: 380px;
+                  --from-y: 183px;
+                "
+              >
+                <rect class="paper" width="250" height="98" rx="4" />
+                <text class="source" x="14" y="58">2</text>
+                <text x="44" y="42">0.014, 0.074,</text>
+                <text x="44" y="74">−0.014, 0.046, …</text>
+              </g>
+              <g
+                class="numbers fly"
+                style="
+                  --i: 2;
+                  --x: 562px;
+                  --y: 286px;
+                  --from-x: 380px;
+                  --from-y: 183px;
+                "
+              >
+                <rect class="paper" width="250" height="98" rx="4" />
+                <text class="source" x="14" y="58">3</text>
+                <text x="44" y="42">0.057, −0.028,</text>
+                <text x="44" y="74">−0.019, 0.000, …</text>
+              </g>
+              <text class="seconds" x="687" y="414">1,536 numbers each</text>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="820" y="10" width="316" height="420" />
+              <text class="stepname" x="996" y="38">Close or far</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M996 290L1028 170M1011 182L1028 170L1037 189"
+              />
+              <text class="pip" x="1036" y="151">1</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M996 290L1101 223M1080 221L1101 223L1094 243"
+              />
+              <text class="pip" x="1126" y="217">2</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M996 290L883 238M892 257L883 238L903 233"
+              />
+              <text class="pip" x="856" y="236">3</text>
+              <path class="angle" d="M1042 261A54 54 0 0 0 1010 238" />
+              <text class="short" x="1048" y="227">0.74</text>
+              <path class="angle" d="M1010 238A54 54 0 0 0 947 268" />
+              <text class="short" x="959" y="218">0.17</text>
+              <circle class="point" cx="996" cy="290" r="6" />
+              <text class="seconds" x="996" y="352">1 and 2: close</text>
+              <text class="seconds" x="996" y="384">1 and 3: far</text>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="vector-text-tab"
+              data-part="0"
+              aria-controls="vector-text"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Some text</button
+            ><button
+              type="button"
+              role="tab"
+              id="vector-model-tab"
+              data-part="1"
+              aria-controls="vector-model"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> The model</button
+            ><button
+              type="button"
+              role="tab"
+              id="vector-vector-tab"
+              data-part="2"
+              aria-controls="vector-vector"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> A vector</button
+            ><button
+              type="button"
+              role="tab"
+              id="vector-close-tab"
+              data-part="3"
+              aria-controls="vector-close"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Close or far
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="vector-text"
+            aria-labelledby="vector-text-tab"
+          >
+            <h4>Some text</h4>
+            <p>
+              Lines from three real
+              <a class="term" href="definitions.html#chunk">chunks</a>. The
+              first two are from a fight with a basilisk. In the third, somebody
+              is pricing a bulk order of dolls. You can tell which two belong
+              together. A computer sees only letters.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="vector-model"
+            aria-labelledby="vector-model-tab"
+            hidden
+          >
+            <h4>The model</h4>
+            <p>
+              An
+              <a class="term" href="definitions.html#embedding">embedding</a>
+              model reads a text and gives back numbers. It learned how from a
+              huge amount of writing, so texts that mean similar things come out
+              with similar numbers. Ours is <code>text-embedding-3-small</code>.
+              Unlike a d20, it gives the same text nearly the same numbers every
+              time.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="vector-vector"
+            aria-labelledby="vector-vector-tab"
+            hidden
+          >
+            <h4>A vector</h4>
+            <p>
+              These are the real first four numbers for each chunk. There are
+              1,532 more in each. Every text gets the same count, whether it's
+              one word or a whole chunk. No single number means anything you
+              could name. They only mean something next to another vector's.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="vector-close"
+            aria-labelledby="vector-close-tab"
+            hidden
+          >
+            <h4>Close or far</h4>
+            <p>
+              Treat each list as directions, and it becomes an arrow. The two
+              basilisk chunks point in similar directions and score 0.74. The
+              dolls point somewhere else entirely and score 0.17 against the
+              first. That score is cosine
+              <a class="term" href="definitions.html#similarity">similarity</a>,
+              and the angles here are the real ones, measured from arrow 1.
+            </p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="why-embed">Why embed your chunks?</h2>
+      <p>
+        So you can search by what they mean. This map has a dot for each of the
+        1,021 chunks in the index Act 3 ships, placed by its vector.
+      </p>
+      <figure class="rag" id="map">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 590"
+            role="img"
+            aria-label="A map of every chunk"
+          >
+            <desc>
+              1,021 dots, one for each chunk, placed so that chunks alike in
+              meaning sit together. Chunks that say &quot;basilisk&quot;,
+              &quot;mimic&quot;, &quot;boat&quot;, &quot;toad&quot;,
+              &quot;Strahd&quot;, &quot;cultist&quot; each gather in a part of
+              the map. The question &quot;How do you beat a basilisk?&quot;
+              lands among the chunks that answer it: &quot;I'm holding the
+              mirror up facing the basilisk. I'm like, look at me, look at
+              me!&quot;, &quot;The basilisk looks into the mirror, sees it,
+              thinks it is an enemy basilisk&quot;, &quot;the basilisk starts to
+              turn into stone. Good job. My mirror!&quot;.
+            </desc>
+
+            <g class="part on now" data-part="0">
+              <rect class="paper" x="2" y="2" width="744" height="586" rx="8" />
+              <path
+                class="stars"
+                style="--i: 0"
+                d="M211 380h0M287 236h0M172 361h0M639 321h0M371 357h0M325 287h0M584 353h0M583 345h0M533 370h0M428 389h0M323 250h0M262 253h0M221 166h0M216 428h0M152 427h0M246 424h0M276 400h0M430 429h0M406 340h0M367 251h0M323 132h0M507 169h0M494 246h0M410 326h0M417 234h0M559 217h0M560 197h0M529 176h0M554 235h0M495 172h0M515 204h0M532 157h0M461 349h0M79 171h0M400 323h0M355 293h0M261 361h0M267 332h0M309 294h0M241 299h0M415 356h0M434 254h0M463 280h0M415 271h0M503 298h0M308 212h0M120 298h0M638 143h0M172 272h0M569 147h0M184 288h0M229 271h0M113 308h0M230 301h0M159 317h0M128 241h0M182 218h0M135 251h0M156 243h0M430 518h0M551 483h0M472 479h0M466 506h0M472 515h0M463 504h0M87 417h0M374 477h0M368 428h0M504 81h0M91 407h0M517 103h0M242 238h0M172 135h0M302 170h0M345 343h0M264 541h0M382 175h0M356 200h0M617 126h0M398 197h0M607 187h0M587 133h0M617 239h0M479 390h0M636 222h0M114 325h0"
+              />
+              <path
+                class="stars"
+                style="--i: 1"
+                d="M214 376h0M287 239h0M171 359h0M640 318h0M365 275h0M331 288h0M579 356h0M577 341h0M533 365h0M358 272h0M468 312h0M370 288h0M220 165h0M215 424h0M146 426h0M231 402h0M292 382h0M274 417h0M411 339h0M383 314h0M430 313h0M495 148h0M234 169h0M396 338h0M423 196h0M583 262h0M536 252h0M514 169h0M569 229h0M579 200h0M462 299h0M524 161h0M463 358h0M77 170h0M462 327h0M284 292h0M339 271h0M264 336h0M245 350h0M287 358h0M463 292h0M425 252h0M269 367h0M443 283h0M436 259h0M306 211h0M324 192h0M638 145h0M478 276h0M543 192h0M171 329h0M233 278h0M116 313h0M432 168h0M164 314h0M312 362h0M183 221h0M135 255h0M142 234h0M453 514h0M437 472h0M471 475h0M497 481h0M491 460h0M486 522h0M527 502h0M371 476h0M308 433h0M499 86h0M478 60h0M487 59h0M215 477h0M177 118h0M254 388h0M347 339h0M267 544h0M402 175h0M351 203h0M405 112h0M371 88h0M486 171h0M425 123h0M594 118h0M609 167h0M640 208h0"
+              />
+              <path
+                class="stars"
+                style="--i: 2"
+                d="M205 379h0M227 203h0M641 328h0M179 472h0M323 253h0M327 293h0M518 396h0M573 336h0M546 331h0M522 331h0M229 265h0M382 368h0M329 375h0M176 391h0M140 426h0M325 194h0M293 382h0M322 392h0M375 237h0M386 315h0M552 283h0M467 201h0M474 219h0M425 225h0M431 221h0M581 267h0M554 252h0M515 174h0M562 237h0M542 167h0M473 301h0M580 187h0M460 355h0M74 168h0M465 327h0M272 292h0M341 269h0M290 344h0M238 340h0M406 279h0M462 272h0M430 249h0M438 273h0M447 279h0M267 346h0M132 200h0M475 152h0M642 155h0M380 266h0M320 168h0M226 132h0M184 175h0M264 239h0M432 175h0M167 312h0M312 362h0M209 218h0M131 271h0M119 171h0M439 502h0M434 469h0M478 481h0M494 436h0M492 452h0M520 461h0M291 253h0M392 428h0M306 433h0M495 91h0M480 61h0M472 62h0M220 478h0M182 114h0M372 120h0M362 330h0M365 84h0M398 177h0M386 372h0M409 121h0M370 87h0M379 531h0M682 177h0M643 187h0M606 165h0M564 126h0"
+              />
+              <path
+                class="stars"
+                style="--i: 3"
+                d="M217 371h0M240 365h0M302 284h0M251 287h0M312 255h0M323 300h0M518 396h0M542 351h0M533 327h0M353 358h0M209 249h0M308 189h0M330 371h0M177 388h0M183 410h0M441 421h0M46 310h0M331 413h0M373 235h0M405 321h0M452 197h0M462 201h0M580 222h0M514 162h0M438 216h0M529 197h0M600 258h0M567 212h0M574 238h0M534 162h0M528 192h0M421 70h0M537 217h0M95 222h0M325 511h0M270 292h0M337 276h0M285 352h0M240 335h0M423 289h0M485 190h0M422 260h0M404 265h0M446 248h0M487 289h0M134 201h0M182 210h0M601 202h0M375 269h0M312 166h0M226 132h0M203 326h0M287 195h0M194 256h0M192 316h0M184 324h0M209 218h0M158 342h0M118 173h0M437 502h0M557 459h0M477 447h0M495 435h0M484 461h0M495 476h0M510 471h0M341 451h0M537 75h0M489 125h0M565 160h0M314 432h0M238 474h0M184 112h0M354 117h0M308 409h0M383 220h0M362 194h0M347 204h0M414 128h0M372 209h0M453 157h0M600 137h0M644 183h0M528 143h0M691 203h0"
+              />
+              <path
+                class="stars"
+                style="--i: 4"
+                d="M144 373h0M226 370h0M320 284h0M253 275h0M312 278h0M326 302h0M331 315h0M539 353h0M531 327h0M316 229h0M297 269h0M283 276h0M272 456h0M177 427h0M226 403h0M232 395h0M306 452h0M275 414h0M135 483h0M407 316h0M546 295h0M467 220h0M481 213h0M583 184h0M437 213h0M512 219h0M609 260h0M545 204h0M578 242h0M527 166h0M501 152h0M424 73h0M514 148h0M87 222h0M394 335h0M257 291h0M327 258h0M285 217h0M242 333h0M472 279h0M487 193h0M475 236h0M413 268h0M447 248h0M547 412h0M138 204h0M177 200h0M599 222h0M308 168h0M563 138h0M224 234h0M411 171h0M285 196h0M104 314h0M298 309h0M196 290h0M210 538h0M154 342h0M167 252h0M478 509h0M556 460h0M474 445h0M510 482h0M488 464h0M500 472h0M397 483h0M355 451h0M534 76h0M669 227h0M564 165h0M331 423h0M243 475h0M392 409h0M241 99h0M312 411h0M383 219h0M377 123h0M383 195h0M490 139h0M394 143h0M455 152h0M602 140h0M642 182h0M541 117h0M691 197h0"
+              />
+              <path
+                class="stars"
+                style="--i: 5"
+                d="M73 224h0M207 359h0M596 295h0M257 273h0M389 296h0M551 354h0M571 353h0M562 344h0M258 226h0M239 184h0M251 203h0M280 274h0M276 454h0M176 432h0M243 435h0M219 406h0M309 457h0M240 403h0M352 246h0M334 187h0M550 291h0M499 137h0M485 212h0M585 173h0M444 213h0M535 237h0M501 230h0M539 205h0M568 254h0M528 228h0M519 238h0M415 158h0M444 368h0M83 222h0M516 276h0M263 295h0M274 347h0M396 263h0M321 342h0M417 283h0M426 267h0M480 239h0M423 272h0M457 255h0M552 411h0M187 270h0M152 244h0M600 214h0M606 211h0M382 270h0M138 236h0M203 322h0M135 300h0M477 427h0M300 304h0M194 293h0M210 538h0M148 339h0M312 237h0M483 509h0M438 496h0M414 506h0M465 441h0M497 455h0M510 521h0M59 326h0M357 453h0M520 81h0M512 65h0M554 187h0M331 420h0M245 474h0M399 413h0M243 99h0M273 154h0M355 169h0M690 179h0M386 197h0M497 143h0M381 129h0M401 122h0M528 122h0M636 177h0M539 113h0M701 188h0"
+              />
+              <path
+                class="stars"
+                style="--i: 6"
+                d="M148 377h0M197 348h0M598 295h0M266 273h0M379 296h0M582 383h0M559 355h0M536 360h0M514 366h0M238 185h0M289 323h0M291 268h0M279 452h0M169 441h0M247 432h0M434 427h0M288 363h0M411 406h0M355 253h0M445 195h0M550 296h0M478 206h0M433 352h0M445 161h0M453 165h0M534 238h0M557 193h0M520 223h0M565 257h0M527 270h0M505 239h0M581 211h0M449 367h0M371 311h0M458 304h0M251 329h0M255 359h0M264 209h0M370 375h0M410 287h0M449 265h0M480 245h0M432 279h0M497 284h0M537 414h0M194 197h0M175 285h0M514 137h0M603 208h0M393 280h0M133 237h0M161 285h0M247 302h0M154 302h0M220 306h0M197 299h0M145 305h0M131 224h0M212 288h0M645 133h0M495 513h0M415 507h0M493 506h0M501 453h0M503 525h0M76 337h0M337 440h0M484 46h0M510 66h0M545 181h0M255 466h0M394 437h0M400 414h0M288 494h0M269 146h0M369 174h0M469 87h0M409 182h0M557 128h0M392 136h0M425 107h0M529 125h0M625 172h0M388 115h0M618 425h0"
+              />
+              <path
+                class="stars"
+                style="--i: 7"
+                d="M536 300h0M200 350h0M314 316h0M270 273h0M269 258h0M582 382h0M560 366h0M547 373h0M404 379h0M316 235h0M289 323h0M227 179h0M160 433h0M177 438h0M352 399h0M306 461h0M225 412h0M327 384h0M353 312h0M460 188h0M382 245h0M431 312h0M405 371h0M577 210h0M455 338h0M546 227h0M123 195h0M529 225h0M421 197h0M572 190h0M511 252h0M528 250h0M444 361h0M251 500h0M325 266h0M493 324h0M247 360h0M268 211h0M241 254h0M410 284h0M447 267h0M487 247h0M438 287h0M493 283h0M154 183h0M209 268h0M480 338h0M507 136h0M627 149h0M275 311h0M207 314h0M165 351h0M218 332h0M156 304h0M87 277h0M200 301h0M173 322h0M148 297h0M96 184h0M461 466h0M420 483h0M424 513h0M505 497h0M523 451h0M501 521h0M82 337h0M348 443h0M484 50h0M507 70h0M478 116h0M243 458h0M394 439h0M192 507h0M279 489h0M271 138h0M373 163h0M692 164h0M365 183h0M373 141h0M386 137h0M415 111h0M524 129h0M688 185h0M589 114h0M624 427h0"
+              />
+              <path
+                class="stars"
+                style="--i: 8"
+                d="M672 88h0M204 351h0M314 323h0M194 233h0M272 156h0M583 372h0M459 135h0M553 373h0M360 355h0M332 520h0M223 196h0M344 232h0M219 443h0M181 440h0M358 398h0M231 418h0M55 323h0M351 320h0M354 311h0M455 180h0M558 180h0M509 270h0M404 372h0M419 329h0M537 271h0M591 157h0M559 242h0M556 103h0M592 177h0M501 190h0M499 225h0M515 231h0M463 365h0M345 139h0M237 171h0M331 339h0M329 473h0M247 314h0M240 253h0M449 232h0M436 299h0M574 177h0M446 288h0M539 144h0M154 184h0M217 267h0M209 269h0M506 144h0M596 191h0M350 372h0M202 316h0M271 176h0M312 191h0M180 255h0M86 276h0M184 227h0M143 263h0M95 246h0M411 464h0M466 470h0M409 487h0M447 519h0M505 492h0M523 454h0M516 508h0M85 337h0M343 435h0M498 120h0M508 110h0M450 106h0M246 462h0M154 125h0M192 507h0M276 485h0M270 135h0M374 161h0M690 160h0M364 183h0M397 240h0M395 134h0M409 115h0M547 126h0M684 187h0M539 124h0M617 421h0"
+              />
+              <path
+                class="stars"
+                style="--i: 9"
+                d="M672 88h0M217 351h0M316 327h0M310 260h0M363 291h0M583 367h0M461 138h0M557 369h0M375 297h0M330 521h0M227 195h0M220 182h0M393 345h0M187 445h0M362 398h0M68 376h0M195 414h0M130 488h0M376 337h0M451 177h0M560 181h0M497 161h0M419 368h0M426 331h0M444 341h0M562 203h0M560 244h0M553 103h0M546 152h0M566 101h0M402 213h0M488 228h0M484 361h0M285 105h0M237 218h0M340 336h0M329 472h0M246 317h0M233 325h0M446 239h0M317 93h0M468 240h0M502 255h0M482 179h0M123 232h0M154 213h0M219 290h0M332 161h0M146 293h0M421 164h0M182 304h0M271 176h0M272 329h0M198 250h0M87 263h0M222 316h0M153 263h0M114 255h0M648 127h0M546 489h0M414 486h0M446 514h0M474 497h0M495 500h0M525 508h0M93 327h0M343 432h0M489 119h0M507 114h0M447 106h0M243 489h0M158 127h0M132 357h0M275 481h0M270 132h0M381 152h0M698 163h0M349 226h0M352 224h0M507 127h0M615 174h0M602 148h0M694 184h0M591 134h0M615 427h0"
+              />
+              <path
+                class="stars"
+                style="--i: 10"
+                d="M293 232h0M184 160h0M296 301h0M271 259h0M360 289h0M573 363h0M564 363h0M535 374h0M518 344h0M327 523h0M241 195h0M219 176h0M217 433h0M160 424h0M251 427h0M302 466h0M258 429h0M132 485h0M373 337h0M401 241h0M415 215h0M491 159h0M449 331h0M441 335h0M443 354h0M516 183h0M546 245h0M523 254h0M510 156h0M562 93h0M499 217h0M500 214h0M486 361h0M453 308h0M234 220h0M340 334h0M293 339h0M265 316h0M215 365h0M472 262h0M316 92h0M468 242h0M491 262h0M511 295h0M196 270h0M173 220h0M218 283h0M341 161h0M564 141h0M145 271h0M181 306h0M173 296h0M228 316h0M196 248h0M102 250h0M205 303h0M166 268h0M129 270h0M653 123h0M539 484h0M455 486h0M444 510h0M466 496h0M488 516h0M529 509h0M473 432h0M360 429h0M493 108h0M517 79h0M524 446h0M236 488h0M161 129h0M129 357h0M260 385h0M266 535h0M662 279h0M695 159h0M381 144h0M359 217h0M579 129h0M379 205h0M478 170h0M692 175h0M336 216h0M116 372h0"
+              />
+              <path
+                class="stars"
+                style="--i: 11"
+                d="M280 233h0M476 306h0M636 323h0M379 364h0M356 286h0M483 145h0M586 346h0M404 306h0M523 345h0M333 247h0M247 201h0M224 173h0M49 314h0M154 429h0M257 416h0M279 399h0M188 417h0M325 237h0M370 250h0M323 132h0M409 215h0M486 156h0M630 128h0M411 233h0M555 212h0M537 256h0M558 205h0M525 212h0M497 178h0M512 201h0M533 149h0M469 351h0M419 68h0M368 326h0M299 133h0M285 147h0M315 299h0M263 318h0M222 354h0M472 260h0M426 280h0M495 260h0M418 250h0M509 295h0M432 156h0M151 211h0M350 166h0M128 309h0M329 162h0M152 251h0M430 164h0M114 305h0M229 303h0M196 241h0M104 250h0M350 257h0M428 149h0M122 267h0M413 519h0M551 485h0M459 487h0M487 491h0M487 493h0M461 500h0M536 506h0M97 318h0M363 428h0M511 81h0M96 405h0M514 106h0M234 488h0M168 133h0M123 355h0M263 383h0M261 542h0M662 279h0M702 168h0M609 132h0M394 197h0M610 188h0M697 179h0M613 240h0M480 389h0M636 226h0M113 326h0"
+              />
+              <text class="lane" x="18" y="572">1,021 chunks, a dot each</text>
+            </g>
+            <g class="part" data-part="1">
+              <g class="overlay">
+                <path
+                  class="stars named"
+                  style="--i: 0"
+                  d="M690 179h0M692 164h0M379 205h0M682 177h0M547 126h0M688 185h0M684 187h0M694 184h0M692 175h0M528 143h0M541 117h0M539 113h0M539 124h0M691 203h0M701 188h0"
+                />
+                <path
+                  class="stars named"
+                  style="--i: 3"
+                  d="M308 433h0M306 433h0M537 75h0M534 76h0M520 81h0M511 81h0M504 81h0M499 86h0M669 227h0M512 65h0M510 66h0M507 70h0M507 114h0M517 79h0M480 61h0M565 160h0M524 446h0M487 59h0M314 432h0M288 494h0"
+                />
+                <path
+                  class="stars named"
+                  style="--i: 6"
+                  d="M323 300h0M326 302h0M551 354h0M582 383h0M582 382h0M583 372h0M583 367h0M573 363h0M483 145h0M518 396h0M559 355h0M560 366h0M564 363h0M542 351h0M539 353h0M536 360h0M547 373h0M553 373h0M557 369h0M535 374h0M533 370h0M533 365h0M514 366h0M288 494h0"
+                />
+                <path
+                  class="stars named"
+                  style="--i: 9"
+                  d="M466 470h0M546 489h0M539 484h0M551 485h0M551 483h0M472 479h0M471 475h0M505 497h0M497 455h0M463 504h0M495 476h0M536 506h0M527 502h0"
+                />
+                <path
+                  class="stars named"
+                  style="--i: 12"
+                  d="M239 184h0M238 185h0M227 195h0M227 179h0M220 182h0M219 176h0M224 173h0M221 166h0M220 165h0M234 169h0M237 171h0M426 280h0M617 421h0"
+                />
+                <path
+                  class="stars named"
+                  style="--i: 15"
+                  d="M417 283h0M410 284h0M446 239h0M316 92h0M426 280h0M430 249h0M422 260h0M413 268h0M423 272h0M418 250h0M415 271h0M447 248h0M539 144h0M436 259h0M624 427h0"
+                />
+                <text class="place" style="--i: 0" x="690" y="150">
+                  basilisk
+                </text>
+                <text class="place" style="--i: 3" x="510" y="45">mimic</text>
+                <text class="place" style="--i: 6" x="552" y="337">boat</text>
+                <text class="place" style="--i: 9" x="509" y="441">toad</text>
+                <text class="place" style="--i: 12" x="228" y="151">
+                  Strahd
+                </text>
+                <text class="place" style="--i: 15" x="425" y="225">
+                  cultist
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="756" y="2" width="380" height="160" />
+              <path
+                class="paper"
+                d="M788 14h336q10 0 10 10v84q0 10-10 10H838l-26 22v-22H788q-10 0-10-10V24q0-10 10-10Z"
+              />
+              <text class="ask" x="956" y="56">How do you beat</text>
+              <text class="ask" x="956" y="92">a basilisk?</text>
+              <g class="overlay">
+                <g
+                  class="fly"
+                  style="
+                    --i: 0;
+                    --x: 690px;
+                    --y: 182px;
+                    --from-x: 812px;
+                    --from-y: 120px;
+                  "
+                >
+                  <path
+                    class="star"
+                    d="M0-17 5-5 17 0 5 5 0 17-5 5-17 0-5-5Z"
+                  />
+                </g>
+              </g>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="756" y="170" width="380" height="420" />
+              <g class="overlay">
+                <circle class="ring" cx="690" cy="182" r="28" />
+              </g>
+              <g
+                class="passage fly"
+                style="
+                  --i: 0;
+                  --x: 778px;
+                  --y: 188px;
+                  --from-x: 684px;
+                  --from-y: 187px;
+                "
+              >
+                <rect class="paper" width="356" height="114" rx="4" />
+                <text x="16" y="36">I'm holding the mirror up facing</text>
+                <text x="16" y="64">the basilisk. I'm like, look at me,</text>
+                <text x="16" y="92">look at me!</text>
+              </g>
+              <g
+                class="passage fly"
+                style="
+                  --i: 1;
+                  --x: 778px;
+                  --y: 322px;
+                  --from-x: 694px;
+                  --from-y: 184px;
+                "
+              >
+                <rect class="paper" width="356" height="114" rx="4" />
+                <text x="16" y="36">The basilisk looks into the</text>
+                <text x="16" y="64">mirror, sees it, thinks it is an</text>
+                <text x="16" y="92">enemy basilisk</text>
+              </g>
+              <g
+                class="passage fly"
+                style="
+                  --i: 2;
+                  --x: 778px;
+                  --y: 456px;
+                  --from-x: 692px;
+                  --from-y: 175px;
+                "
+              >
+                <rect class="paper" width="356" height="86" rx="4" />
+                <text x="16" y="36">the basilisk starts to turn into</text>
+                <text x="16" y="64">stone. Good job. My mirror!</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="map-chunks-tab"
+              data-part="0"
+              aria-controls="map-chunks"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Every chunk</button
+            ><button
+              type="button"
+              role="tab"
+              id="map-words-tab"
+              data-part="1"
+              aria-controls="map-words"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Same topic, same place</button
+            ><button
+              type="button"
+              role="tab"
+              id="map-question-tab"
+              data-part="2"
+              aria-controls="map-question"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> A question</button
+            ><button
+              type="button"
+              role="tab"
+              id="map-nearest-tab"
+              data-part="3"
+              aria-controls="map-nearest"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> The nearest
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div role="tabpanel" id="map-chunks" aria-labelledby="map-chunks-tab">
+            <h4>Every chunk</h4>
+            <p>
+              Every chunk from every
+              <a class="term" href="definitions.html#night">night</a>, plus the
+              DM's documents. Dots near each other are chunks that mean similar
+              things. A page has two dimensions and a vector has 1,536, so the
+              map is squashed to fit. It keeps most neighbours together, and
+              search uses all 1,536.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="map-words"
+            aria-labelledby="map-words-tab"
+            hidden
+          >
+            <h4>Same topic, same place</h4>
+            <p>
+              I lit every chunk that says one of these words. Nobody told the
+              model what a mimic is, or which chunks are from the same fight.
+              Most of them still bunch up, because they're about the same thing.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="map-question"
+            aria-labelledby="map-question-tab"
+            hidden
+          >
+            <h4>A question</h4>
+            <p>
+              A question is text too, so the same model can turn it into a
+              vector, and it lands on the same map. I placed this star by hand,
+              in the middle of the basilisk fight. In Act 3 you embed real
+              questions.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="map-nearest"
+            aria-labelledby="map-nearest-tab"
+            hidden
+          >
+            <h4>The nearest</h4>
+            <p>
+              Search is now one job: find the dots closest to the star. These
+              three are right beside it, and between them they have the answer.
+              Bring a mirror.
+            </p>
+            <p>
+              Close means about the same thing. It doesn't promise an answer,
+              and in Act 3 you'll see it miss.
+            </p>
+          </div>
+        </div>
+      </figure>
+      <p>Here's what that gets you:</p>
+      <ul>
+        <li>
+          <b>You don't have to guess the right word.</b> Nobody in these chunks
+          ever says <i>toymaker</i>, so a word search for it finds nothing. A
+          search by meaning still has a shot. Look for what sits close to it in
+          the grid below.
+        </li>
+        <li>
+          <b>A misspelled name hurts less.</b> Whisper wrote Blinsky as
+          <i>Glinsky</i>, <i>blindskies</i> and <i>blitzkies</i>. A search for
+          the right spelling skips all of those. A vector stands for the whole
+          chunk, so the toys around the name still count.
+        </li>
+        <li>
+          <b>Comparing is only arithmetic.</b> Postgres can check your question
+          against all 1,021 chunks without a model reading any of them.
+        </li>
+        <li>
+          <b>You do the slow part once.</b> Embedding every chunk costs about
+          $0.003. After that, each search embeds one question.
+        </li>
+      </ul>
+      <p>
+        You can't turn a vector back into words, so the index keeps each chunk's
+        text beside its vector. Search finds the chunk by its numbers, and the
+        answer model reads the text.
+      </p>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Read the grid
       </h2>
@@ -174,19 +785,6 @@
         </div>
       </figure>
       <p>
-        <i>the toymaker</i> and <i>a toy shop in town</i> score 0.61. They share
-        no whole word, and the model still sees them as close. It matches
-        meaning, whatever the words.
-      </p>
-      <p>
-        <i>the toymaker</i> and <i>the blacksmith</i> score 0.53, lower, but
-        well above <i>Blinsky</i> and <i>the toymaker</i> at 0.16. Blinsky is
-        the toymaker, yet the model scores the toymaker nearer a blacksmith,
-        another trade, than nearer his own name. It doesn't know a name is a
-        person, so a question that asks for him by name can miss the
-        <a class="term" href="definitions.html#chunk">chunk</a> about him.
-      </p>
-      <p>
         The highest pair off the diagonal is <i>Blinsky</i> and
         <i>Blinsky's Toys</i>, at 0.69. Sharing a name pulls two phrases
         together, which is how the model can find his shop but not the man.
@@ -196,6 +794,44 @@
         far from the story, which is why a question about the story doesn't pull
         it in.
       </p>
+      <h4>Eight phrases, three lessons</h4>
+      <div class="trade lessons">
+        <div class="card">
+          <h3>Caught</h3>
+          <p class="score">0.61</p>
+          <p><i>the toymaker</i> and <i>a toy shop in town</i></p>
+          <p>
+            Same meaning, different words. They share no whole word, and the
+            model still sees them as close.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Confused</h3>
+          <p class="score">0.53</p>
+          <p><i>the toymaker</i> and <i>the blacksmith</i></p>
+          <p>
+            Two different people, but both have a trade in town. An
+            <a class="term" href="definitions.html#embedding">embedding</a>
+            groups them by what kind of thing they are, not by who they are.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Missed</h3>
+          <p class="score">0.16</p>
+          <p><i>Blinsky</i> and <i>the toymaker</i></p>
+          <p>
+            They're the same man, and only the story says so. Ask for him by one
+            and you can miss the
+            <a class="term" href="definitions.html#chunk">chunk</a> that uses
+            the other.
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <b>Near in meaning is not the same as the answer.</b> Search brings back
+        what's near. Checking whether it answers the question is the reranker's
+        job, in Act 4.
+      </div>
       <h2 id="step-2">
         <span class="n"><span>2</span></span> Run the side quest
       </h2>
