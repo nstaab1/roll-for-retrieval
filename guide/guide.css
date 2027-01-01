@@ -530,6 +530,63 @@ pre.stub {
   padding: 0 2px;
 }
 
+/* The transcriber's settings: five columns, so it takes the page's width and
+   scrolls sideways on a phone. The row in use today is shaded. */
+.knobs {
+  max-width: none;
+  overflow-x: auto;
+}
+.knobs table {
+  table-layout: auto;
+  min-width: 720px;
+}
+.knobs td:nth-child(-n + 3) {
+  white-space: nowrap;
+}
+.knobs .today td {
+  background: var(--accent-soft);
+}
+
+/* ---------- A row of big numbers ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 75ch;
+  margin: 14px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.stats b {
+  display: block;
+  font: 700 2rem/1.2 var(--font-head);
+  color: var(--accent);
+}
+
+/* ---------- Two choices, pros and cons ---------- */
+.trade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 14px;
+}
+.trade .card {
+  margin: 0;
+}
+.trade h3 {
+  font: 700 1.05rem var(--font-head);
+  margin: 2px 0 10px;
+}
+.trade ul {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+}
+@media (max-width: 720px) {
+  .trade {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- One passage cut into chunks ---------- */
 /* A dark panel per size, like the code panel, with a gold break between
    chunks and a gold number on each. A word a cut lands in is underlined in
@@ -742,6 +799,353 @@ h2.flash {
 .simgrid td.self {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+/* ---------- The stack of cups ---------- */
+/* The real cups' colours, so they're the same in both modes. They carry no
+   reading: each cup's words sit under it in ink. */
+.cups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 75ch;
+  margin: 18px 0;
+  text-align: center;
+}
+.cup svg {
+  display: block;
+  width: 72px;
+  margin: 0 auto 8px;
+  fill: var(--cup);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.cup h4 {
+  color: var(--ink);
+}
+.cup p {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+}
+.cup.working {
+  --cup: #f08a24;
+}
+.cup.hand {
+  --cup: #2f74d0;
+}
+.cup.ready {
+  --cup: #ec6fae;
+}
+
+/* ---------- The RAG charts ---------- */
+/* What Whisper does, one question's trip to a cited answer, and the steps you
+   build. guide.js marks the parts reached `on` and the one showing `now`. The
+   rest are faint but still clickable. Only the part showing moves. */
+.rag {
+  margin: 12px 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.ragwrap {
+  overflow-x: auto;
+  padding: 14px 16px 6px;
+}
+.rag svg {
+  display: block;
+  width: 100%;
+  min-width: 680px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rag text {
+  fill: var(--ink);
+  stroke: none;
+  font: 28px var(--font-body);
+  text-anchor: middle;
+}
+.rag .verb {
+  fill: var(--accent);
+  font: 700 33px var(--font-head);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.rag .ask,
+.rag .excerpt {
+  font-style: italic;
+}
+.rag .source {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.rag text.source,
+.rag .excerpt {
+  font-size: 25px;
+  text-anchor: start;
+}
+.rag .paper {
+  fill: var(--bg);
+}
+.rag .area {
+  fill: transparent;
+  stroke: none;
+}
+.rag .arrow,
+.rag .mesh,
+.rag .trace,
+.rag .tracehead {
+  stroke: var(--accent);
+}
+.rag .mesh {
+  stroke-width: 2;
+}
+.rag .trace {
+  stroke-width: 2.5;
+  stroke-dasharray: 3 8;
+}
+.rag .dot {
+  fill: var(--accent);
+  stroke: none;
+}
+.rag .chunkbox {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.rag .chunkbox rect {
+  fill: var(--bg);
+}
+.rag .kept rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.rag .kept text {
+  fill: var(--accent-ink);
+  font-size: 22px;
+  font-weight: 700;
+}
+.rag .quick {
+  --gap: 0.07s;
+}
+.rag .fly {
+  transform: translate(var(--x), var(--y));
+}
+/* The steps chart: smaller names, the chunks as strips and points, and the
+   question's ring in the index. */
+.rag .stepname {
+  fill: var(--accent);
+  font: 700 24px var(--font-head);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.rag .lane {
+  fill: var(--muted);
+  font-size: 22px;
+  font-style: italic;
+  text-anchor: start;
+}
+.rag .rule {
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+.rag .wave {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+/* The Whisper chart: the recording's 30-second windows, and the segments. */
+.rag .seconds {
+  fill: var(--muted);
+  font-size: 22px;
+}
+.rag .segment text {
+  text-anchor: start;
+}
+.rag .segment .time {
+  fill: var(--accent);
+  font-size: 19px;
+  font-weight: 700;
+}
+.rag .segment .said {
+  font-size: 24px;
+  font-style: italic;
+}
+.rag .lines,
+.rag .strip {
+  stroke: var(--muted);
+  stroke-width: 2.5;
+}
+.rag .strip rect {
+  fill: var(--bg);
+}
+.rag .strip.hit rect {
+  stroke: var(--accent);
+}
+.rag .point {
+  fill: var(--muted);
+  stroke: none;
+}
+.rag .ring {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 7;
+}
+.rag .star {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.rag .mark {
+  fill: var(--accent);
+  font-size: 58px;
+  font-weight: 700;
+}
+.rag .short {
+  font-size: 24px;
+}
+.rag .dropped {
+  opacity: 0.35;
+}
+/* What the question lights in the index. A click there is for the index. */
+.rag .overlay {
+  pointer-events: none;
+}
+.rag .part:not(.on) .overlay {
+  opacity: 0;
+}
+.rag .part {
+  cursor: pointer;
+  opacity: 0.3;
+  transition: opacity 0.4s;
+}
+.rag .part:hover {
+  opacity: 0.7;
+}
+.rag .part.on {
+  opacity: 1;
+}
+.rag .part:not(.on) .picked {
+  opacity: 0;
+}
+.rag .part:hover .paper,
+.rag .part:hover .chunkbox,
+.rag .part.now .paper,
+.rag .part.now .chunkbox {
+  stroke: var(--accent);
+}
+.ragbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ragbar [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ragbar button {
+  font: 700 0.85rem var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.ragbar button span {
+  color: var(--accent);
+}
+.ragbar button:hover {
+  border-color: var(--accent);
+}
+.ragbar [aria-selected="true"],
+.ragbar .play {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.ragbar [aria-selected="true"] span {
+  color: inherit;
+}
+.ragbar .play {
+  min-width: 5.5em;
+}
+/* The explanations share one cell, so the page keeps its height as they
+   change. */
+.ragnotes {
+  display: grid;
+  padding: 10px 16px 6px;
+}
+.ragnotes > * {
+  grid-area: 1 / 1;
+}
+.ragnotes > [hidden] {
+  display: block;
+  visibility: hidden;
+}
+.ragnotes p {
+  margin: 0 0 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rag .now .arrow {
+    animation: rag-draw 0.7s ease-out both;
+  }
+  .rag .now .chunkbox {
+    animation: rag-pop 0.35s calc(var(--i) * 45ms) ease-out both;
+  }
+  .rag .now .fly {
+    animation: rag-fly 0.9s calc(0.3s + var(--i) * var(--gap, 0.25s))
+      cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+  .rag .now .dot {
+    animation: rag-think 1.2s calc(var(--i) * 0.15s) ease-in-out 3;
+  }
+  .rag .now .reply {
+    animation: rag-pop 0.45s 0.4s ease-out both;
+  }
+  .rag .now .trace {
+    animation: rag-march 0.9s linear infinite;
+  }
+}
+@keyframes rag-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rag-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes rag-fly {
+  from {
+    transform: translate(var(--from-x), var(--from-y));
+  }
+}
+@keyframes rag-think {
+  50% {
+    opacity: 0.2;
+  }
+}
+@keyframes rag-march {
+  to {
+    stroke-dashoffset: -11;
+  }
 }
 
 /* ---------- Defined words ---------- */

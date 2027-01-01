@@ -181,3 +181,90 @@ document.addEventListener("DOMContentLoaded", () => {
   BANK = data ? JSON.parse(data.textContent) : {};
   document.querySelectorAll(".q[data-check]").forEach(renderCheck);
 });
+
+// ---------- The RAG charts ----------
+// One part shows at a time. Its explanation is under the chart, the parts
+// before it stay drawn, and the ones after it are faint. Clicking a part or
+// its tab shows it, the arrow keys move along the tabs, and Play goes through
+// them all.
+const PLAY_MS = 4000; // how long Play rests on each part
+const playing = new Map(); // each chart Play is running on → its timer
+
+// Shows part `n` of a chart and plays its animation from the start.
+function showPart(chart, n) {
+  chart.querySelectorAll("svg .part").forEach((part, i) => {
+    part.classList.toggle("on", i <= n);
+    part.classList.remove("now");
+    if (i !== n) return;
+    void part.getBoundingClientRect(); // so the animation restarts
+    part.classList.add("now");
+    // On a phone the chart is wider than the screen, so bring the part in.
+    const wrap = chart.querySelector(".ragwrap");
+    const box = part.getBoundingClientRect();
+    const middle = box.left + box.width / 2;
+    const frame = wrap.getBoundingClientRect();
+    wrap.scrollBy({
+      left: middle - frame.left - frame.width / 2,
+      behavior: "smooth",
+    });
+  });
+  chart.querySelectorAll('[role="tab"]').forEach((tab, i) => {
+    tab.setAttribute("aria-selected", String(i === n));
+    tab.tabIndex = i === n ? 0 : -1;
+  });
+  chart.querySelectorAll('[role="tabpanel"]').forEach((panel, i) => {
+    panel.hidden = i !== n;
+  });
+}
+
+// The part showing, and how many there are.
+const partShown = (chart) =>
+  Number(chart.querySelector('[aria-selected="true"]').dataset.part);
+const partCount = (chart) => chart.querySelectorAll('[role="tab"]').length;
+
+function stopPlaying(chart) {
+  clearInterval(playing.get(chart));
+  playing.delete(chart);
+  chart.querySelector(".play").textContent = "Play";
+}
+
+// Plays from the part showing to the last, then stops there. From the last, it
+// starts over.
+function play(chart) {
+  const from = partShown(chart);
+  showPart(chart, from === partCount(chart) - 1 ? 0 : from);
+  chart.querySelector(".play").textContent = "Pause";
+  const timer = setInterval(() => {
+    const next = partShown(chart) + 1;
+    showPart(chart, next);
+    if (next === partCount(chart) - 1) stopPlaying(chart);
+  }, PLAY_MS);
+  playing.set(chart, timer);
+}
+
+document.addEventListener("click", (e) => {
+  const chart = e.target.closest(".rag");
+  if (!chart) return;
+  if (e.target.closest(".play")) {
+    if (playing.has(chart)) stopPlaying(chart);
+    else play(chart);
+    return;
+  }
+  const part = e.target.closest("[data-part]");
+  if (!part) return;
+  stopPlaying(chart);
+  showPart(chart, Number(part.dataset.part));
+});
+
+document.addEventListener("keydown", (e) => {
+  const tab = e.target.closest('.rag [role="tab"]');
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!tab || !step) return;
+  e.preventDefault();
+  const chart = tab.closest(".rag");
+  const n = Number(tab.dataset.part) + step;
+  if (n < 0 || n >= partCount(chart)) return;
+  stopPlaying(chart);
+  showPart(chart, n);
+  chart.querySelectorAll('[role="tab"]')[n].focus();
+});
