@@ -14,6 +14,6 @@ export async function transcribeHosted(
   audio: string,
 ): Promise<HostedTranscript> {
   throw new Error(
-    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-1, step 1.",
+    "Not added yet. Open https://nstaab1.github.io/roll-for-retrieval/act-1.html#step-3, step 3.",
   );
 }
