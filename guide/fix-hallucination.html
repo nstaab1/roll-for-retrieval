@@ -235,6 +235,529 @@ throw new Error(
         <code>src/presenter-choices.ts</code> has the presenter's threshold and
         the scores it sits between.
       </p>
+      <p>
+        Here's what that number does. Click any part of the chart, or press
+        <b>Play</b>.
+      </p>
+      <figure class="rag" id="gate">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 684"
+            role="img"
+            aria-label="What the relevance gate does"
+          >
+            <desc>
+              The best chunks for &quot;What did Madam Eva read in the
+              cards?&quot; score 0.000034, 0.000028, 0.000025, 0.000024, and
+              none mentions her. With no gate they go to the model, which
+              replies &quot;The sources don't record Madam Eva's specific cards.
+              In Curse of Strahd, her reading foretells where to find the Tome
+              of Strahd, the Holy Symbol of Ravenkind, …&quot; and cites sources
+              1, 2, 3, 4. The best scores of 4 questions sit on a line with the
+              threshold, 0.0001: Madam Eva 0.000034, Missing daughter 0.033,
+              Blinsky 0.21, Natural 20 0.98. Under it the gate shuts, the answer
+              is &quot;I don't know.&quot; and the model isn't asked. Over it
+              the gate opens, and the model answers &quot;Blinsky sells
+              toys.&quot;
+            </desc>
+            <clipPath id="gate-arch">
+              <path d="M0 130V56Q0 0 60 0T120 56V130Z" />
+            </clipPath>
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="380" height="304" />
+              <text class="stepname" x="188" y="38">The best it found</text>
+              <g class="passage small">
+                <text class="lit middle" x="188" y="82">
+                  What did Madam Eva read in the cards?
+                </text>
+              </g>
+
+              <g class="appear" style="--i: 0" transform="translate(2 108)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="12" y="27">1</text>
+                <text class="quote" x="34" y="27">
+                  The town is in disarray.
+                </text>
+                <text class="cell figure" x="270" y="27">0.000034</text>
+              </g>
+              <g class="appear" style="--i: 1" transform="translate(2 160)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="12" y="27">2</text>
+                <text class="quote" x="34" y="27">We gotta clean out...</text>
+                <text class="cell figure" x="270" y="27">0.000028</text>
+              </g>
+              <g class="appear" style="--i: 2" transform="translate(2 212)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="12" y="27">3</text>
+                <text class="quote" x="34" y="27">Briar has a sister.</text>
+                <text class="cell figure" x="270" y="27">0.000025</text>
+              </g>
+              <g class="appear" style="--i: 3" transform="translate(2 264)">
+                <rect class="paper" width="372" height="42" rx="4" />
+                <text class="cell name" x="12" y="27">4</text>
+                <text class="quote" x="34" y="27">They lost their rune.</text>
+                <text class="cell figure" x="270" y="27">0.000024</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="384" y="10" width="752" height="304" />
+              <text class="stepname" x="760" y="38">With no gate</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M384 178h30m-10-8 10 8-10 8"
+              />
+              <g transform="translate(486 178)">
+                <path class="paper" d="M0-67 58-34v68L0 67l-58-33v-68Z" />
+                <path
+                  class="mesh"
+                  d="M-29-24 0-36l29 36L0 36l-29-12ZM-29-24 0 0l-29 24L0-36v72L-29-24M0 0h29"
+                />
+                <circle class="dot" style="--i: 0" cx="-29" cy="-24" r="6" />
+                <circle class="dot" style="--i: 1" cx="-29" cy="24" r="6" />
+                <circle class="dot" style="--i: 2" cx="0" cy="-36" r="6" />
+                <circle class="dot" style="--i: 3" cx="0" cy="0" r="6" />
+                <circle class="dot" style="--i: 4" cx="0" cy="36" r="6" />
+                <circle class="dot" style="--i: 5" cx="29" cy="0" r="6" />
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M556 178h42m-10-8 10 8-10 8"
+              />
+              <g class="appear passage" style="--i: 5">
+                <rect
+                  class="paper"
+                  x="610"
+                  y="76"
+                  width="524"
+                  height="204"
+                  rx="4"
+                />
+                <text x="628" y="106">
+                  The sources don't record Madam Eva's
+                </text>
+                <text x="628" y="135">specific cards.</text>
+                <text class="lit" x="628" y="164">
+                  In Curse of Strahd, her reading
+                </text>
+                <text class="lit" x="628" y="193">
+                  foretells where to find the Tome of Strahd,
+                </text>
+                <text class="lit" x="628" y="222">
+                  the Holy Symbol of Ravenkind, …
+                </text>
+              </g>
+              <g class="appear" style="--i: 9">
+                <text class="cell" x="628" y="256">Cited: [1] [2] [3] [4]</text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="0" y="322" width="1136" height="170" />
+              <text class="stepname" x="568" y="350">Your threshold</text>
+              <rect
+                class="ring"
+                x="30"
+                y="376"
+                width="230"
+                height="88"
+                rx="4"
+              />
+              <path class="split" d="M60 424H1060" />
+              <path class="split" d="M60 417v14" />
+              <path class="split" d="M260 417v14" />
+              <path class="split" d="M460 417v14" />
+              <path class="split" d="M660 417v14" />
+              <path class="split" d="M860 417v14" />
+              <path class="split" d="M1060 417v14" />
+              <path class="arrow" pathLength="1" d="M260 376v88" />
+              <text class="cell name" x="272" y="388">
+                RELEVANCE_THRESHOLD 0.0001
+              </text>
+
+              <g class="appear" style="--i: 2">
+                <circle class="dot" cx="166.2957834084511" cy="424" r="9" />
+                <text class="short" x="166.2957834084511" y="406">
+                  Madam Eva
+                </text>
+                <text class="seconds" x="166.2957834084511" y="454">
+                  0.000034
+                </text>
+              </g>
+              <g class="appear" style="--i: 3">
+                <circle class="dot" cx="763.7027879755775" cy="424" r="9" />
+                <text class="short" x="763.7027879755775" y="406">
+                  Missing daughter
+                </text>
+                <text class="seconds" x="763.7027879755775" y="454">0.033</text>
+              </g>
+              <g class="appear" style="--i: 4">
+                <circle class="dot" cx="924.4438589467838" cy="424" r="9" />
+                <text class="short" x="924.4438589467838" y="406">Blinsky</text>
+                <text class="seconds" x="924.4438589467838" y="454">0.21</text>
+              </g>
+              <g class="appear" style="--i: 5">
+                <circle class="dot" cx="1058.2452151384991" cy="424" r="9" />
+                <text class="short" x="1058.2452151384991" y="406">
+                  Natural 20
+                </text>
+                <text class="seconds" x="1058.2452151384991" y="454">0.98</text>
+              </g>
+              <text class="lane" x="30" y="488">stopped</text>
+              <text class="lane" x="272" y="488">sent to the model</text>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="0" y="498" width="566" height="186" />
+              <text class="stepname" x="279" y="526">The gate shuts</text>
+
+              <g transform="translate(136 546)">
+                <path class="paper" d="M0 130V56Q0 0 60 0T120 56V130Z" />
+                <g clip-path="url(#gate-arch)">
+                  <g
+                    class="fly"
+                    style="
+                      --i: 1;
+                      --x: 0px;
+                      --y: 0px;
+                      --from-x: 0px;
+                      --from-y: -94px;
+                    "
+                  >
+                    <path
+                      class="arrow"
+                      d="M20 0V124M40 0V124M60 0V124M80 0V124M100 0V124M0 44H120M0 74H120M0 104H120"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 8px;
+                  --y: 550px;
+                  --from-x: 2px;
+                  --from-y: 108px;
+                "
+              >
+                <rect class="paper" width="112" height="28" rx="3" />
+                <text class="cell name" x="10" y="20">0.000034</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 1;
+                  --x: 8px;
+                  --y: 582px;
+                  --from-x: 2px;
+                  --from-y: 160px;
+                "
+              >
+                <rect class="paper" width="112" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.000028</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 2;
+                  --x: 8px;
+                  --y: 614px;
+                  --from-x: 2px;
+                  --from-y: 212px;
+                "
+              >
+                <rect class="paper" width="112" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.000025</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 3;
+                  --x: 8px;
+                  --y: 646px;
+                  --from-x: 2px;
+                  --from-y: 264px;
+                "
+              >
+                <rect class="paper" width="112" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.000024</text>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M268 604h50m-10-8 10 8-10 8"
+              />
+              <g class="appear" style="--i: 10">
+                <rect
+                  class="paper"
+                  x="330"
+                  y="572"
+                  width="222"
+                  height="60"
+                  rx="4"
+                />
+                <text class="ask" x="441" y="611">I don't know.</text>
+                <text class="seconds" x="441" y="662">
+                  the model isn't asked
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="570" y="498" width="566" height="186" />
+              <text class="stepname" x="857" y="526">The gate opens</text>
+
+              <g transform="translate(590 546)">
+                <path class="paper" d="M0 130V56Q0 0 60 0T120 56V130Z" />
+                <g clip-path="url(#gate-arch)">
+                  <g
+                    class="fly"
+                    style="
+                      --i: 0;
+                      --x: 0px;
+                      --y: -94px;
+                      --from-x: 0px;
+                      --from-y: 0px;
+                    "
+                  >
+                    <path
+                      class="arrow"
+                      d="M20 0V124M40 0V124M60 0V124M80 0V124M100 0V124M0 44H120M0 74H120M0 104H120"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 724px;
+                  --y: 550px;
+                  --from-x: 606px;
+                  --from-y: 550px;
+                "
+              >
+                <rect class="paper" width="88" height="28" rx="3" />
+                <text class="cell name" x="10" y="20">0.21</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 1;
+                  --x: 724px;
+                  --y: 582px;
+                  --from-x: 606px;
+                  --from-y: 582px;
+                "
+              >
+                <rect class="paper" width="88" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.13</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 2;
+                  --x: 724px;
+                  --y: 614px;
+                  --from-x: 606px;
+                  --from-y: 614px;
+                "
+              >
+                <rect class="paper" width="88" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.11</text>
+              </g>
+              <g
+                class="fly"
+                style="
+                  --i: 3;
+                  --x: 724px;
+                  --y: 646px;
+                  --from-x: 606px;
+                  --from-y: 646px;
+                "
+              >
+                <rect class="paper" width="88" height="28" rx="3" />
+                <text class="cell" x="10" y="20">0.050</text>
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M820 611h32m-10-8 10 8-10 8"
+              />
+              <g transform="translate(904 611) scale(0.62)">
+                <path class="paper" d="M0-67 58-34v68L0 67l-58-33v-68Z" />
+                <path
+                  class="mesh"
+                  d="M-29-24 0-36l29 36L0 36l-29-12ZM-29-24 0 0l-29 24L0-36v72L-29-24M0 0h29"
+                />
+                <circle class="dot" style="--i: 0" cx="-29" cy="-24" r="6" />
+                <circle class="dot" style="--i: 1" cx="-29" cy="24" r="6" />
+                <circle class="dot" style="--i: 2" cx="0" cy="-36" r="6" />
+                <circle class="dot" style="--i: 3" cx="0" cy="0" r="6" />
+                <circle class="dot" style="--i: 4" cx="0" cy="36" r="6" />
+                <circle class="dot" style="--i: 5" cx="29" cy="0" r="6" />
+              </g>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M952 611h32m-10-8 10 8-10 8"
+              />
+              <g class="appear passage" style="--i: 10">
+                <rect
+                  class="paper"
+                  x="994"
+                  y="566"
+                  width="140"
+                  height="90"
+                  rx="4"
+                />
+                <text class="middle" x="1064" y="604">Blinsky</text>
+                <text class="middle" x="1064" y="632">sells toys.</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="gate-found-tab"
+              data-part="0"
+              aria-controls="gate-found"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> The best it found</button
+            ><button
+              type="button"
+              role="tab"
+              id="gate-sent-tab"
+              data-part="1"
+              aria-controls="gate-sent"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> With no gate</button
+            ><button
+              type="button"
+              role="tab"
+              id="gate-threshold-tab"
+              data-part="2"
+              aria-controls="gate-threshold"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Your threshold</button
+            ><button
+              type="button"
+              role="tab"
+              id="gate-shut-tab"
+              data-part="3"
+              aria-controls="gate-shut"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> The gate shuts</button
+            ><button
+              type="button"
+              role="tab"
+              id="gate-open-tab"
+              data-part="4"
+              aria-controls="gate-open"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> The gate opens
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div role="tabpanel" id="gate-found" aria-labelledby="gate-found-tab">
+            <h4>The best it found</h4>
+            <p>
+              Search always brings something back, even when nothing fits. These
+              are the best four chunks I got for Madam Eva, with their real
+              scores. None of them mentions her. Number 3 isn't even from the
+              right campaign.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="gate-sent"
+            aria-labelledby="gate-sent-tab"
+            hidden
+          >
+            <h4>With no gate</h4>
+            <p>
+              Without a gate, those four go into the prompt and you pay for the
+              call. My Act 4 refusal instruction held up, and the model said it
+              didn't know. Then I swapped in a looser one, "If the sources don't
+              say, use what you know about the adventure." I ran it three times,
+              and this is the start of one reply.
+            </p>
+            <p>
+              The words in bold come from the published adventure. Madam Eva
+              never sat at this table. The reply cites all four chunks anyway,
+              so it looks as though your sources back it up.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="gate-threshold"
+            aria-labelledby="gate-threshold-tab"
+            hidden
+          >
+            <h4>Your threshold</h4>
+            <p>
+              Each dot is a question's best score. Every mark along the line is
+              ten times the one before, because the scores are that far apart. I
+              set mine at 0.0001, just above Madam Eva.
+            </p>
+            <p>
+              Look at the missing daughter. That's "What is the name of Lubash's
+              missing daughter?" Its best chunk only scores 0.033, and my
+              pipeline gets it right. Set the threshold at 0.05, which sounds
+              low, and you'd lose that answer.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="gate-shut"
+            aria-labelledby="gate-shut-tab"
+            hidden
+          >
+            <h4>The gate shuts</h4>
+            <p>
+              Now the same four chunks reach the gate. It checks the best score,
+              0.000034, against the threshold and shuts. Your code answers "I
+              don't know." and the chunks never get to the model, so it can't
+              build an answer on them, however your refusal instruction is
+              worded.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="gate-open"
+            aria-labelledby="gate-open-tab"
+            hidden
+          >
+            <h4>The gate opens</h4>
+            <p>
+              "What does Blinsky sell?" has a best score of 0.21, so the gate
+              opens and the model gets its four chunks. This is the reply I got.
+            </p>
+            <p>
+              The gate only asks whether the best chunk looks relevant. It
+              doesn't check the answer. The natural 20 question scores 0.98 and
+              goes straight through, though no chunk says who rolled it. You
+              work on that one in step 7.
+            </p>
+          </div>
+        </div>
+      </figure>
       <h2 id="step-5">
         <span class="n"><span>5</span></span> Run the tests
       </h2>
