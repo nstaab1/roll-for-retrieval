@@ -30,10 +30,11 @@
         <div>
           <h1>The Chunk Viewer</h1>
           <p class="lede">
-            A chunker decides where one chunk ends and the next begins. Before
-            you write one in Act 2, see what happens when nothing guides that
-            choice. Here is one scene from the windmill finale, the clip you
-            transcribed in Act 1, cut at 3 sizes.
+            In Act 2 you write a chunker, the code that cuts a game night into
+            pieces. This page covers what those pieces are and why you need
+            them. Then it shows what happens when nothing guides the cuts, on
+            one scene from the windmill finale, the clip you transcribed in Act
+            1, cut at 3 sizes.
           </p>
         </div>
         <div class="objectives">
@@ -45,7 +46,352 @@
           </ul>
         </div>
       </header>
+      <h2 id="chunk-is">What a chunk is</h2>
+      <p>
+        A <a class="term" href="definitions.html#chunk">chunk</a> is a short
+        piece of one <a class="term" href="definitions.html#night">night</a>'s
+        transcript, bigger than a
+        <a class="term" href="definitions.html#segment">segment</a> and much
+        smaller than the night. It's the piece your system searches, scores and
+        cites. Click any part of the chart, or press <b>Play</b>.
+      </p>
+      <figure class="rag" id="chunk">
+        <div class="ragwrap">
+          <svg viewBox="0 0 1136 384" role="img" aria-label="What a chunk is">
+            <desc>
+              A whole night is 70,727 characters. One segment of it says
+              &quot;They remember it.&quot;, which means nothing alone. Joined
+              with the segments before it, it makes a chunk labelled Dec 29 ·
+              2:16:13: &quot;Your mother sits upright in her bed. Tears rolling
+              down her eyes. Mumbling your name. And your father drops his
+              hammer. He was doing some woodworking. And stares off into the
+              trees. And at the same time, they both say your name. Freya. They
+              remember it.&quot; Asked &quot;Who remembers Freya?&quot;, the
+              model answers &quot;Her parents.&quot; and cites that chunk.
+            </desc>
 
+            <g class="part on now" data-part="0">
+              <rect class="area" x="10" y="10" width="164" height="360" />
+              <text class="stepname" x="96" y="40">A night</text>
+              <path class="paper" d="M32 66h98l30 30v238H32ZM130 66v30h30" />
+              <path
+                class="lines"
+                d="M46 114h84M46 132h100M46 150h62M46 168h92M46 186h100M46 204h48M46 222h88M46 240h74M46 258h100M46 276h66M46 294h94M46 312h56"
+              />
+              <text class="seconds" x="96" y="364">70,727 characters</text>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="178" y="10" width="226" height="360" />
+              <text class="stepname" x="300" y="40">A segment</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M168 200h26m-11-8 11 8-11 8"
+              />
+              <text class="mark" x="300" y="150">?</text>
+              <g
+                class="passage fly"
+                style="
+                  --i: 0;
+                  --x: 300px;
+                  --y: 200px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <rect
+                  class="paper"
+                  x="-96"
+                  y="-24"
+                  width="192"
+                  height="48"
+                  rx="4"
+                />
+                <text class="middle" y="7">They remember it.</text>
+              </g>
+              <text class="seconds" x="300" y="260">17 characters</text>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="408" y="10" width="488" height="360" />
+              <text class="stepname" x="670" y="40">A chunk</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                d="M404 200h28m-11-8 11 8-11 8"
+              />
+              <rect
+                class="paper"
+                x="442"
+                y="66"
+                width="456"
+                height="296"
+                rx="6"
+              />
+              <text class="source" x="458" y="98">Dec 29 · 2:16:13</text>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 0;
+                  --x: 458px;
+                  --y: 132px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>Your mother sits upright in her bed.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 1;
+                  --x: 458px;
+                  --y: 158px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>Tears rolling down her eyes.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 2;
+                  --x: 458px;
+                  --y: 184px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>Mumbling your name.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 3;
+                  --x: 458px;
+                  --y: 210px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>And your father drops his hammer.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 4;
+                  --x: 458px;
+                  --y: 236px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>He was doing some woodworking.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 5;
+                  --x: 458px;
+                  --y: 262px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>And stares off into the trees.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 6;
+                  --x: 458px;
+                  --y: 288px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>And at the same time, they both say your name.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 7;
+                  --x: 458px;
+                  --y: 314px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text>Freya.</text>
+              </g>
+              <g
+                class="passage small fly quick"
+                style="
+                  --i: 8;
+                  --x: 458px;
+                  --y: 340px;
+                  --from-x: 96px;
+                  --from-y: 200px;
+                "
+              >
+                <text class="lit">They remember it.</text>
+              </g>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="900" y="10" width="236" height="360" />
+              <text class="stepname" x="1028" y="40">An answer</text>
+              <path
+                class="paper"
+                d="M936 74h184q10 0 10 10v60q0 10-10 10h-20v20l-24-20H936q-10 0-10-10V84q0-10 10-10Z"
+              />
+              <text class="seconds ask" x="1028" y="107">Who remembers</text>
+              <text class="seconds ask" x="1028" y="135">Freya?</text>
+              <path class="arrow" pathLength="1" d="M902 246h18m-9-7 9 7-9 7" />
+              <g transform="translate(1028 246)">
+                <g class="reply">
+                  <path
+                    class="paper"
+                    d="M-92-34H92q10 0 10 10v48q0 10-10 10H-46l-24 20V34h-22q-10 0-10-10v-48q0-10 10-10Z"
+                  />
+                  <text class="short" y="8">
+                    Her parents.
+                    <tspan class="source">[1]</tspan>
+                  </text>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="chunk-night-tab"
+              data-part="0"
+              aria-controls="chunk-night"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> A night</button
+            ><button
+              type="button"
+              role="tab"
+              id="chunk-segment-tab"
+              data-part="1"
+              aria-controls="chunk-segment"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> A segment</button
+            ><button
+              type="button"
+              role="tab"
+              id="chunk-chunk-tab"
+              data-part="2"
+              aria-controls="chunk-chunk"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> A chunk</button
+            ><button
+              type="button"
+              role="tab"
+              id="chunk-answer-tab"
+              data-part="3"
+              aria-controls="chunk-answer"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> An answer
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="chunk-night"
+            aria-labelledby="chunk-night-tab"
+          >
+            <h4>A night</h4>
+            <p>
+              One whole game night, as one long transcript. This one runs 70,727
+              characters. Your answer is in there somewhere, along with
+              everything else anyone said.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="chunk-segment"
+            aria-labelledby="chunk-segment-tab"
+            hidden
+          >
+            <h4>A segment</h4>
+            <p>
+              One line, as Whisper wrote it. A typical one is 23 characters.
+              This one says <i>They remember it.</i> Who remembers what? You'd
+              need the lines around it. A segment is too short to answer
+              anything.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="chunk-chunk"
+            aria-labelledby="chunk-chunk-tab"
+            hidden
+          >
+            <h4>A chunk</h4>
+            <p>
+              Segments in a row, joined until they make sense on their own. Now
+              you can tell who <i>they</i> are. My chunks hold up to 600
+              characters.
+            </p>
+            <p>
+              Look at the label. Every chunk keeps its night and the time it
+              starts.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="chunk-answer"
+            aria-labelledby="chunk-answer-tab"
+            hidden
+          >
+            <h4>An answer</h4>
+            <p>
+              Ask who remembers Freya, and this is the chunk you want search to
+              find. The model answers from it and cites it. Follow [1] back to
+              Dec 29 at 2:16:13 and you can check.
+            </p>
+          </div>
+        </div>
+      </figure>
+      <h2 id="why-chunk">Why cut a night up?</h2>
+      <ul>
+        <li>
+          <b>Search needs something specific to match.</b> In Act 3, each chunk
+          becomes one <a class="term" href="definitions.html#vector">vector</a>,
+          a list of numbers that stands for what it means. A single vector for
+          the whole night would have to stand for every fight, joke and snack
+          break in it, so it wouldn't sit close to any one question.
+        </li>
+        <li>
+          <b>You pay for what you send.</b> The model reads the prompt again on
+          every question. My 4 chunks come to about 600
+          <a class="term" href="definitions.html#token">tokens</a>. This one
+          night is about 18,000.
+        </li>
+        <li>
+          <b>Models have limits.</b> The reranker you add in Act 4 reads at most
+          512 tokens at a time, and that has to cover the question too.
+        </li>
+        <li>
+          <b>A citation should point at a moment.</b> A whole night is a lot to
+          search for one line. A chunk's time takes you close to it.
+        </li>
+      </ul>
+      <p>So you have to cut. The question is where.</p>
       <h2 id="step-1">
         <span class="n"><span>1</span></span> Read the cuts
       </h2>
@@ -167,6 +513,379 @@
         At 200, the cuts land inside 2 words. At 3,000, the whole scene fits in
         one chunk. Nothing is split, but that one chunk is about everything in
         the scene at once, so it matches no single question well.
+      </p>
+      <h4>Smaller or bigger?</h4>
+      <p>
+        Neither end is free. Here is the scene again at the smallest
+        <a class="term" href="definitions.html#size">size</a> and the largest,
+        with one question to answer.
+      </p>
+      <figure class="rag" id="size">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 500"
+            role="img"
+            aria-label="Small chunks and big chunks"
+          >
+            <desc>
+              The question is &quot;Where is Freya's home?&quot; Cut every 200
+              characters, one chunk ends &quot;You smell Elderhe&quot; and the
+              next starts &quot;art Hollow.&quot;, so neither holds the name. At
+              3,000, one chunk holds the whole scene and the name. Below, each
+              small chunk has a point of its own, and one sits right beside the
+              question. The big chunk has one point in the middle of everything
+              it covers, far from the question.
+            </desc>
+            <path
+              class="star"
+              transform="translate(390.6 22)"
+              d="M0-14 4-4 14 0 4 4 0 14-4 4-14 0-4-4Z"
+            />
+            <text class="ask" x="568" y="32">Where is Freya's home?</text>
+            <path class="rule" d="M568 62v428" />
+            <text class="stepname" x="272" y="82">Small chunks</text>
+            <text class="seconds" x="272" y="110">200 characters</text>
+            <text class="stepname" x="864" y="82">Big chunks</text>
+            <text class="seconds" x="864" y="110">3,000 characters</text>
+            <g class="part on now" data-part="0">
+              <path
+                class="tear"
+                d="M272 118l-9 16 18 16-18 16 18 16-18 16 18 16-9 16"
+              />
+              <g
+                class="passage fly"
+                style="
+                  --i: 0;
+                  --x: 2px;
+                  --y: 128px;
+                  --from-x: 22px;
+                  --from-y: 128px;
+                "
+              >
+                <rect class="paper" width="250" height="112" rx="4" />
+                <text x="16" y="34">But for a moment,</text>
+                <text x="16" y="62">you smell home.</text>
+                <text x="16" y="90">
+                  You smell
+                  <tspan class="lit">Elderhe</tspan>
+                </text>
+              </g>
+              <g
+                class="passage fly"
+                style="
+                  --i: 0;
+                  --x: 292px;
+                  --y: 128px;
+                  --from-x: 272px;
+                  --from-y: 128px;
+                "
+              >
+                <rect class="paper" width="250" height="112" rx="4" />
+                <text x="16" y="34">
+                  <tspan class="lit">art</tspan>
+                  Hollow.
+                </text>
+                <text x="16" y="62">And there's a flash.</text>
+                <text x="16" y="90">And you can see</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <g class="passage" transform="translate(594 128)">
+                <rect class="paper" width="540" height="112" rx="4" />
+                <text x="16" y="34">But for a moment, you smell home.</text>
+                <text x="16" y="62">
+                  You smell
+                  <tspan class="lit">Elderheart Hollow.</tspan>
+                  And there's a flash.
+                </text>
+                <text x="16" y="90">And you can see your parents.</text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect
+                class="paper"
+                x="2"
+                y="290"
+                width="540"
+                height="200"
+                rx="8"
+              />
+              <path class="arrow" pathLength="1" d="M108.7 379.4L140.8 360.6" />
+              <g
+                class="fly quick"
+                style="
+                  --i: 0;
+                  --x: 152px;
+                  --y: 354px;
+                  --from-x: 272px;
+                  --from-y: 240px;
+                "
+              >
+                <circle class="near" r="9" />
+              </g>
+              <text class="seconds" x="152" y="334">Freya's home</text>
+              <g
+                class="fly quick"
+                style="
+                  --i: 1;
+                  --x: 402px;
+                  --y: 348px;
+                  --from-x: 272px;
+                  --from-y: 240px;
+                "
+              >
+                <circle class="point" r="9" />
+              </g>
+              <text class="seconds" x="402" y="328">her wings</text>
+              <g
+                class="fly quick"
+                style="
+                  --i: 2;
+                  --x: 442px;
+                  --y: 440px;
+                  --from-x: 272px;
+                  --from-y: 240px;
+                "
+              >
+                <circle class="point" r="9" />
+              </g>
+              <text class="seconds" x="442" y="472">Morgantha</text>
+              <g
+                class="fly quick"
+                style="
+                  --i: 3;
+                  --x: 112px;
+                  --y: 446px;
+                  --from-x: 272px;
+                  --from-y: 240px;
+                "
+              >
+                <circle class="point" r="9" />
+              </g>
+              <text class="seconds" x="112" y="478">the hammer</text>
+              <path
+                class="star"
+                transform="translate(94 388)"
+                d="M0-14 4-4 14 0 4 4 0 14-4 4-14 0-4-4Z"
+              />
+            </g>
+            <g class="part" data-part="3">
+              <rect
+                class="paper"
+                x="594"
+                y="290"
+                width="540"
+                height="200"
+                rx="8"
+              />
+              <path class="pull" d="M744 354L869 397" />
+              <circle class="ghost" cx="744" cy="354" r="7" />
+              <text class="seconds" x="744" y="334">Freya's home</text>
+              <path class="pull" d="M994 348L869 397" />
+              <circle class="ghost" cx="994" cy="348" r="7" />
+              <text class="seconds" x="994" y="328">her wings</text>
+              <path class="pull" d="M1034 440L869 397" />
+              <circle class="ghost" cx="1034" cy="440" r="7" />
+              <text class="seconds" x="1034" y="472">Morgantha</text>
+              <path class="pull" d="M704 446L869 397" />
+              <circle class="ghost" cx="704" cy="446" r="7" />
+              <text class="seconds" x="704" y="478">the hammer</text>
+              <path class="arrow" pathLength="1" d="M703.0 388.8L856.0 396.4" />
+              <g
+                class="fly"
+                style="
+                  --i: 0;
+                  --x: 869px;
+                  --y: 397px;
+                  --from-x: 864px;
+                  --from-y: 240px;
+                "
+              >
+                <circle class="near" r="15" />
+              </g>
+              <path
+                class="star"
+                transform="translate(686 388)"
+                d="M0-14 4-4 14 0 4 4 0 14-4 4-14 0-4-4Z"
+              />
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="size-split-tab"
+              data-part="0"
+              aria-controls="size-split"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Small: facts split</button
+            ><button
+              type="button"
+              role="tab"
+              id="size-whole-tab"
+              data-part="1"
+              aria-controls="size-whole"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Big: facts stay whole</button
+            ><button
+              type="button"
+              role="tab"
+              id="size-tight-tab"
+              data-part="2"
+              aria-controls="size-tight"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Small: a tight match</button
+            ><button
+              type="button"
+              role="tab"
+              id="size-loose-tab"
+              data-part="3"
+              aria-controls="size-loose"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Big: a loose match
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div role="tabpanel" id="size-split" aria-labelledby="size-split-tab">
+            <h4>Small: facts split</h4>
+            <p>
+              These boxes show only the lines around one cut, and it lands in
+              the middle of the answer. One chunk ends <i>Elderhe</i> and the
+              next starts <i>art</i>. Search can bring back either one, and
+              neither has the name.
+            </p>
+            <p>
+              The chunker you write won't cut inside a word. But a name and what
+              happened to it can still land in different chunks.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="size-whole"
+            aria-labelledby="size-whole-tab"
+            hidden
+          >
+            <h4>Big: facts stay whole</h4>
+            <p>
+              The whole scene is in one chunk. The name is in one piece, and the
+              lines before and after come with it. The model has all it needs,
+              if search finds this chunk.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="size-tight"
+            aria-labelledby="size-tight-tab"
+            hidden
+          >
+            <h4>Small: a tight match</h4>
+            <p>
+              Each dot is a chunk, and closer means more alike in meaning. A
+              small chunk is about one thing. So the one about Freya's home sits
+              right next to a question about Freya's home.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="size-loose"
+            aria-labelledby="size-loose-tab"
+            hidden
+          >
+            <h4>Big: a loose match</h4>
+            <p>
+              The big chunk gets one dot for everything in it: Freya's home, her
+              wings, the hammer and Morgantha. The dot lands in the middle of
+              them all, so it isn't close to a question about any one of them.
+              Chunks about something else can end up closer.
+            </p>
+            <p>
+              I placed these dots by hand to show the idea. In Act 3 you look at
+              real scores.
+            </p>
+          </div>
+        </div>
+      </figure>
+      <p>Here is the whole trade.</p>
+      <div class="trade">
+        <div class="card">
+          <h3>Smaller chunks</h3>
+          <h4>Pros</h4>
+          <ul>
+            <li>
+              <b>A tight match.</b> Each one is about one thing, so a question
+              about that thing finds it.
+            </li>
+            <li>
+              <b>A cheap prompt.</b> Every chunk you send costs fewer
+              <a class="term" href="definitions.html#token">tokens</a>.
+            </li>
+            <li>
+              <b>An exact citation.</b> There's less to read to find the line.
+            </li>
+          </ul>
+          <h4>Cons</h4>
+          <ul>
+            <li>
+              <b>Facts get split.</b> A name lands in one chunk and what
+              happened to it in the next.
+            </li>
+            <li>
+              <b>Context goes missing.</b> You find <i>They remember it.</i> and
+              can't tell who or what.
+            </li>
+            <li>
+              <b>There are more of them</b> to
+              <a class="term" href="definitions.html#embedding">embed</a>, store
+              and search.
+            </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Bigger chunks</h3>
+          <h4>Pros</h4>
+          <ul>
+            <li>
+              <b>Facts stay together.</b> The name and what happened to it are
+              in the same chunk.
+            </li>
+            <li>
+              <b>Context comes along.</b> The model sees the lines before and
+              after.
+            </li>
+            <li><b>There are fewer of them</b> to embed, store and search.</li>
+          </ul>
+          <h4>Cons</h4>
+          <ul>
+            <li>
+              <b>A loose match.</b> One
+              <a class="term" href="definitions.html#vector">vector</a> covers
+              several moments, so it says less about each.
+            </li>
+            <li>
+              <b>A pricier prompt.</b> You pay for the whole chunk to get one
+              line of it.
+            </li>
+            <li>
+              <b>It may not fit.</b> Past about 2,000 characters, the reranker
+              can't read all of it.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p>
+        You pick your own size in <a href="act-2.html#step-4">Act 2, step 4</a>.
       </p>
       <h2 id="step-2">
         <span class="n"><span>2</span></span> Run the side quest

@@ -566,7 +566,7 @@ pre.stub {
 /* ---------- Two choices, pros and cons ---------- */
 .trade {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
   gap: 12px;
   margin: 10px 0 14px;
 }
@@ -585,6 +585,18 @@ pre.stub {
   .trade {
     grid-template-columns: 1fr;
   }
+}
+
+/* The similarity grid's three lessons, each under its pair's score. */
+.lessons {
+  --columns: 3;
+}
+.lessons p {
+  margin: 0 0 8px;
+}
+.lessons .score {
+  font: 700 2rem/1.2 var(--font-head);
+  color: var(--accent);
 }
 
 /* ---------- One passage cut into chunks ---------- */
@@ -975,6 +987,102 @@ h2.flash {
   font-size: 24px;
   font-style: italic;
 }
+/* The chunk charts: a passage's own words, a fact torn in two, and the points
+   a question sits near or far from. */
+.rag .passage text {
+  font-size: 21px;
+  font-style: italic;
+  text-anchor: start;
+}
+.rag .passage.small text {
+  font-size: 19px;
+}
+.rag .passage .middle {
+  text-anchor: middle;
+}
+.rag .passage .lit {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.rag .tear {
+  stroke: var(--accent);
+}
+.rag .near {
+  fill: var(--accent);
+  stroke: none;
+}
+.rag .ghost {
+  fill: var(--bg);
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.rag .pull {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+}
+/* The vector charts: the model as a d20, and every chunk as a dot on a map. */
+.rag .pip {
+  fill: var(--accent);
+  font: 700 30px var(--font-head);
+}
+.rag .numbers text {
+  font: 20px var(--font-code);
+  text-anchor: start;
+}
+.rag .angle {
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+.rag .stars {
+  stroke: var(--muted);
+  stroke-width: 6;
+}
+.rag .stars.named {
+  stroke: var(--accent);
+  stroke-width: 10;
+}
+.rag .place {
+  font-size: 25px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 7;
+}
+/* The index and search charts: the table's cells, and a chunk's words in one. */
+.rag .cell {
+  font: 17px var(--font-code);
+  text-anchor: start;
+}
+.rag .cell.figure {
+  font-size: 19px;
+}
+.rag .cell.name {
+  fill: var(--accent);
+  font-weight: 700;
+}
+.rag .quote {
+  font-size: 19px;
+  font-style: italic;
+  text-anchor: start;
+}
+.rag .split {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+/* The rerank and answer charts: what a cut leaves out, and the gap in the
+   prompt the attendee fills. */
+.rag .veil {
+  fill: var(--surface);
+  opacity: 0.7;
+  stroke: none;
+}
+.rag .slot {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 7;
+}
 .rag .lines,
 .rag .strip {
   stroke: var(--muted);
@@ -1106,11 +1214,26 @@ h2.flash {
     animation: rag-fly 0.9s calc(0.3s + var(--i) * var(--gap, 0.25s))
       cubic-bezier(0.5, 0, 0.2, 1) both;
   }
+  /* One that stays out of sight until its turn. */
+  .rag .now .hatch {
+    --wait: calc(0.3s + var(--i) * 0.4s);
+    animation:
+      rag-fly 0.9s var(--wait) cubic-bezier(0.5, 0, 0.2, 1) both,
+      rag-appear 0.2s var(--wait) both;
+  }
   .rag .now .dot {
     animation: rag-think 1.2s calc(var(--i) * 0.15s) ease-in-out 3;
   }
   .rag .now .reply {
     animation: rag-pop 0.45s 0.4s ease-out both;
+  }
+  .rag .now .die {
+    animation: rag-roll 0.9s ease-out both;
+  }
+  .rag .now .appear,
+  .rag .now .stars,
+  .rag .now .place {
+    animation: rag-appear 0.6s calc(var(--i) * 0.15s) ease-out both;
   }
   .rag .now .trace {
     animation: rag-march 0.9s linear infinite;
@@ -1135,6 +1258,17 @@ h2.flash {
 @keyframes rag-fly {
   from {
     transform: translate(var(--from-x), var(--from-y));
+  }
+}
+@keyframes rag-roll {
+  from {
+    opacity: 0;
+    transform: rotate(-400deg) scale(0.3);
+  }
+}
+@keyframes rag-appear {
+  from {
+    opacity: 0;
   }
 }
 @keyframes rag-think {
