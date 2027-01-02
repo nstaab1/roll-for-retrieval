@@ -1497,15 +1497,612 @@ throw new Error(
         <button class="copy" data-copy="npm%20run%20ingest">Copy</button>
       </div>
       <p>
-        It prints the
-        <a class="term" href="definitions.html#night">nights</a> it found,
-        grouped by campaign, then loads the documents. It runs your cleaning and
-        chunker,
-        <a class="term" href="definitions.html#embedding">embeds</a> every
-        chunk, and saves <code>index/yours.tar.gz</code> with the values it was
-        built at. At the shipped values that's 1,021 chunks for about $0.003.
-        From then on, <code>npm run search</code> searches yours.
+        That one command runs your code from Act 2 and this act, end to end. The
+        chart shows a run at the shipped values, 1,021 chunks for about $0.003,
+        with what it prints underneath. Yours will have a different count.
       </p>
+      <figure class="rag" id="ingest">
+        <div class="ragwrap">
+          <svg
+            viewBox="0 0 1136 620"
+            role="img"
+            aria-label="What npm run ingest does"
+          >
+            <desc>
+              It reads 7 nights and 5 documents. The nights' 18,937 segments
+              lose 1,059 repeats and become 1,014 chunks. The documents skip
+              that and split on paragraphs into 7. All 1,021 go to the embedding
+              model in 4 requests, then into a store in memory, then into one
+              file, yours.tar.gz, with size 600 and overlap 1. Below is what the
+              command prints, a part at a time, with each campaign's nights
+              folded and the last line cut short.
+            </desc>
+            <g class="terminal">
+              <rect x="2" y="314" width="1132" height="302" rx="6" />
+              <text class="prompt" x="22" y="346">$ npm run ingest</text>
+            </g>
+            <g class="part on now" data-part="0">
+              <rect class="area" x="0" y="10" width="262" height="290" />
+              <text class="stepname" x="130" y="38">Read</text>
+              <text class="cell name" x="2" y="72">transcripts/</text>
+              <text class="cell" x="2" y="110">barovia</text>
+              <path
+                class="paper"
+                transform="translate(140 104)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(170 104)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(200 104)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(230 104)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <text class="cell" x="2" y="152">toe-wittine</text>
+              <path
+                class="paper"
+                transform="translate(140 146)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(170 146)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(200 146)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <text class="cell name" x="2" y="248">documents/</text>
+              <path
+                class="paper"
+                transform="translate(140 242)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(170 242)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(200 242)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(230 242)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <path
+                class="paper"
+                transform="translate(260 242)"
+                d="M-10-15h13l7 7v23h-20Z"
+              />
+              <g class="terminal overlay">
+                <text x="22" y="371">Loaded 7 nights from …/transcripts:</text>
+                <text x="22" y="396">barovia (4 nights)</text>
+                <text x="42" y="421">…</text>
+                <text x="22" y="446">toe-wittine (3 nights)</text>
+                <text x="42" y="471">…</text>
+              </g>
+            </g>
+            <g class="part" data-part="1">
+              <rect class="area" x="266" y="10" width="334" height="290" />
+              <text class="stepname" x="434" y="38">Clean and chunk</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(258 114) rotate(0.0)"
+                d="M0 0h22m-11-8 11 8-11 8"
+              />
+              <text class="seconds" x="374" y="106">18,937 segments</text>
+              <text class="seconds" x="374" y="134">−1,059 repeats</text>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 0;
+                  --x: 502px;
+                  --y: 84px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 1;
+                  --x: 550px;
+                  --y: 84px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 2;
+                  --x: 502px;
+                  --y: 104px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 3;
+                  --x: 550px;
+                  --y: 104px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 4;
+                  --x: 502px;
+                  --y: 124px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 5;
+                  --x: 550px;
+                  --y: 124px;
+                  --from-x: 374px;
+                  --from-y: 114px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <text class="seconds" x="526" y="160">1,014 chunks</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(286 242) rotate(0.0)"
+                d="M0 0h20m-11-8 11 8-11 8"
+              />
+              <text class="seconds" x="396" y="250">by paragraph</text>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 0;
+                  --x: 526px;
+                  --y: 222px;
+                  --from-x: 396px;
+                  --from-y: 242px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <g
+                class="strip fly quick"
+                style="
+                  --i: 1;
+                  --x: 526px;
+                  --y: 242px;
+                  --from-x: 396px;
+                  --from-y: 242px;
+                "
+              >
+                <rect x="-20" y="-7" width="40" height="14" rx="3" />
+                <path d="M-13 0h20" />
+              </g>
+              <text class="seconds" x="526" y="278">7 chunks</text>
+              <g class="terminal overlay">
+                <text x="22" y="496">Loaded 5 documents from …/documents.</text>
+              </g>
+            </g>
+            <g class="part" data-part="2">
+              <rect class="area" x="604" y="10" width="168" height="290" />
+              <text class="stepname" x="694" y="38">Embed</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(590 114) rotate(31.3)"
+                d="M0 0h54m-11-8 11 8-11 8"
+              />
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(590 242) rotate(-31.3)"
+                d="M0 0h54m-11-8 11 8-11 8"
+              />
+              <g transform="translate(694 178) scale(0.72)">
+                <g class="die">
+                  <path
+                    class="paper"
+                    d="M0.0 -74.0L64.1 -37.0L64.1 37.0L0.0 74.0L-64.1 37.0L-64.1 -37.0Z"
+                  />
+                  <path
+                    class="arrow"
+                    d="M0.0 -44.4L0.0 -74.0M0.0 -44.4L64.1 -37.0M0.0 -44.4L-64.1 -37.0M38.5 22.2L64.1 -37.0M38.5 22.2L64.1 37.0M38.5 22.2L0.0 74.0M-38.5 22.2L0.0 74.0M-38.5 22.2L-64.1 37.0M-38.5 22.2L-64.1 -37.0"
+                  />
+                  <path class="arrow" d="M0.0 -44.4L38.5 22.2L-38.5 22.2Z" />
+                  <text class="pip" y="14">20</text>
+                </g>
+              </g>
+              <text class="seconds" x="694" y="263">1,021 vectors</text>
+              <text class="seconds" x="694" y="290">4 requests</text>
+              <g class="terminal overlay">
+                <text x="22" y="521">
+                  Embedding 1021 chunks with openai/text-embedding-3-small: 1014
+                  from the nights, 7 from the documents.
+                </text>
+              </g>
+            </g>
+            <g class="part" data-part="3">
+              <rect class="area" x="776" y="10" width="174" height="290" />
+              <text class="stepname" x="870" y="38">Index</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(760 178) rotate(0.0)"
+                d="M0 0h32m-11-8 11 8-11 8"
+              />
+              <path
+                class="paper"
+                d="M804 108v128a66 16 0 0 0 132 0v-128a66 16 0 0 0 -132 0"
+              />
+              <path class="split" d="M804 108a66 16 0 0 0 132 0" />
+              <g
+                class="fly quick"
+                style="
+                  --i: 0;
+                  --x: 831px;
+                  --y: 154px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 1;
+                  --x: 857px;
+                  --y: 154px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 2;
+                  --x: 883px;
+                  --y: 154px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 3;
+                  --x: 909px;
+                  --y: 154px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 4;
+                  --x: 831px;
+                  --y: 186px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 5;
+                  --x: 857px;
+                  --y: 186px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 6;
+                  --x: 883px;
+                  --y: 186px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 7;
+                  --x: 909px;
+                  --y: 186px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 8;
+                  --x: 831px;
+                  --y: 218px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 9;
+                  --x: 857px;
+                  --y: 218px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 10;
+                  --x: 883px;
+                  --y: 218px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <g
+                class="fly quick"
+                style="
+                  --i: 11;
+                  --x: 909px;
+                  --y: 218px;
+                  --from-x: 694px;
+                  --from-y: 178px;
+                "
+              >
+                <circle class="point" r="6" />
+              </g>
+              <text class="seconds" x="870" y="290">in memory</text>
+              <g class="terminal overlay">
+                <text x="22" y="546">Indexing 1021 chunks.</text>
+              </g>
+            </g>
+            <g class="part" data-part="4">
+              <rect class="area" x="954" y="10" width="182" height="290" />
+              <text class="stepname" x="1058" y="38">Save</text>
+              <path
+                class="arrow"
+                pathLength="1"
+                transform="translate(946 178) rotate(0.0)"
+                d="M0 0h28m-11-8 11 8-11 8"
+              />
+              <g class="reply">
+                <path
+                  class="paper"
+                  d="M986 88h118l26 26v142h-144ZM1104 88v26h26"
+                />
+                <circle class="point" cx="1019" cy="140" r="5" />
+                <circle class="point" cx="1045" cy="140" r="5" />
+                <circle class="point" cx="1071" cy="140" r="5" />
+                <circle class="point" cx="1097" cy="140" r="5" />
+                <circle class="point" cx="1019" cy="172" r="5" />
+                <circle class="point" cx="1045" cy="172" r="5" />
+                <circle class="point" cx="1071" cy="172" r="5" />
+                <circle class="point" cx="1097" cy="172" r="5" />
+                <text class="cell" x="1000" y="212">size 600</text>
+                <text class="cell" x="1000" y="238">overlap 1</text>
+              </g>
+              <text class="cell name" x="996" y="286">yours.tar.gz</text>
+              <g class="terminal overlay">
+                <text x="22" y="571">
+                  Saved 1021 chunks to index/yours.tar.gz, at chunk size 600,
+                  overlap 1,
+                </text>
+                <text x="22" y="596">
+                  with openai/text-embedding-3-small. …
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="ragbar">
+          <div role="tablist" aria-label="Parts of the chart">
+            <button
+              type="button"
+              role="tab"
+              id="ingest-read-tab"
+              data-part="0"
+              aria-controls="ingest-read"
+              aria-selected="true"
+              tabindex="0"
+            >
+              <span>1</span> Read</button
+            ><button
+              type="button"
+              role="tab"
+              id="ingest-cut-tab"
+              data-part="1"
+              aria-controls="ingest-cut"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>2</span> Clean and chunk</button
+            ><button
+              type="button"
+              role="tab"
+              id="ingest-embed-tab"
+              data-part="2"
+              aria-controls="ingest-embed"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>3</span> Embed</button
+            ><button
+              type="button"
+              role="tab"
+              id="ingest-index-tab"
+              data-part="3"
+              aria-controls="ingest-index"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>4</span> Index</button
+            ><button
+              type="button"
+              role="tab"
+              id="ingest-save-tab"
+              data-part="4"
+              aria-controls="ingest-save"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span>5</span> Save
+            </button>
+          </div>
+          <button type="button" class="play">Play</button>
+        </div>
+        <div class="ragnotes">
+          <div
+            role="tabpanel"
+            id="ingest-read"
+            aria-labelledby="ingest-read-tab"
+          >
+            <h4>Read</h4>
+            <p>
+              Everything comes from two folders. Each
+              <a class="term" href="definitions.html#night">night</a> in
+              <code>transcripts/</code> has to name its campaign, and each
+              document in <code>documents/</code> its
+              <a class="term" href="definitions.html#visibility">visibility</a>.
+              If one doesn't, ingest stops and tells you which file, before
+              you've paid for anything.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="ingest-cut"
+            aria-labelledby="ingest-cut-tab"
+            hidden
+          >
+            <h4>Clean and chunk</h4>
+            <p>
+              The nights go through your <code>clean</code>, which drops the
+              lines Whisper repeated, then your <code>chunkNight</code> at your
+              size and overlap. Documents load after that and skip both. A short
+              one is a single chunk, and a long one splits between paragraphs.
+            </p>
+            <p>
+              Nothing prints until the nights are cut. If your Act 2 code
+              throws, you get its error and never see the documents line.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="ingest-embed"
+            aria-labelledby="ingest-embed-tab"
+            hidden
+          >
+            <h4>Embed</h4>
+            <p>
+              Your <code>embedChunks</code> from step 1 sends every chunk to the
+              <a class="term" href="definitions.html#embedding">embedding</a>
+              model, up to 256 at a time. It's the only hosted call in ingest,
+              so it's the only part that costs money. If it's slow, a line every
+              10 s says it's still going.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="ingest-index"
+            aria-labelledby="ingest-index-tab"
+            hidden
+          >
+            <h4>Index</h4>
+            <p>
+              Your <code>indexChunks</code> from step 2 inserts a row per chunk
+              into a new, empty Postgres. It's all in memory so far. If you
+              press Ctrl+C now, the index you had before is still there.
+            </p>
+          </div>
+          <div
+            role="tabpanel"
+            id="ingest-save"
+            aria-labelledby="ingest-save-tab"
+            hidden
+          >
+            <h4>Save</h4>
+            <p>
+              It writes the whole store to <code>index/yours.tar.gz</code>,
+              along with the size, overlap and model it was built at. The real
+              line ends with how long it took and what it cost. From then on,
+              <code>npm run search</code> opens yours in place of the shipped
+              one.
+            </p>
+            <p>
+              Ingest always starts over. Change your chunk size and nothing
+              happens to this file until you run it again.
+            </p>
+          </div>
+        </div>
+      </figure>
       <h2 id="step-7">
         <span class="n"><span>7</span></span> Read what comes back
       </h2>
