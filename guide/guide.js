@@ -1,7 +1,7 @@
 // What every guide page does in the browser: the dark or light mode, Copy,
-// note cards that light their lines, and the wisdom checks. It loads in the
-// page's <head>, so the mode is set before anything is drawn. Nothing is
-// saved: a reload starts every check fresh.
+// note cards that light their lines, the wisdom checks, and the scenes of a
+// game night. It loads in the page's <head>, so the mode is set before
+// anything is drawn. Nothing is saved: a reload starts every check fresh.
 
 // ---------- Mode: the system setting, and L to switch ----------
 const system = matchMedia("(prefers-color-scheme: dark)");
@@ -317,3 +317,35 @@ document.addEventListener("click", (e) => {
   else if ("next" in button.dataset) showCase(file, place + 1, 0, true);
   else showCase(file, place, step + 1, true);
 });
+
+/* ---------- The game nights ---------- */
+// A night's page shows one scene. The address names a moment, such as
+// `#0:11:24`, the way a citation prints it. This opens the scene that moment is
+// in, and marks the paragraph when it isn't the scene's first.
+function openMoment() {
+  const reader = document.querySelector(".reader");
+  const moment = /^#(\d+):(\d\d):(\d\d)$/.exec(location.hash);
+  if (!reader) return;
+  const seconds = (clock) =>
+    clock.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+  const said = [...reader.querySelectorAll(".said, .gap")];
+  const at = moment ? seconds(moment[0].slice(1)) : 0;
+  const cited = said.findLast((p) => seconds(p.id) <= at) ?? said[0];
+  const scene = cited.closest(".scene");
+  const scenes = [...reader.querySelectorAll(".scene")];
+  scenes.forEach((s) => s.classList.toggle("open", s === scene));
+  reader.querySelectorAll(".scenebar a").forEach((a, i) => {
+    if (scenes[i] === scene) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+  const first = !moment || cited === scene.querySelector(".said");
+  said.forEach((p) => p.classList.toggle("cited", p === cited && !first));
+  if (!moment) return;
+  if (first) reader.scrollIntoView();
+  else cited.scrollIntoView({ block: "center" });
+}
+document.addEventListener("DOMContentLoaded", openMoment);
+// The browser scrolls to the paragraph itself as the page finishes loading, so
+// this runs again after it.
+addEventListener("load", openMoment);
+addEventListener("hashchange", openMoment);
