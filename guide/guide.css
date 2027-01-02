@@ -1070,6 +1070,20 @@ h2.flash {
   stroke: var(--rule);
   stroke-width: 2;
 }
+/* The ingest chart: what the command prints, on the code panel's colours. */
+.rag .terminal rect {
+  fill: var(--code-bg);
+  stroke: var(--code-line);
+  stroke-width: 2;
+}
+.rag .terminal text {
+  fill: var(--code-ink);
+  font: 17px var(--font-code);
+  text-anchor: start;
+}
+.rag .terminal .prompt {
+  fill: var(--torch);
+}
 /* The rerank and answer charts: what a cut leaves out, and the gap in the
    prompt the attendee fills. */
 .rag .veil {
