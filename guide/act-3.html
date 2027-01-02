@@ -33,8 +33,9 @@
             A chunk is text, and you can't search text by what it means. You
             embed every chunk into a vector, store the vectors in Postgres
             beside the night, time and visibility each chunk carries, and write
-            the search that brings back the nearest ones. Then you read what
-            comes back, mistakes included.
+            the search that brings back the nearest ones. That's called semantic
+            search: it finds text by meaning, not by matching words. Then you
+            read what comes back, mistakes included.
           </p>
         </div>
         <div class="objectives">
@@ -1370,7 +1371,10 @@ throw new Error(
         <span class="n"><span>3</span></span> Add <code>search</code>
       </h2>
       <p>
-        Open <code>src/search.ts</code>. A search
+        Open <code>src/search.ts</code>. A
+        <a class="term" href="definitions.html#semantic-search"
+          >semantic search</a
+        >
         <a class="term" href="definitions.html#embedding">embeds</a> the
         question, then asks Postgres for the rows whose
         <a class="term" href="definitions.html#vector">vectors</a> are nearest
