@@ -1379,6 +1379,69 @@
           weigh what it gains against what a question costs.
         </li>
       </ul>
+      <p>
+        Here's what a better reranker can do. I asked "How did the party destroy
+        the windmill?" with each one, at chunk
+        <a class="term" href="definitions.html#size">size</a> 900 and
+        <a class="term" href="definitions.html#overlap">overlap</a> 2. Nothing
+        else changed.
+      </p>
+      <figure class="compare">
+        <figcaption>
+          The top five from each reranker. The best 4 go in the prompt.
+        </figcaption>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Local reranker</th>
+              <th scope="col">Hosted reranker</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. DM document: Strahd's plan for the town</td>
+              <td>1. <mark>Jan 7: it goes up in flames</mark></td>
+            </tr>
+            <tr>
+              <td>2. Dec 29: the fight inside</td>
+              <td>2. Dec 29: the fight inside</td>
+            </tr>
+            <tr>
+              <td>3. Dec 23: the party first sees it</td>
+              <td>3. DM document: Strahd's plan for the town</td>
+            </tr>
+            <tr>
+              <td>4. DM document: prep for the next morning</td>
+              <td>4. DM document: prep for the next morning</td>
+            </tr>
+            <tr>
+              <td>5. <mark>Jan 7: it goes up in flames</mark> (cut)</td>
+              <td>5. Dec 23: climbing in a window (cut)</td>
+            </tr>
+            <tr>
+              <td><b>Answer:</b> I don't know.</td>
+              <td>
+                <b>Answer:</b> They set the windmill on fire with a flaming
+                sphere, then left as it burned.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>
+        The question says "destroy". The chunk with the answer says "it goes up
+        in flames", and never "destroy". The local reranker is a small model,
+        and it missed the connection. I changed one line of that chunk to "The
+        party destroys the windmill." and its score went from 0.0002 to 0.79.
+        The hosted one worked it out from the DM's own words. I asked 3 times
+        with each. With the local one I got "I don't know" every time, and with
+        the hosted one I got the right answer every time.
+      </p>
+      <p>
+        A reranker can only sort what search gives it. At chunk size 600, search
+        never found that chunk, so neither one could have saved it. And this is
+        one question. Run the swap to see what it does to all 10.
+      </p>
       <div class="codewrap">
         <pre class="code shell">npm run eval -- --swap large-embedding</pre>
         <button
