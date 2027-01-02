@@ -189,6 +189,15 @@
             vectors from the same model can be compared.
           </dd>
         </div>
+        <div class="entry" id="semantic-search">
+          <dt>Semantic search</dt>
+          <dd>
+            Finding the chunks whose vectors sit nearest the question's. It
+            compares meaning, not words, so "goes up in flames" can come back
+            when you ask about "destroy". The reranker is a separate step after
+            it, and reads the question and each chunk together.
+          </dd>
+        </div>
         <div class="entry" id="similarity">
           <dt>Similarity</dt>
           <dd>
